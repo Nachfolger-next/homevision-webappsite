@@ -9,16 +9,19 @@ import NoiseOverlay from '@/components/NoiseOverlay';
 import PortfolioGrid from '@/components/PortfolioGrid';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-    title: 'Our Properties | Homevision',
-    description: 'Explore our curated portfolio of premium short-term rental properties across Thessaloniki and the Greek Islands.',
-    openGraph: {
-        title: 'Curated Portfolio | Homevision',
-        description: 'A collection of unique residences we manage across Greece.',
-        type: 'website',
-    },
-    alternates: getAlternates('/portfolio'),
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+    const { lang } = await params;
+    return {
+        title: 'Our Properties | Homevision',
+        description: 'Explore our curated portfolio of premium short-term rental properties across Thessaloniki and the Greek Islands.',
+        openGraph: {
+            title: 'Curated Portfolio | Homevision',
+            description: 'A collection of unique residences we manage across Greece.',
+            type: 'website',
+        },
+        alternates: getAlternates('/portfolio', lang),
+    };
+}
 
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';
 

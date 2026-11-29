@@ -1,7 +1,7 @@
-import { Resend } from 'resend';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { rateLimit, rateLimitResponse, getClientIp } from '@/lib/rate-limit';
+import { createResend } from '@/lib/resend';
 
 const leadSchema = z.object({
     name: z.string().min(1, 'Name is required').max(100),
@@ -33,10 +33,15 @@ export async function POST(req: NextRequest) {
     try {
         // Rate limiting
         const ip = getClientIp(req);
-        const { allowed } = rateLimit(ip);
+        const { allowed } = await rateLimit(ip);
         if (!allowed) return rateLimitResponse();
 
-        const resend = new Resend(process.env.RESEND_API_KEY || 'missing_key_during_build');
+        const resend = createResend();
+        if (!resend) {
+            console.error('RESEND_API_KEY is not configured');
+            return NextResponse.json({ error: 'Failed to send notification' }, { status: 503 });
+        }
+
         const body = await req.json();
 
         // Validate input

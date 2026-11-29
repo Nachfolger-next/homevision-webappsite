@@ -10,16 +10,19 @@ import { ArrowRight } from 'lucide-react';
 import VideoBackground from '@/components/VideoBackground';
 import QualityInspection from '@/components/QualityInspection';
 
-export const metadata: Metadata = {
-    title: 'Full Property Management in Greece | Homevision',
-    description: 'End-to-end short-term rental management — cleaning, guest communication, dynamic pricing, maintenance, and revenue optimization. We handle everything so you don\'t have to.',
-    openGraph: {
-        title: 'Full Property Management | Homevision',
-        description: 'The art of hospitality. Full-service property management for owners who demand the best.',
-        type: 'website',
-    },
-    alternates: getAlternates('/management'),
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+    const { lang } = await params;
+    return {
+        title: 'Full Property Management in Greece | Homevision',
+        description: 'End-to-end short-term rental management — cleaning, guest communication, dynamic pricing, maintenance, and revenue optimization. We handle everything so you don\'t have to.',
+        openGraph: {
+            title: 'Full Property Management | Homevision',
+            description: 'The art of hospitality. Full-service property management for owners who demand the best.',
+            type: 'website',
+        },
+        alternates: getAlternates('/management', lang),
+    };
+}
 
 const content = {
     hero: {

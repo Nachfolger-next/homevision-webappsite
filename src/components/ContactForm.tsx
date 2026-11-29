@@ -13,7 +13,7 @@ const labels = {
     message: { el: 'Μήνυμα', en: 'Message', ru: 'Сообщение', tr: 'Mesaj', bg: 'Съобщение', he: 'הודעה' },
     sending: { el: 'Αποστολή...', en: 'Sending...', ru: 'Отправка...', tr: 'Gönderiliyor...', bg: 'Изпращане...', he: 'שולח...' },
     send: { el: 'Αποστολή', en: 'Send Message', ru: 'Отправить', tr: 'Gönder', bg: 'Изпрати', he: 'שלח הודעה' },
-    error: { el: 'Κάτι πήγε στραβά. Δοκιμάστε ξανά.', en: 'Something went wrong. Please try again.', ru: 'Что-то пошло не так. Попробуйте ещё раз.', tr: 'Bir şeyler ters gitti. Tekrar deneyin.', bg: 'Нещо се обърка. Опитайте отново.', he: 'משהו השתבש. נסו שוב.' },
+    error: { el: 'Το μήνυμα δεν στάλθηκε. Δοκιμάστε ξανά ή επικοινωνήστε απευθείας:', en: 'Your message was not sent. Try again, or contact us directly:', ru: 'Сообщение не отправлено. Попробуйте ещё раз или свяжитесь с нами напрямую:', tr: 'Mesajınız gönderilemedi. Tekrar deneyin veya doğrudan bize ulaşın:', bg: 'Съобщението не беше изпратено. Опитайте отново или се свържете директно:', he: 'ההודעה לא נשלחה. נסו שוב או צרו קשר ישירות:' },
     placeholderName: { el: 'Γιάννης Παππάς', en: 'John Smith', ru: 'Иван Петров', tr: 'Ahmet Yılmaz', bg: 'Иван Петров', he: 'ישראל ישראלי' },
     placeholderMsg: { el: 'Πείτε μας για το ακίνητό σας...', en: 'Tell us about your property...', ru: 'Расскажите о вашем объекте...', tr: 'Mülkünüz hakkında bilgi verin...', bg: 'Разкажете за имота си...', he: 'ספרו לנו על הנכס שלכם...' },
 };
@@ -34,7 +34,8 @@ export default function ContactForm({ lang }: { lang: string }) {
                 body: JSON.stringify(formData),
             });
 
-            if (res.ok) {
+            const payload = await res.json().catch(() => null) as { success?: boolean } | null;
+            if (res.ok && payload?.success === true) {
                 trackEvent('contact_submit', 'Form', 'Contact Page Form');
                 setStatus('sent');
                 setFormData({ name: '', email: '', phone: '', message: '' });
@@ -136,9 +137,14 @@ export default function ContactForm({ lang }: { lang: string }) {
                         : getLocalized(labels.send, lang)}
                 </button>
                 {status === 'error' && (
-                    <p className="text-sm text-red-500 text-center">
-                        {getLocalized(labels.error, lang)}
-                    </p>
+                    <div className="text-sm text-red-600 text-center space-y-2" role="alert">
+                        <p>{getLocalized(labels.error, lang)}</p>
+                        <p>
+                            <a href="tel:+306949413865" className="underline font-medium">+30 694 941 3865</a>
+                            {' · '}
+                            <a href="mailto:info@homevision.gr" className="underline font-medium">info@homevision.gr</a>
+                        </p>
+                    </div>
                 )}
             </form>
         </div>

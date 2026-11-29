@@ -63,7 +63,7 @@ export default function Footer({ lang = 'en' as Locale }: { lang?: Locale }) {
                         <ul className="space-y-3">
                             <li><Link href={`/${lang}/management`} className="text-sm hover:text-white transition-colors">{getLocalized(labels.fullManagement, lang)}</Link></li>
                             <li><Link href={`/${lang}/digital`} className="text-sm hover:text-white transition-colors">{getLocalized(labels.digitalManagement, lang)}</Link></li>
-                            <li><Link href={`/${lang}/services`} className="text-sm hover:text-white transition-colors">{getLocalized(labels.revenueCalculator, lang)}</Link></li>
+                            <li><Link href={`/${lang}#calculator`} className="text-sm hover:text-white transition-colors">{getLocalized(labels.revenueCalculator, lang)}</Link></li>
                         </ul>
                     </div>
 
@@ -71,8 +71,8 @@ export default function Footer({ lang = 'en' as Locale }: { lang?: Locale }) {
                     <div>
                         <span className="text-[10px] uppercase tracking-[0.2em] text-white/25 font-medium mb-4 block">{getLocalized(labels.contact, lang)}</span>
                         <ul className="space-y-3 text-sm">
-                            <li>+30 694 941 3865</li>
-                            <li>info@homevision.gr</li>
+                            <li><a href="tel:+306949413865" className="hover:text-white transition-colors">+30 694 941 3865</a></li>
+                            <li><a href="mailto:info@homevision.gr" className="hover:text-white transition-colors">info@homevision.gr</a></li>
                             <li>Εδμόνδου Ροστάν 9, 54641</li>
                             <li>{getLocalized(labels.address, lang)}</li>
                         </ul>

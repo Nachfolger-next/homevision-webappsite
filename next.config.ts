@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { buildLegacyRedirects } from "./src/lib/legacy-redirects";
 
 const nextConfig: NextConfig = {
   images: {
@@ -19,6 +20,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // 301 (not 308). Must be listed here so they run before middleware
+      // locale-prefixes an unknown path into a 404.
+      ...buildLegacyRedirects(),
       {
         source: '/listing',
         destination: '/listings',

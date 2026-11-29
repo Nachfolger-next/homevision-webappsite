@@ -1,7 +1,7 @@
 import { type Locale } from '@/i18n-config';
 import type { Metadata } from 'next';
-import { getArticleBySlug, getAllArticles } from '@/lib/journal';
-import { getAlternates } from '@/lib/metadata';
+import { getArticleBySlug, getAllArticles, getArticleLocales } from '@/lib/journal';
+import { getAvailableLocaleAlternates } from '@/lib/metadata';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Image from 'next/image';
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
                 },
             ],
         },
-        alternates: getAlternates(`/journal/${slug}`),
+        alternates: getAvailableLocaleAlternates(`/journal/${slug}`, lang, getArticleLocales(slug)),
     };
 }
 

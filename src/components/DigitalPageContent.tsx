@@ -107,9 +107,7 @@ export default function DigitalPageContent({ lang }: { lang: Locale }) {
 
             <TransparencySection lang={lang} />
 
-            <div id="calculator">
-                <RevenueCalculator lang={lang} />
-            </div>
+            <RevenueCalculator lang={lang} />
 
             <Testimonials lang={lang} />
 
