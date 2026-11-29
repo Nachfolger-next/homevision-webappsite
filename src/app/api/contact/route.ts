@@ -1,7 +1,7 @@
-import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { rateLimit, rateLimitResponse, getClientIp } from '@/lib/rate-limit';
+import { createResend } from '@/lib/resend';
 
 const contactSchema = z.object({
     name: z.string().min(1, 'Name is required').max(100),
@@ -25,10 +25,14 @@ export async function POST(request: Request) {
     try {
         // Rate limiting
         const ip = getClientIp(request);
-        const { allowed } = rateLimit(ip);
+        const { allowed } = await rateLimit(ip);
         if (!allowed) return rateLimitResponse();
 
-        const resend = new Resend(process.env.RESEND_API_KEY || 'missing_key_during_build');
+        const resend = createResend();
+        if (!resend) {
+            console.error('RESEND_API_KEY is not configured');
+            return NextResponse.json({ error: 'Failed to send message' }, { status: 503 });
+        }
 
         const body = await request.json();
 
@@ -78,13 +82,18 @@ export async function POST(request: Request) {
             </div>
         `;
 
-        await resend.emails.send({
+        const { error } = await resend.emails.send({
             from: 'Homevision Contact <leads@send.homevision.gr>',
             to: notificationEmail,
             subject: `Contact Form: ${safeName}`,
             html,
             replyTo: safeEmail,
         });
+
+        if (error) {
+            console.error('Resend error:', error);
+            return NextResponse.json({ error: 'Failed to send message' }, { status: 500 });
+        }
 
         return NextResponse.json({ success: true });
     } catch (error) {

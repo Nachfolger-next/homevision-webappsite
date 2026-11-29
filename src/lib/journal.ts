@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import type { Locale } from '@/i18n-config';
+import { i18n, type Locale } from '@/i18n-config';
 
 export interface JournalArticle {
     slug: string;
@@ -26,6 +26,16 @@ export function getArticleSlugs(): string[] {
         const fullPath = path.join(JOURNAL_DIR, slug);
         return fs.statSync(fullPath).isDirectory();
     });
+}
+
+/** Locales that have their own markdown file. Missing locales fall back to English at read time. */
+export function getArticleLocales(slug: string): Locale[] {
+    const articleDir = path.join(JOURNAL_DIR, slug);
+    if (!fs.existsSync(articleDir)) return [];
+
+    return i18n.locales.filter((locale) =>
+        fs.existsSync(path.join(articleDir, `${locale}.md`))
+    );
 }
 
 export function getArticleBySlug(slug: string, lang: Locale): JournalArticle | null {

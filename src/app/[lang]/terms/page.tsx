@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
     const description = lang === 'el'
         ? 'Όροι Χρήσης και παροχής υπηρεσιών της Homevision.'
         : 'Terms of Service for Homevision property management services.';
-    return { title, description, alternates: getAlternates('/terms') };
+    return { title, description, alternates: getAlternates('/terms', lang) };
 }
 
 const labels = {

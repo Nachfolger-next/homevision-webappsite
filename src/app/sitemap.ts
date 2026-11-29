@@ -1,9 +1,19 @@
 import { MetadataRoute } from 'next';
 import { i18n } from '../i18n-config';
-import { getArticleSlugs } from '@/lib/journal';
+import { getArticleLocales, getArticleSlugs } from '@/lib/journal';
+import { getAlternates, getAvailableLocaleAlternates } from '@/lib/metadata';
+
+const baseUrl = 'https://homevision.gr';
+
+function absoluteLanguages(languages: Record<string, string>): Record<string, string> {
+    const absolute: Record<string, string> = {};
+    for (const [locale, path] of Object.entries(languages)) {
+        absolute[locale] = `${baseUrl}${path}`;
+    }
+    return absolute;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const baseUrl = 'https://homevision.gr';
 
     // Core routes that exist across all languages
     const routes = [
@@ -28,6 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                 lastModified: new Date(),
                 changeFrequency: route === '' || route === '/portfolio' ? 'weekly' : 'monthly',
                 priority: route === '' ? 1 : 0.8,
+                alternates: { languages: absoluteLanguages(getAlternates(route, locale).languages) },
             });
         }
 
@@ -37,19 +48,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             lastModified: new Date(),
             changeFrequency: 'weekly',
             priority: 0.7,
+            alternates: { languages: absoluteLanguages(getAlternates('/journal', locale).languages) },
         });
     }
 
-    // Dynamic journal article pages
+    // Journal articles ship as el.md and en.md only. Other locales reuse the
+    // English file, so they are left out of the sitemap instead of being
+    // advertised as translations.
     try {
         const articleSlugs = getArticleSlugs();
         for (const slug of articleSlugs) {
-            for (const locale of i18n.locales) {
+            const locales = getArticleLocales(slug);
+            if (locales.length === 0) continue;
+            const languages = absoluteLanguages(
+                getAvailableLocaleAlternates(`/journal/${slug}`, locales[0], locales).languages
+            );
+            for (const locale of locales) {
                 sitemapEntries.push({
                     url: `${baseUrl}/${locale}/journal/${slug}`,
                     lastModified: new Date(),
                     changeFrequency: 'monthly',
                     priority: 0.6,
+                    alternates: { languages },
                 });
             }
         }
@@ -68,6 +88,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                     lastModified: new Date(),
                     changeFrequency: 'weekly',
                     priority: 0.7,
+                    alternates: {
+                        languages: absoluteLanguages(getAlternates(`/properties/${listing.slug}`, locale).languages),
+                    },
                 });
             }
         }

@@ -540,6 +540,7 @@ function StepReveal({
     const [unlocked, setUnlocked] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [wantsAnalysisFinal, setWantsAnalysisFinal] = useState(false);
+    const [submitError, setSubmitError] = useState(false);
     const animatedMin = useAnimatedCount(unlocked ? revenue.min : 0, 2000);
     const animatedMax = useAnimatedCount(unlocked ? revenue.max : 0, 2000);
     const locationCat = classifyLocation(address);
@@ -552,27 +553,34 @@ function StepReveal({
         if (!name.trim() || !email.trim() || submitting) return;
 
         setSubmitting(true);
+        setSubmitError(false);
 
         // Cinematic scanning delay - 3 seconds
         await new Promise(resolve => setTimeout(resolve, 3000));
 
-        // Send lead to API
         try {
-            await fetch('/api/leads', {
+            const res = await fetch('/api/leads', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name, email, phone, wantsAnalysis, address, bedrooms, finish, seaView, pool, revenue }),
             });
+            const payload = await res.json().catch(() => null) as { success?: boolean } | null;
+
+            if (!res.ok || payload?.success !== true) {
+                setSubmitError(true);
+                setSubmitting(false);
+                return;
+            }
+
             trackEvent('lead_submit', 'Calculator', 'Revenue Estimate Unlocked', revenue.min);
         } catch (err) {
             console.error('Failed to send lead:', err);
+            setSubmitError(true);
+            setSubmitting(false);
+            return;
         }
 
-        // Always unlock — even if email fails, the lead had a good experience
-        // Store preference for the final screen
         setWantsAnalysisFinal(wantsAnalysis);
-
-        // Slow down the sequence for dramatic effect (extended to 6 seconds)
         setUnlocked(true);
         setTimeout(() => setSubmitted(true), 8000);
     };
@@ -835,11 +843,28 @@ function StepReveal({
                             </span>
                         </label>
 
+                        {submitError && (
+                            <p className="text-sm text-red-600 text-center leading-relaxed" role="alert">
+                                {L({
+                                    el: 'Η αποστολή απέτυχε. Καλέστε μας ή στείλτε email:',
+                                    en: 'We could not send your request. Call or email us:',
+                                    ru: 'Не удалось отправить заявку. Позвоните или напишите нам:',
+                                    tr: 'İsteğiniz gönderilemedi. Bizi arayın veya e-posta gönderin:',
+                                    bg: 'Заявката не беше изпратена. Обадете се или пишете:',
+                                    he: 'לא הצלחנו לשלוח את הבקשה. התקשרו או שלחו אימייל:',
+                                }, lang)}{' '}
+                                <a href="tel:+306949413865" className="underline font-medium">+30 694 941 3865</a>
+                                {' · '}
+                                <a href="mailto:info@homevision.gr" className="underline font-medium">info@homevision.gr</a>
+                            </p>
+                        )}
+
                         <motion.button
                             type="submit"
-                            whileHover={{ scale: 1.01, boxShadow: '0 12px 40px rgba(201, 169, 110, 0.4)' }}
-                            whileTap={{ scale: 0.99 }}
-                            className="w-full py-4 rounded-xl text-sm uppercase tracking-[0.15em] font-bold flex items-center justify-center gap-3 transition-all cursor-pointer text-white"
+                            disabled={submitting}
+                            whileHover={submitting ? {} : { scale: 1.01, boxShadow: '0 12px 40px rgba(201, 169, 110, 0.4)' }}
+                            whileTap={submitting ? {} : { scale: 0.99 }}
+                            className="w-full py-4 rounded-xl text-sm uppercase tracking-[0.15em] font-bold flex items-center justify-center gap-3 transition-all cursor-pointer text-white disabled:opacity-70 disabled:cursor-not-allowed"
                             style={{
                                 background: 'linear-gradient(135deg, #b8963d 0%, #e8d5a3 40%, #c9a96e 70%, #b8963d 100%)',
                                 backgroundSize: '200% 200%',
@@ -949,7 +974,7 @@ export default function RevenueCalculator({ lang }: { lang: Locale }) {
     return (
         <>
             <GoogleMapsLoader onLoad={() => setGoogleReady(true)} />
-            <section className="py-20 md:py-32 bg-[#f8f5f0] relative overflow-hidden">
+            <section id="calculator" className="py-20 md:py-32 bg-[#f8f5f0] relative overflow-hidden">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[var(--color-accent)] opacity-[0.02] rounded-full blur-3xl pointer-events-none" />
 
                 <div className="container relative z-10">

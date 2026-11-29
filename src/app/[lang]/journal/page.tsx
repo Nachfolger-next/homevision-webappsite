@@ -7,16 +7,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
-export const metadata: Metadata = {
-    title: 'Journal: Hospitality Insights | Homevision',
-    description: 'Expert insights, market trends, and actionable tips for short-term rental owners in Greece.',
-    openGraph: {
-        title: 'Homevision Journal',
-        description: 'Insights, trends, and stories from the world of hospitality.',
-        type: 'website',
-    },
-    alternates: getAlternates('/journal'),
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+    const { lang } = await params;
+    return {
+        title: 'Journal: Hospitality Insights | Homevision',
+        description: 'Expert insights, market trends, and actionable tips for short-term rental owners in Greece.',
+        openGraph: {
+            title: 'Homevision Journal',
+            description: 'Insights, trends, and stories from the world of hospitality.',
+            type: 'website',
+        },
+        alternates: getAlternates('/journal', lang),
+    };
+}
 
 const content = {
     title: { el: 'Journal', en: 'Journal', ru: 'Журнал', tr: 'Dergi', bg: 'Журнал', he: 'יומן' },

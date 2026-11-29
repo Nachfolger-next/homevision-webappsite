@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
     const description = lang === 'el'
         ? 'Πολιτική Απορρήτου και προστασία δεδομένων της Homevision.'
         : 'Privacy Policy and data protection for Homevision property management.';
-    return { title, description, alternates: getAlternates('/privacy') };
+    return { title, description, alternates: getAlternates('/privacy', lang) };
 }
 
 const labels = {
@@ -58,7 +58,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
                 <h2 className="text-2xl font-serif mb-4">4. Τα Δικαιώματά Σας</h2>
                 <p className="mb-4">
                     Έχετε δικαίωμα πρόσβασης, διόρθωσης, διαγραφής, ή περιορισμού της επεξεργασίας των δεδομένων σας.
-                    Για κάθε σχετικό αίτημα, επικοινωνήστε μαζί μας στο info@homevision.gr.
+                    Για κάθε σχετικό αίτημα, επικοινωνήστε μαζί μας στο <a href="mailto:info@homevision.gr" className="text-[var(--color-accent)] underline">info@homevision.gr</a>.
                 </p>
             </section>
         </>
@@ -97,7 +97,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
                 <h2 className="text-2xl font-serif mb-4">4. Your Rights</h2>
                 <p className="mb-4">
                     You have the right to access, rectify, erase, or restrict the processing of your data.
-                    For any privacy-related requests, contact us at info@homevision.gr.
+                    For any privacy-related requests, contact us at <a href="mailto:info@homevision.gr" className="text-[var(--color-accent)] underline">info@homevision.gr</a>.
                 </p>
             </section>
         </>

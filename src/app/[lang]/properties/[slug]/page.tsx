@@ -42,7 +42,7 @@ export async function generateMetadata({
             description: property.description?.slice(0, 160),
             images: property.images[0]?.url ? [property.images[0].url] : [],
         },
-        alternates: getAlternates(`/properties/${slug}`),
+        alternates: getAlternates(`/properties/${slug}`, lang),
     };
 }
 

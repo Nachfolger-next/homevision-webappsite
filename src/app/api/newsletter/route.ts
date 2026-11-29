@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { Resend } from 'resend';
 import { rateLimit, rateLimitResponse, getClientIp } from '@/lib/rate-limit';
+import { createResend } from '@/lib/resend';
 
 const newsletterSchema = z.object({
     email: z.string().email('Invalid email address'),
@@ -21,14 +21,19 @@ export async function POST(request: Request) {
     try {
         // Rate limiting
         const ip = getClientIp(request);
-        const { allowed } = rateLimit(ip);
+        const { allowed } = await rateLimit(ip);
         if (!allowed) return rateLimitResponse();
+
+        const resend = createResend();
+        if (!resend) {
+            console.error('RESEND_API_KEY is not configured');
+            return NextResponse.json({ error: 'Failed to process subscription' }, { status: 503 });
+        }
 
         const body = await request.json();
         const { email } = newsletterSchema.parse(body);
         const safeEmail = escapeHtml(email);
 
-        const resend = new Resend(process.env.RESEND_API_KEY || 'missing_key_during_build');
         const toEmail = process.env.LEAD_NOTIFICATION_EMAIL || 'info@homevision.gr';
 
         // Notify the team about the new subscriber
