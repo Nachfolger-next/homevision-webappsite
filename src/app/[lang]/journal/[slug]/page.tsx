@@ -17,12 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
 
     if (!article) {
         return {
-            title: 'Article Not Found | Homevision',
+            title: 'Article Not Found',
         };
     }
 
     return {
-        title: `${article.title} | Homevision Journal`,
+        title: article.title,
         description: article.excerpt,
         openGraph: {
             title: article.title,
@@ -72,20 +72,20 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
         '@type': 'Article',
         headline: article.title,
         description: article.excerpt,
-        image: article.img ? `https://homevision.gr${article.img}` : 'https://homevision.gr/og-image.png',
+        image: article.img ? `https://www.homevision.gr${article.img}` : 'https://www.homevision.gr/og-image.png',
         datePublished: article.date,
         dateModified: article.date,
         author: [{
             '@type': 'Person',
             name: 'Andreas Patsis', // Explicit author mapping as required by GEO
-            url: 'https://homevision.gr/about'
+            url: 'https://www.homevision.gr/about'
         }],
         publisher: {
             '@type': 'Organization',
             name: 'Homevision',
             logo: {
                 '@type': 'ImageObject',
-                url: 'https://homevision.gr/logo-color.png'
+                url: 'https://www.homevision.gr/logo-color.png'
             }
         }
     };

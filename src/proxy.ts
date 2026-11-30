@@ -12,11 +12,10 @@ function getLocale(request: NextRequest): string | undefined {
     const negotiatorHeaders: Record<string, string> = {};
     request.headers.forEach((value, key) => (negotiatorHeaders[key] = value));
 
-    // @ts-ignore locales are readonly
-    const locales: string[] = i18n.locales;
+    const locales: string[] = [...i18n.locales];
 
     // Use negotiator and intl-localematcher to get best locale
-    let languages = new Negotiator({ headers: negotiatorHeaders }).languages(
+    const languages = new Negotiator({ headers: negotiatorHeaders }).languages(
         locales
     );
 
@@ -25,19 +24,19 @@ function getLocale(request: NextRequest): string | undefined {
     return locale;
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
     const pathname = request.nextUrl.pathname;
 
     // Metadata routes must stay at the site root. The matcher also excludes
-    // them; this is a second guard if a request still reaches middleware.
+    // them; this is a second guard if a request still reaches the proxy.
     if (ROOT_METADATA.has(pathname)) {
         return NextResponse.next();
     }
 
     // Permanent redirects for retired URLs. These run before the locale
     // prefix below so /quote is not first sent to /el/quote (which 404s).
-    // next.config redirects are the primary 301 (they run before middleware);
-    // this covers the same paths if a request reaches middleware first.
+    // next.config redirects are the primary 301 (they run before the proxy);
+    // this covers the same paths if a request reaches the proxy first.
     const legacyTarget = legacyRedirectPath(pathname);
     if (legacyTarget) {
         const url = request.nextUrl.clone();

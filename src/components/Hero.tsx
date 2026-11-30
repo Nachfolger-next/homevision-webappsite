@@ -115,9 +115,10 @@ export default function Hero({ lang = 'en' }: { lang?: Locale }) {
                 />
 
                 {/* === MOBILE HEADLINE: word-level animation, smaller size === */}
-                <h1 className="md:hidden text-[2rem] font-serif font-light tracking-[-0.02em] mb-5 leading-[1.2]">
-                    <span className="sr-only">{headlineText}</span>
-                    <span aria-hidden="true">
+                {/* One H1 for the page; the two animated headlines below are visual only. */}
+                <h1 className="sr-only">{headlineText}</h1>
+                <div aria-hidden="true" className="md:hidden text-[2rem] font-serif font-light tracking-[-0.02em] mb-5 leading-[1.2]">
+                    <span>
                         {headlineLines.map((line, lineIdx) => (
                             <span key={lineIdx} className="block">
                                 {line.split(' ').map((word, wordIdx) => {
@@ -145,12 +146,11 @@ export default function Hero({ lang = 'en' }: { lang?: Locale }) {
                             </span>
                         ))}
                     </span>
-                </h1>
+                </div>
 
                 {/* === DESKTOP HEADLINE: letter-stagger (signature anchor) === */}
-                <h1 className="hidden md:block text-8xl lg:text-[10rem] font-serif font-light tracking-[-0.04em] mb-8 leading-[0.9]">
-                    <span className="sr-only">{headlineText}</span>
-                    <span aria-hidden="true" className="inline-flex flex-wrap justify-center">
+                <div aria-hidden="true" className="hidden md:block text-8xl lg:text-[10rem] font-serif font-light tracking-[-0.04em] mb-8 leading-[0.9]">
+                    <span className="inline-flex flex-wrap justify-center">
                         {headlineChars.map((char, i) => (
                             char === '\n' ? (
                                 <span key={i} className="basis-full h-0" />
@@ -172,7 +172,7 @@ export default function Hero({ lang = 'en' }: { lang?: Locale }) {
                             )
                         ))}
                     </span>
-                </h1>
+                </div>
 
                 {/* Subtitle */}
                 <motion.div

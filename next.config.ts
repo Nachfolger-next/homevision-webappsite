@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // 301 (not 308). Must be listed here so they run before middleware
+      // 301 (not 308). Must be listed here so they run before the proxy
       // locale-prefixes an unknown path into a 404.
       ...buildLegacyRedirects(),
       {

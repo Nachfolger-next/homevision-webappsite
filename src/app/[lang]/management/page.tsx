@@ -1,6 +1,6 @@
+import { pageMetadata } from '@/lib/seo';
 import { type Locale } from '@/i18n-config';
 import type { Metadata } from 'next';
-import { getAlternates } from '@/lib/metadata';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CallToAction from '@/components/CallToAction';
@@ -10,18 +10,9 @@ import { ArrowRight } from 'lucide-react';
 import VideoBackground from '@/components/VideoBackground';
 import QualityInspection from '@/components/QualityInspection';
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
-    return {
-        title: 'Full Property Management in Greece | Homevision',
-        description: 'End-to-end short-term rental management — cleaning, guest communication, dynamic pricing, maintenance, and revenue optimization. We handle everything so you don\'t have to.',
-        openGraph: {
-            title: 'Full Property Management | Homevision',
-            description: 'The art of hospitality. Full-service property management for owners who demand the best.',
-            type: 'website',
-        },
-        alternates: getAlternates('/management', lang),
-    };
+    return pageMetadata('management', lang);
 }
 
 const content = {

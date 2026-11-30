@@ -47,6 +47,13 @@ export default function Header({ lang, theme = 'light', mode = 'guest' }: { lang
         }
     };
 
+    // Owner enquiry path, shown on every page in every language.
+    const ownerCta = {
+        href: `/${lang}/services#calculator`,
+        label: { el: 'Δωρεάν Εκτίμηση', en: 'List Your Property', ru: 'Оценить доход', tr: 'Ücretsiz Değerleme', bg: 'Безплатна оценка', he: 'הערכה חינם' } as Record<string, string>,
+    };
+    const ownerLabel = ownerCta.label[lang] || ownerCta.label['en'];
+
     const activeCta = ctaConfig[mode];
     const labelObj = activeCta.label as any; // Quick cast to avoid strict index signature issue since we have a fallback
     const ctaLabel = typeof activeCta.label === 'string' ? activeCta.label : (labelObj[lang] || labelObj['en']);
@@ -77,7 +84,7 @@ export default function Header({ lang, theme = 'light', mode = 'guest' }: { lang
                     </Link>
 
                     {/* Desktop Nav */}
-                    <nav className="hidden md:flex items-center gap-8">
+                    <nav className="hidden md:flex items-center gap-5 lg:gap-8">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.href}
@@ -88,6 +95,12 @@ export default function Header({ lang, theme = 'light', mode = 'guest' }: { lang
                             </Link>
                         ))}
                         <LanguageSelector lang={lang} />
+                        <Link
+                            href={ownerCta.href}
+                            className="px-5 py-2 border border-current text-[10px] uppercase tracking-[0.15em] font-bold rounded-full hover:opacity-70 transition-opacity whitespace-nowrap"
+                        >
+                            {ownerLabel}
+                        </Link>
                         <Link
                             href={activeCta.href}
                             className="px-5 py-2 bg-[var(--color-accent)] text-white text-[10px] uppercase tracking-[0.15em] font-bold rounded-full hover:bg-[var(--color-accent-dark)] transition-colors"
@@ -140,8 +153,15 @@ export default function Header({ lang, theme = 'light', mode = 'guest' }: { lang
                                 transition={{ delay: 0.3 }}
                             >
                                 <Link
+                                    href={ownerCta.href}
+                                    className="mt-8 block text-center px-6 py-4 border border-[var(--color-accent)] text-[var(--color-accent)] text-[11px] uppercase tracking-[0.15em] font-bold rounded-lg"
+                                    onClick={() => setMobileMenuOpen(false)}
+                                >
+                                    {ownerLabel}
+                                </Link>
+                                <Link
                                     href={activeCta.href}
-                                    className="mt-8 block text-center px-6 py-4 bg-[var(--color-accent)] text-white text-[11px] uppercase tracking-[0.15em] font-bold rounded-lg"
+                                    className="mt-3 block text-center px-6 py-4 bg-[var(--color-accent)] text-white text-[11px] uppercase tracking-[0.15em] font-bold rounded-lg"
                                     onClick={() => setMobileMenuOpen(false)}
                                 >
                                     {ctaLabel}

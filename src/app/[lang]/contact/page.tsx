@@ -1,24 +1,15 @@
+import { pageMetadata } from '@/lib/seo';
 import { type Locale } from '@/i18n-config';
 import type { Metadata } from 'next';
-import { getAlternates } from '@/lib/metadata';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CallToAction from '@/components/CallToAction';
 import { Phone, Mail, MapPin, Clock, Shield, CheckCircle2 } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
-    return {
-        title: 'Contact Us | Homevision',
-        description: 'Get in touch with Homevision. Free property assessment, no commitment required. Response within 24 hours.',
-        openGraph: {
-            title: 'Contact Homevision',
-            description: 'We\'re here for you. Send us a message or give us a call.',
-            type: 'website',
-        },
-        alternates: getAlternates('/contact', lang),
-    };
+    return pageMetadata('contact', lang);
 }
 
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';

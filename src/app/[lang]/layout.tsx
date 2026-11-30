@@ -1,3 +1,4 @@
+import { SITE_URL, OG_IMAGE } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { Manrope, Cormorant_Garamond, Noto_Sans_Hebrew, Source_Serif_4 } from 'next/font/google';
 import '../globals.css';
@@ -26,7 +27,7 @@ const notoHebrew = Noto_Sans_Hebrew({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://homevision.gr'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Homevision | Premium Property Management in Greece',
     template: '%s | Homevision',
@@ -36,14 +37,7 @@ export const metadata: Metadata = {
     siteName: 'Homevision',
     type: 'website',
     locale: 'en_US',
-    images: [
-      {
-        url: 'https://homevision.gr/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Homevision — Premium Property Management in Greece',
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
@@ -68,13 +62,13 @@ export default async function RootLayout({
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': 'https://homevision.gr',
+    '@id': 'https://www.homevision.gr',
     name: 'Homevision',
     legalName: 'Homevision IKE',
     description: 'Premium short-term rental property management in Greece.',
-    url: 'https://homevision.gr',
-    logo: 'https://homevision.gr/logo-color.png',
-    image: 'https://homevision.gr/og-image.png',
+    url: 'https://www.homevision.gr',
+    logo: 'https://www.homevision.gr/logo-color.png',
+    image: 'https://www.homevision.gr/og-image.png',
     telephone: '+306949413865',
     email: 'info@homevision.gr',
     address: {

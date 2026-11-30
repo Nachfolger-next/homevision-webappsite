@@ -1,17 +1,14 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Locale } from '@/i18n-config';
-import { getAlternates } from '@/lib/metadata';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
-    const title = lang === 'el' ? 'Πολιτική Απορρήτου | Homevision' : 'Privacy Policy | Homevision';
-    const description = lang === 'el'
-        ? 'Πολιτική Απορρήτου και προστασία δεδομένων της Homevision.'
-        : 'Privacy Policy and data protection for Homevision property management.';
-    return { title, description, alternates: getAlternates('/privacy', lang) };
+    return pageMetadata('privacy', lang);
 }
 
 const labels = {

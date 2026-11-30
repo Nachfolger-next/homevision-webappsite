@@ -1,6 +1,6 @@
+import { pageMetadata } from '@/lib/seo';
 import { type Locale } from '@/i18n-config';
 import type { Metadata } from 'next';
-import { getAlternates } from '@/lib/metadata';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CallToAction from '@/components/CallToAction';
@@ -9,18 +9,9 @@ import NoiseOverlay from '@/components/NoiseOverlay';
 import PortfolioGrid from '@/components/PortfolioGrid';
 import Link from 'next/link';
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
-    return {
-        title: 'Our Properties | Homevision',
-        description: 'Explore our curated portfolio of premium short-term rental properties across Thessaloniki and the Greek Islands.',
-        openGraph: {
-            title: 'Curated Portfolio | Homevision',
-            description: 'A collection of unique residences we manage across Greece.',
-            type: 'website',
-        },
-        alternates: getAlternates('/portfolio', lang),
-    };
+    return pageMetadata('portfolio', lang);
 }
 
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';

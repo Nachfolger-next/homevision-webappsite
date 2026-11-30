@@ -1,24 +1,15 @@
+import { pageMetadata } from '@/lib/seo';
 import { type Locale } from '@/i18n-config';
 import type { Metadata } from 'next';
-import { getAlternates } from '@/lib/metadata';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
-    return {
-        title: 'Journal: Hospitality Insights | Homevision',
-        description: 'Expert insights, market trends, and actionable tips for short-term rental owners in Greece.',
-        openGraph: {
-            title: 'Homevision Journal',
-            description: 'Insights, trends, and stories from the world of hospitality.',
-            type: 'website',
-        },
-        alternates: getAlternates('/journal', lang),
-    };
+    return pageMetadata('journal', lang);
 }
 
 const content = {

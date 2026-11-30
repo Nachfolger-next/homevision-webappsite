@@ -1,24 +1,15 @@
+import { pageMetadata } from '@/lib/seo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CallToAction from '@/components/CallToAction';
 import Image from 'next/image';
 import { Locale } from '@/i18n-config';
 import type { Metadata } from 'next';
-import { getAlternates } from '@/lib/metadata';
 import { Target, Gem, Users, Lightbulb } from 'lucide-react';
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
-    return {
-        title: 'About Us | Homevision',
-        description: 'Meet the team behind Homevision. Learn about our story, values, and mission to elevate hospitality across Greece.',
-        openGraph: {
-            title: 'About Homevision',
-            description: 'Elevating hospitality to an art form. Premium property management in Greece since 2023.',
-            type: 'website',
-        },
-        alternates: getAlternates('/about', lang),
-    };
+    return pageMetadata('about', lang);
 }
 
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';
@@ -105,13 +96,13 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
         '@type': 'AboutPage',
         name: 'About Homevision',
         description: 'Meet the team behind Homevision. Learn about our story, values, and mission to elevate hospitality across Greece.',
-        url: 'https://homevision.gr/about',
+        url: 'https://www.homevision.gr/about',
         publisher: {
             '@type': 'Organization',
             name: 'Homevision',
             logo: {
                 '@type': 'ImageObject',
-                url: 'https://homevision.gr/logo-color.png'
+                url: 'https://www.homevision.gr/logo-color.png'
             }
         }
     };

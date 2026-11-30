@@ -6,6 +6,7 @@ import { ChevronDown, Check, ShieldCheck } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CallToAction from '@/components/CallToAction';
+import RevenueCalculator from '@/components/RevenueCalculator';
 import Image from 'next/image';
 import { Locale } from '@/i18n-config';
 import { Dictionary } from '@/lib/get-dictionary';
@@ -375,6 +376,7 @@ export default function ServicesClient({ lang, dict }: { lang: Locale, dict: Dic
                 </div>
             </section>
 
+            <RevenueCalculator lang={lang} />
             <CallToAction lang={lang} />
             <Footer lang={lang} />
         </main>

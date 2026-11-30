@@ -1,9 +1,10 @@
+import { SITE_URL } from '@/lib/seo';
 import { MetadataRoute } from 'next';
 import { i18n } from '../i18n-config';
 import { getArticleLocales, getArticleSlugs } from '@/lib/journal';
 import { getAlternates, getAvailableLocaleAlternates } from '@/lib/metadata';
 
-const baseUrl = 'https://homevision.gr';
+const baseUrl = SITE_URL;
 
 function absoluteLanguages(languages: Record<string, string>): Record<string, string> {
     const absolute: Record<string, string> = {};

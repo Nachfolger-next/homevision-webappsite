@@ -2,13 +2,13 @@ export default function JsonLd() {
     const organizationSchema = {
         '@context': 'https://schema.org',
         '@type': 'LocalBusiness',
-        '@id': 'https://homevision.gr',
+        '@id': 'https://www.homevision.gr',
         name: 'Homevision',
         legalName: 'Homevision IKE',
         description: 'Premium short-term rental property management in Greece. Full-service management for Thessaloniki, Chalkidiki, Athens, and the Greek Islands.',
-        url: 'https://homevision.gr',
-        logo: 'https://homevision.gr/logo-color.png',
-        image: 'https://homevision.gr/og-image.png',
+        url: 'https://www.homevision.gr',
+        logo: 'https://www.homevision.gr/logo-color.png',
+        image: 'https://www.homevision.gr/og-image.png',
         telephone: '+306949413865',
         email: 'info@homevision.gr',
         address: {
