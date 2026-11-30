@@ -362,7 +362,7 @@
   "booking.step4Confirmed": "Booking confirmed — you're all set!",
   "services": {
     "title": "Our Services",
-    "subtitle": "Two tiers of service, one goal: maximizing your property's potential.",
+    "subtitle": "Three ways to work with us, one goal: maximizing your property's potential.",
     "steps": [
       {
         "num": "01",
@@ -411,12 +411,28 @@
           "Owner Portal Access",
           "Direct Booking Website (0% commission)"
         ]
+      },
+      "compliance": {
+        "label": "Compliance Only",
+        "desc": "You manage your own Airbnb and Booking.com listings. We handle the tax office.",
+        "features": [
+          "Registration in the Short-Term Rental Registry (AMA)",
+          "AADE short-term stay declaration for every booking",
+          "Climate Resilience Fee (ΤΑΚΚ) calculation",
+          "Legal receipts & invoices via myDATA",
+          "Guest data collection",
+          "Works with your own Airbnb & Booking.com accounts"
+        ]
       }
     },
     "faqs": [
       {
-        "q": "What commission do you charge?",
-        "a": "Full Management is 20% of revenue, Digital is 12%. No hidden fees, no setup costs. You only pay when you earn."
+        "q": "How much do your services cost?",
+        "a": "Full Management starts at 15% of revenue; the final rate is set after a free assessment of your property. Digital Management is a flat €149 per listing per month. Compliance is a €19 add-on to Digital, or €49 per listing per month on its own plus a €49 one-time setup. All prices exclude VAT."
+      },
+      {
+        "q": "What does the compliance service include?",
+        "a": "We register your property in the Short-Term Rental Registry (AMA), submit the short-term stay declaration to AADE for every booking, calculate the Climate Resilience Fee (ΤΑΚΚ) and issue the legal receipts through myDATA. It works even if you manage your own Airbnb and Booking.com accounts. We do not provide tax advice or file your income tax or VAT returns; your accountant still handles those."
       },
       {
         "q": "Can I switch between plans?",
@@ -471,11 +487,24 @@
     "howItWorks": "How It Works",
     "threeSimpleSteps": "Three Simple Steps",
     "chooseYourPlan": "Choose Your Plan",
-    "bothPlansInclude": "Both plans include full owner portal access and dedicated account management.",
+    "bothPlansInclude": "Clear pricing, no hidden fees. All prices exclude VAT.",
     "recommended": "Recommended",
     "commission": "commission",
     "getStarted": "Get Started",
     "faqTitle": "FAQ",
-    "faqDesc": "Everything you need to know before getting started."
+    "faqDesc": "Everything you need to know before getting started.",
+    "pricing": {
+      "from": "from",
+      "ofRevenue": "of revenue",
+      "perListing": "/ listing / month",
+      "plusVat": "+ VAT",
+      "fullNote": "Final rate set after a free property assessment.",
+      "digitalNote": "Flat fee. You keep 100% of the upside.",
+      "complianceNote": "+ €49 one-time setup (AMA registration & connection).",
+      "addonTitle": "Compliance add-on",
+      "addonPrice": "+ €19 / listing / month",
+      "addonDesc": "We handle AMA, AADE short-term stay declarations, the Climate Resilience Fee (ΤΑΚΚ) and receipts for you. Available with Digital Management.",
+      "recommendedAddon": "Recommended"
+    }
   }
 }

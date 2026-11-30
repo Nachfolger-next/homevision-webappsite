@@ -360,7 +360,7 @@
   "booking.step4Confirmed": "Rezervasyon onaylandı — her şey hazır!",
   "services": {
     "title": "Hizmetlerimiz",
-    "subtitle": "İki hizmet seviyesi, tek bir hedef: mülkünüzün potansiyelini maksimize etmek.",
+    "subtitle": "Üç çalışma modeli, tek hedef: mülkünüzden en yüksek getiri.",
     "steps": [
       {
         "num": "01",
@@ -409,12 +409,28 @@
           "Sahip Portalı Erişimi",
           "Doğrudan Rezervasyon Sitesi"
         ]
+      },
+      "compliance": {
+        "label": "Yalnızca Uyumluluk",
+        "desc": "Airbnb ve Booking.com ilanlarınızı kendiniz yönetirsiniz. Vergi dairesi işlerini biz hallederiz.",
+        "features": [
+          "Kısa Süreli Kiralama Siciline (AMA) kayıt",
+          "Her rezervasyon için AADE kısa süreli konaklama beyanı",
+          "İklim Krizi Dayanıklılık Ücreti (ΤΑΚΚ) hesaplama",
+          "myDATA üzerinden yasal makbuz ve faturalar",
+          "Misafir bilgilerinin toplanması",
+          "Kendi Airbnb ve Booking.com hesaplarınızla çalışır"
+        ]
       }
     },
     "faqs": [
       {
-        "q": "Ne kadar komisyon alıyorsunuz?",
-        "a": "Tam Yönetim gelirin %20'si, Dijital %12'sidir. Gizli ücret yoktur."
+        "q": "Hizmetlerinizin ücreti nedir?",
+        "a": "Tam Yönetim gelirin %15'inden başlar; nihai oran mülkünüzün ücretsiz değerlendirmesinden sonra belirlenir. Dijital Yönetim, mülk başına aylık sabit €149'dur. Uyumluluk, Dijital Yönetim'e €19 eklenti olarak ya da tek başına mülk başına aylık €49 ve €49 tek seferlik kurulumla sunulur. Fiyatlara KDV dahil değildir."
+      },
+      {
+        "q": "Uyumluluk hizmeti neleri kapsar?",
+        "a": "Mülkünüzü Kısa Süreli Kiralama Siciline (AMA) kaydeder, her rezervasyon için AADE beyanını gönderir, İklim Krizi Dayanıklılık Ücretini (ΤΑΚΚ) hesaplar ve yasal makbuzları myDATA üzerinden düzenleriz. Airbnb ve Booking.com hesaplarınızı kendiniz yönetseniz bile çalışır. Vergi danışmanlığı yapmıyor, gelir vergisi veya KDV beyannamesi vermiyoruz; bunlar muhasebecinizde kalır."
       },
       {
         "q": "Planlar arasında geçiş yapabilir miyim?",
@@ -469,12 +485,25 @@
     "howItWorks": "Nasıl Çalışır",
     "threeSimpleSteps": "Üç Basit Adım",
     "chooseYourPlan": "Paketinizi Seçin",
-    "bothPlansInclude": "Her iki plan da sahip portalı erişimi içerir.",
+    "bothPlansInclude": "Şeffaf fiyatlar, gizli ücret yok. Fiyatlara KDV dahil değildir.",
     "recommended": "Önerilen",
     "commission": "komisyon",
     "getStarted": "Başlayın",
     "faqTitle": "SSS",
-    "faqDesc": "Başlamadan önce bilmeniz gereken her şey."
+    "faqDesc": "Başlamadan önce bilmeniz gereken her şey.",
+    "pricing": {
+      "from": "başlangıç",
+      "ofRevenue": "gelir üzerinden",
+      "perListing": "/ mülk / ay",
+      "plusVat": "+ KDV",
+      "fullNote": "Nihai oran, ücretsiz mülk değerlendirmesinden sonra belirlenir.",
+      "digitalNote": "Sabit ücret. Gelir artışının tamamı sizde kalır.",
+      "complianceNote": "+ €49 tek seferlik kurulum (AMA kaydı ve bağlantı).",
+      "addonTitle": "Uyumluluk eklentisi",
+      "addonPrice": "+ €19 / mülk / ay",
+      "addonDesc": "AMA, AADE kısa süreli konaklama beyanları, İklim Krizi Dayanıklılık Ücreti (ΤΑΚΚ) ve makbuzları sizin için yönetiriz. Dijital Yönetim ile kullanılabilir.",
+      "recommendedAddon": "Önerilir"
+    }
   },
   "property.whereYouWillSleep": "Nerede uyuyacaksınız",
   "property.bedType": "Yatak odası"
