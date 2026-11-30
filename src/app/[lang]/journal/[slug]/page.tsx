@@ -148,6 +148,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
                     <div className="prose prose-neutral prose-lg lg:prose-xl max-w-none prose-headings:font-serif prose-headings:tracking-[-0.02em] prose-a:text-[var(--color-accent)] prose-a:no-underline hover:prose-a:text-[var(--color-accent-dark)] prose-img:rounded-xl">
                         <ReactMarkdown
                             components={{
+                                // The page already renders the article title as the H1,
+                                // so a "# Heading" inside the markdown becomes an H2.
+                                // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                                h1: ({ node, ...props }) => <h2 {...props} />,
                                 code(props) {
                                     const { className, children, node, ...rest } = props;
                                     const match = /language-(\w+)/.exec(className || '');
