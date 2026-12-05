@@ -3,6 +3,11 @@ import { buildLegacyRedirects } from "./src/lib/legacy-redirects";
 
 const nextConfig: NextConfig = {
   images: {
+    // Hobby Image Optimization is capped at 5,000 transformations. Past that,
+    // /_next/image answers 402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED and
+    // photos fail to load. Serve the original file instead (local public
+    // assets, Unsplash, and Hostaway S3). No custom loader is configured.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
