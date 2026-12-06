@@ -62,7 +62,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
             name: 'Andreas Patsis',
             role: { el: 'Ιδρυτής & CEO', en: 'Founder & CEO', ru: 'Основатель и CEO', tr: 'Kurucu & CEO', bg: 'Основател и CEO', he: 'מייסד ומנכ"ל' },
             bio: { el: 'Πάνω από 10 χρόνια εμπειρίας στον κλάδο. Χαράσσει τη στρατηγική για να μετατρέψει το ακίνητό σας σε κορυφαία επιλογή.', en: 'Over a decade in Greek hospitality. He builds the strategy that turns your property into a market leader — and keeps you informed every step of the way.', ru: 'Более 10 лет в индустрии. Разрабатывает стратегию, превращающую вашу недвижимость в лидера рынка.', tr: '10 yılı aşkın sektör deneyimi. Mülkünüzü en iyi performans gösteren varlığa dönüştürmek için stratejiyi belirler.', bg: 'Над 10 години в индустрията. Изгражда стратегията, която превръща имота ви в топ избор.', he: 'למעלה מעשור בתעשייה. הוא בונה את האסטרטגיה שהופכת את הנכס שלכם לנכס מוביל.' },
-            img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop',
+            img: '/Andreas_Patsis.webp',
         },
         {
             name: 'Nikos Papageorgiou',
