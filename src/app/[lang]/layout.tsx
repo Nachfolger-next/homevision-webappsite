@@ -93,6 +93,7 @@ export default async function RootLayout({
   return (
     <html lang={lang} dir={dir} className={`${manrope.variable} ${cormorant.variable} ${sourceSerif.variable} ${notoHebrew.variable}`}>
       <head>
+        <meta name="business-profile-verification" content="VOFLkbwVU3gBTyNmgU2ccPiJf4m-6Q-9qLqbcLUCoT8" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       </head>
       <body className={manrope.className}>
