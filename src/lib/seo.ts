@@ -120,12 +120,12 @@ const COPY: Record<PageKey, Record<Locale, Copy>> = {
         he: { title: 'יומן', description: 'תובנות, מגמות שוק וטיפים לבעלי נכסים להשכרה לטווח קצר ביוון.' },
     },
     properties: {
-        el: { title: 'Ακίνητα | Κράτηση Απευθείας', description: 'Κλείστε απευθείας διαμερίσματα και κατοικίες διακοπών στη Θεσσαλονίκη με την καλύτερη τιμή, χωρίς προμήθειες πλατφορμών.' },
-        en: { title: 'Properties | Book Direct', description: 'Browse and book premium vacation rentals in Thessaloniki. Best rate guaranteed when you book direct with Homevision.' },
-        ru: { title: 'Апартаменты | Прямое бронирование', description: 'Бронируйте апартаменты в Салониках напрямую по лучшей цене, без комиссий платформ.' },
-        tr: { title: 'Mülkler | Doğrudan Rezervasyon', description: 'Selanik’teki tatil evlerini en iyi fiyatla, platform komisyonu olmadan doğrudan rezerve edin.' },
-        bg: { title: 'Имоти | Директна резервация', description: 'Резервирайте апартаменти в Солун директно на най-добра цена, без комисионни на платформи.' },
-        he: { title: 'נכסים | הזמנה ישירה', description: 'הזמינו דירות נופש בסלוניקי ישירות במחיר הטוב ביותר, ללא עמלות פלטפורמה.' },
+        el: { title: 'Διαμερίσματα στη Θεσσαλονίκη', description: 'Διαμερίσματα στη Θεσσαλονίκη. Ελέγξτε ημερομηνίες και στείλτε αίτημα απευθείας στη Homevision.' },
+        en: { title: 'Thessaloniki apartments', description: 'Thessaloniki apartments. Check dates and request a stay directly with Homevision.' },
+        ru: { title: 'Апартаменты в Салониках', description: 'Апартаменты в Салониках. Выберите даты и отправьте запрос напрямую в Homevision.' },
+        tr: { title: 'Selanik’te daireler', description: 'Selanik’te daireler. Tarihleri kontrol edip doğrudan Homevision’a talep gönderin.' },
+        bg: { title: 'Апартаменти в Солун', description: 'Апартаменти в Солун. Проверете датите и изпратете запитване директно до Homevision.' },
+        he: { title: 'דירות בסלוניקי', description: 'דירות בסלוניקי. בדקו תאריכים ושלחו בקשת הזמנה ישירות ל-Homevision.' },
     },
     privacy: {
         el: { title: 'Πολιτική Απορρήτου', description: 'Πολιτική Απορρήτου και προστασία δεδομένων της Homevision.' },

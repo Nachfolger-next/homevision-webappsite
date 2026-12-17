@@ -156,12 +156,12 @@ export default function PropertiesClient({ lang, initialListings, dict }: Proper
     }, [listings, availableIds, hasSearched, filters]);
 
     const headlineText: Record<Locale, string> = {
-        el: 'Βρείτε τη Διαμονή σας',
-        en: 'Find Your Stay',
-        ru: 'Найдите своё жильё',
-        tr: 'Konaklamanızı Bulun',
-        bg: 'Намерете престоя си',
-        he: 'מצאו את השהייה שלכם',
+        el: 'Διαμερίσματα στη Θεσσαλονίκη',
+        en: 'Thessaloniki apartments',
+        ru: 'Апартаменты в Салониках',
+        tr: 'Selanik’te daireler',
+        bg: 'Апартаменти в Солун',
+        he: 'דירות בסלוניקי',
     };
 
     const subtitleText: Record<Locale, string> = {
@@ -328,7 +328,7 @@ export default function PropertiesClient({ lang, initialListings, dict }: Proper
                         />
 
                         <motion.h1
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={false}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.3 }}
                             className="font-serif text-4xl md:text-7xl text-white font-light tracking-[-0.03em] mb-4 md:text-center"

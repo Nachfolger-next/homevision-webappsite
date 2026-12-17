@@ -48,11 +48,17 @@ export function proxy(request: NextRequest) {
     const hostname = request.headers.get('host') || '';
     const isBookingSubdomain = hostname.startsWith('booking.');
 
+    function redirectPath(path: string) {
+        const url = request.nextUrl.clone();
+        url.pathname = path;
+        return NextResponse.redirect(url);
+    }
+
     if (isBookingSubdomain) {
         // Redirect root / to /properties
         if (pathname === '/') {
             const locale = getLocale(request);
-            return NextResponse.redirect(new URL(`/${locale}/properties`, request.url));
+            return redirectPath(`/${locale}/properties`);
         }
 
         // Redirect exact locale root (e.g. /en or /el) to /en/properties or /el/properties
@@ -61,7 +67,7 @@ export function proxy(request: NextRequest) {
         );
         if (isExactLocaleRoot) {
             const locale = pathname.split('/')[1];
-            return NextResponse.redirect(new URL(`/${locale}/properties`, request.url));
+            return redirectPath(`/${locale}/properties`);
         }
     }
 
@@ -76,12 +82,7 @@ export function proxy(request: NextRequest) {
 
         // e.g. incoming request is /products
         // The new URL is now /en-US/products
-        return NextResponse.redirect(
-            new URL(
-                `/${locale}${pathname.startsWith('/') ? '' : '/'}${pathname}`,
-                request.url
-            )
-        );
+        return redirectPath(`/${locale}${pathname}`);
     }
 }
 

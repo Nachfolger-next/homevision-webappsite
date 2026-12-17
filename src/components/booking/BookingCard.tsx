@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Users, Tag, ChevronDown, ChevronUp, Shield, Sparkles } from 'lucide-react';
 import PriceCalendar from './PriceCalendar';
@@ -65,16 +65,11 @@ export default function BookingCard({
     const [couponCode, setCouponCode] = useState('');
     const [showCoupon, setShowCoupon] = useState(false);
     const [dynamicMinNights, setDynamicMinNights] = useState(minNights);
-    const isFirstRender = useRef(true);
 
     const today = new Date().toISOString().split('T')[0];
 
-    // Auto-fetch pricing when dates or guests change (skip initial render)
+    // Include dates supplied in a deep link on the first render.
     useEffect(() => {
-        if (isFirstRender.current) {
-            isFirstRender.current = false;
-            return;
-        }
         if (!checkIn || !checkOut || !onPricingChange) return;
         const timer = setTimeout(() => {
             onPricingChange({ checkIn, checkOut, guests, couponCode: couponCode || undefined });

@@ -1,4 +1,6 @@
-import { Suspense } from 'react';
+import { formatHour } from '@/lib/booking-hours';
+import { SITE_URL } from '@/lib/seo';
+import { listingCopy } from '@/lib/booking-copy';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import PropertyDetailClient from '@/components/booking/PropertyDetailClient';
@@ -34,12 +36,14 @@ export async function generateMetadata({
         };
     }
 
+    const { title, description } = listingCopy(property, lang as Locale);
     return {
-        title: `${property.name} | Book Direct`,
-        description: property.description?.slice(0, 160) || `Book ${property.name} in ${property.city}. ${property.bedroomsNumber} bedrooms, sleeps ${property.personCapacity}. Best rate guaranteed.`,
+        title,
+        description,
         openGraph: {
-            title: property.name,
-            description: property.description?.slice(0, 160),
+            title,
+            description,
+            url: `${SITE_URL}/${lang}/properties/${property.slug}`,
             images: property.images[0]?.url ? [property.images[0].url] : [],
         },
         alternates: getAlternates(`/properties/${slug}`, lang),
@@ -55,13 +59,16 @@ export default async function PropertyPage({
     const [property, amenities, englishAmenities, dict] = await Promise.all([
         getListingBySlug(slug, lang),
         getAmenities(lang),
-        lang === 'en' ? getAmenities('en') : getAmenities('en'),
+        getAmenities('en'),
         getDictionary(lang as Locale),
     ]);
 
     if (!property) {
         notFound();
     }
+
+    const { title, description } = listingCopy(property, lang as Locale);
+    const url = `${SITE_URL}/${lang}/properties/${property.slug}`;
 
     // Build a simple id → name map for the client component
     const amenityMap: Record<number, string> = {};
@@ -83,13 +90,15 @@ export default async function PropertyPage({
                     __html: JSON.stringify({
                         '@context': 'https://schema.org',
                         '@type': 'VacationRental',
-                        name: property.name,
-                        description: property.description,
+                        identifier: String(property.id),
+                        '@id': `${url}#rental`,
+                        url,
+                        name: title,
+                        description,
                         image: property.images.map((img) => img.url),
                         address: {
                             '@type': 'PostalAddress',
                             addressLocality: property.city,
-                            addressRegion: property.publicAddress,
                             addressCountry: 'GR',
                         },
                         geo: {
@@ -97,29 +106,28 @@ export default async function PropertyPage({
                             latitude: property.lat,
                             longitude: property.lng,
                         },
-                        numberOfBedrooms: property.bedroomsNumber,
-                        numberOfBathroomsTotal: property.bathroomsNumber,
-                        occupancy: {
-                            '@type': 'QuantitativeValue',
-                            maxValue: property.personCapacity,
+                        containsPlace: {
+                            '@type': 'Accommodation',
+                            numberOfBedrooms: property.bedroomsNumber,
+                            numberOfBathroomsTotal: property.bathroomsNumber,
+                            occupancy: {
+                                '@type': 'QuantitativeValue',
+                                value: property.personCapacity,
+                            },
                         },
                         petsAllowed: property.petsAllowed,
-                        checkinTime: `${property.checkInTimeStart}:00`,
-                        checkoutTime: `${property.checkOutTime}:00`,
-                        ...(property.rating && {
-                            aggregateRating: {
-                                '@type': 'AggregateRating',
-                                ratingValue: property.rating,
-                                bestRating: 10,
-                            },
-                        }),
-                        priceRange: `€${property.price}`,
-                    }),
+                        checkinTime: formatHour(property.checkInTimeStart),
+                        checkoutTime: formatHour(property.checkOutTime),
+                    }).replace(/</g, '\\u003c'),
                 }}
             />
-            <Suspense>
-                <PropertyDetailClient property={property} lang={lang as Locale} amenityMap={amenityMap} englishAmenityMap={englishAmenityMap} dict={dict} />
-            </Suspense>
+            <PropertyDetailClient
+                property={{ ...property, name: title }}
+                lang={lang as Locale}
+                amenityMap={amenityMap}
+                englishAmenityMap={englishAmenityMap}
+                dict={dict}
+            />
         </>
     );
 }

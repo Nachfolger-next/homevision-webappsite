@@ -1,8 +1,10 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { Suspense, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
+import { formatHour } from '@/lib/booking-hours';
+import { trackEvent } from '@/components/GoogleAnalytics';
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -125,11 +127,9 @@ export default function PropertyDetailClient({
     englishAmenityMap,
     dict,
 }: PropertyDetailClientProps) {
-    const router = useRouter();
-    const searchParams = useSearchParams();
-    const initialCheckIn = searchParams.get('checkIn') || '';
-    const initialCheckOut = searchParams.get('checkOut') || '';
-    const initialGuests = parseInt(searchParams.get('guests') || '2', 10);
+    const arrival = formatHour(property.checkInTimeStart);
+    const latestArrival = formatHour(property.checkInTimeEnd);
+    const departure = formatHour(property.checkOutTime);
     const [reviews, setReviews] = useState<HostawayReview[]>([]);
     const [bookingStep, setBookingStep] = useState<'browse' | 'form'>('browse');
     const [pricingLoading, setPricingLoading] = useState(false);
@@ -183,36 +183,6 @@ export default function PropertyDetailClient({
         fetchReviews();
     }, [property.id]);
 
-    // Auto-fetch pricing when dates arrive from URL search params
-    useEffect(() => {
-        if (initialCheckIn && initialCheckOut) {
-            (async () => {
-                setPricingLoading(true);
-                try {
-                    const res = await fetch('/api/hostaway/pricing', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            listingId: property.id,
-                            startDate: initialCheckIn,
-                            endDate: initialCheckOut,
-                            guests: initialGuests,
-                        }),
-                    });
-                    const data = await res.json();
-                    if (data.success) {
-                        setPricingData(data.data);
-                    }
-                } catch (err) {
-                    console.error('Auto-pricing failed:', err);
-                } finally {
-                    setPricingLoading(false);
-                }
-            })();
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
-
     // Handle booking request (first step: calculate price)
     const handleBookingRequest = async (params: {
         checkIn: string;
@@ -246,6 +216,7 @@ export default function PropertyDetailClient({
 
             if (data.success) {
                 setPricingData(data.data);
+                trackEvent('booking_form_open', 'booking', String(property.id));
                 setBookingStep('form');
             }
         } catch (err) {
@@ -318,6 +289,7 @@ export default function PropertyDetailClient({
             const data = await res.json();
 
             if (data.success) {
+                trackEvent('generate_lead', 'booking', String(property.id));
                 setBookingSuccess(true);
                 setConfirmationId(data.data.reservationId);
             }
@@ -431,7 +403,7 @@ export default function PropertyDetailClient({
                         <div>
                             {/* ── Property Header ── */}
                             <motion.div
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={false}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.5 }}
                                 className="pb-8"
@@ -483,7 +455,7 @@ export default function PropertyDetailClient({
 
                             {/* ── Description ── */}
                             <motion.section
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={false}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.5, delay: 0.05 }}
                                 className="py-8"
@@ -525,7 +497,7 @@ export default function PropertyDetailClient({
 
                             {/* ── Amenities ── */}
                             <motion.section
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={false}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.5, delay: 0.1 }}
                                 className="py-8"
@@ -577,7 +549,7 @@ export default function PropertyDetailClient({
 
                             {/* ── House Rules ── */}
                             <motion.section
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={false}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.5, delay: 0.15 }}
                                 className="py-8"
@@ -586,22 +558,26 @@ export default function PropertyDetailClient({
                                     {t(dict, 'property.houseRules')}
                                 </h2>
                                 <div className="space-y-4">
-                                    <div className="flex items-center gap-4">
-                                        <Clock size={20} className="text-[var(--color-neutral-500)] flex-shrink-0" />
-                                        <div>
-                                            <p className="text-[15px] text-[var(--color-text)]">
-                                                {t(dict, 'property.checkIn')}: {property.checkInTimeStart}:00 – {property.checkInTimeEnd}:00
-                                            </p>
+                                    {arrival && (
+                                        <div className="flex items-center gap-4">
+                                            <Clock size={20} className="text-[var(--color-neutral-500)] flex-shrink-0" />
+                                            <div>
+                                                <p className="text-[15px] text-[var(--color-text)]">
+                                                    {t(dict, 'property.checkIn')}: {arrival}{latestArrival ? ` – ${latestArrival}` : ''}
+                                                </p>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div className="flex items-center gap-4">
-                                        <Clock size={20} className="text-[var(--color-neutral-500)] flex-shrink-0" />
-                                        <div>
-                                            <p className="text-[15px] text-[var(--color-text)]">
-                                                {t(dict, 'property.checkoutBefore')} {property.checkOutTime}:00
-                                            </p>
+                                    )}
+                                    {departure && (
+                                        <div className="flex items-center gap-4">
+                                            <Clock size={20} className="text-[var(--color-neutral-500)] flex-shrink-0" />
+                                            <div>
+                                                <p className="text-[15px] text-[var(--color-text)]">
+                                                    {t(dict, 'property.checkoutBefore')} {departure}
+                                                </p>
+                                            </div>
                                         </div>
-                                    </div>
+                                    )}
                                     {property.minNights > 1 && (
                                         <div className="flex items-center gap-4">
                                             <BedDouble size={20} className="text-[var(--color-neutral-500)] flex-shrink-0" />
@@ -620,7 +596,7 @@ export default function PropertyDetailClient({
                             {reviews.length > 0 && (
                                 <motion.section
                                     id="reviews"
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={false}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.5, delay: 0.2 }}
                                     className="py-8"
@@ -670,21 +646,20 @@ export default function PropertyDetailClient({
                         {/* ═══════════════════════════════════
                             Right Column: Booking Card
                         ═══════════════════════════════════ */}
-                        <BookingCard
-                            price={property.price}
-                            onBookingRequest={handleBookingRequest}
-                            onPricingChange={handlePricingChange}
-                            loading={pricingLoading}
-                            pricingData={pricingData}
-                            minNights={property.minNights}
-                            initialCheckIn={initialCheckIn}
-                            initialCheckOut={initialCheckOut}
-                            initialGuests={initialGuests}
-                            maxGuests={property.personCapacity}
-                            listingId={property.id}
-                            dict={dict}
-                            lang={lang}
-                        />
+                        <Suspense fallback={<div aria-busy="true" />}>
+                            <QueryBookingCard
+                                price={property.price}
+                                onBookingRequest={handleBookingRequest}
+                                onPricingChange={handlePricingChange}
+                                loading={pricingLoading}
+                                pricingData={pricingData}
+                                minNights={property.minNights}
+                                maxGuests={property.personCapacity}
+                                listingId={property.id}
+                                dict={dict}
+                                lang={lang}
+                            />
+                        </Suspense>
                     </div>
                 </div>
             </main>
@@ -757,5 +732,23 @@ function ReviewCard({ review, dict, lang }: { review: HostawayReview; dict: Dict
                 </div>
             )}
         </div>
+    );
+}
+
+// Only the dates widget requires the request query. Keep the listing prerenderable.
+function QueryBookingCard(props: React.ComponentProps<typeof BookingCard>) {
+    const query = useSearchParams();
+    const checkIn = query.get('checkIn') || '';
+    const checkOut = query.get('checkOut') || '';
+    const guests = Number(query.get('guests'));
+    const count = Number.isInteger(guests) && guests > 0 ? guests : 2;
+    return (
+        <BookingCard
+            {...props}
+            key={`${checkIn}/${checkOut}/${count}`}
+            initialCheckIn={checkIn}
+            initialCheckOut={checkOut}
+            initialGuests={Math.min(count, props.maxGuests ?? count)}
+        />
     );
 }

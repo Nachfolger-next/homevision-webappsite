@@ -1,3 +1,4 @@
+import { listingSlug, directDescription } from './booking-copy';
 // ============================================================
 // Hostaway API Client
 // Handles OAuth2 auth, token caching, and all booking endpoints
@@ -173,18 +174,6 @@ async function hostawayFetch<T>(
     return data.result;
 }
 
-// ─── Slug Generation ────────────────────────────────────────
-
-function generateSlug(name: string, id: number): string {
-    const base = name
-        .toLowerCase()
-        .replace(/[^a-z0-9\s-]/g, '')
-        .replace(/\s+/g, '-')
-        .replace(/-+/g, '-')
-        .trim();
-    return `${base}-${id}`;
-}
-
 // ─── Dictionary Caching ─────────────────────────────────────
 
 let cachedBedTypes: HostawayBedTypeDictionary[] | null = null;
@@ -244,9 +233,9 @@ async function sanitizeListing(
 
     return {
         id: listing.id,
-        slug: generateSlug(listing.name, listing.id),
+        slug: listingSlug(listing.name, listing.id),
         name: listing.name, // Titles should always remain in their original English form
-        description: tDesc || listing.description,
+        description: directDescription(tDesc || listing.description || ''),
         city: listing.city,
         publicAddress: listing.publicAddress,
         price: listing.price,
@@ -308,7 +297,7 @@ export async function getListingBySlug(
     lang: string = 'en'
 ): Promise<PropertyListing | null> {
     const listings = await hostawayFetch<HostawayListing[]>('/listings');
-    const matched = listings.find((l) => generateSlug(l.name, l.id) === slug);
+    const matched = listings.find((l) => listingSlug(l.name, l.id) === slug);
     if (!matched) return null;
 
     const sanitized = await sanitizeListing(matched, lang, false);
