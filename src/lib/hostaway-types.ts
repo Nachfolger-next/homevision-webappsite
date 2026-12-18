@@ -226,7 +226,7 @@ export interface PropertyListing {
     lat: number;
     lng: number;
     checkInTimeStart: number;
-    checkInTimeEnd: number;
+    checkInTimeEnd: number | null;
     checkOutTime: number;
     minNights: number;
     currencyCode: string;

@@ -3,11 +3,12 @@ import type { NextRequest } from 'next/server';
 import { i18n } from './i18n-config';
 import { legacyRedirectPath } from './lib/legacy-redirects';
 import { match as matchLocale } from '@formatjs/intl-localematcher';
+import { legacyBookingResponse } from './lib/legacy-booking';
 import Negotiator from 'negotiator';
 
 const ROOT_METADATA = new Set(['/robots.txt', '/sitemap.xml']);
 
-function getLocale(request: NextRequest): string | undefined {
+function getLocale(request: NextRequest): string {
     // Negotiator expects plain object so we need to transform headers
     const negotiatorHeaders: Record<string, string> = {};
     request.headers.forEach((value, key) => (negotiatorHeaders[key] = value));
@@ -33,6 +34,11 @@ export function proxy(request: NextRequest) {
         return NextResponse.next();
     }
 
+    if (request.method === 'GET' || request.method === 'HEAD') {
+        const response = legacyBookingResponse(request, () => getLocale(request) ?? i18n.defaultLocale);
+        if (response) return response;
+    }
+
     // Permanent redirects for retired URLs. These run before the locale
     // prefix below so /quote is not first sent to /el/quote (which 404s).
     // next.config redirects are the primary 301 (they run before the proxy);
@@ -48,11 +54,17 @@ export function proxy(request: NextRequest) {
     const hostname = request.headers.get('host') || '';
     const isBookingSubdomain = hostname.startsWith('booking.');
 
+    function redirectPath(path: string) {
+        const url = request.nextUrl.clone();
+        url.pathname = path;
+        return NextResponse.redirect(url);
+    }
+
     if (isBookingSubdomain) {
         // Redirect root / to /properties
         if (pathname === '/') {
             const locale = getLocale(request);
-            return NextResponse.redirect(new URL(`/${locale}/properties`, request.url));
+            return redirectPath(`/${locale}/properties`);
         }
 
         // Redirect exact locale root (e.g. /en or /el) to /en/properties or /el/properties
@@ -61,7 +73,7 @@ export function proxy(request: NextRequest) {
         );
         if (isExactLocaleRoot) {
             const locale = pathname.split('/')[1];
-            return NextResponse.redirect(new URL(`/${locale}/properties`, request.url));
+            return redirectPath(`/${locale}/properties`);
         }
     }
 
@@ -76,12 +88,7 @@ export function proxy(request: NextRequest) {
 
         // e.g. incoming request is /products
         // The new URL is now /en-US/products
-        return NextResponse.redirect(
-            new URL(
-                `/${locale}${pathname.startsWith('/') ? '' : '/'}${pathname}`,
-                request.url
-            )
-        );
+        return redirectPath(`/${locale}${pathname}`);
     }
 }
 

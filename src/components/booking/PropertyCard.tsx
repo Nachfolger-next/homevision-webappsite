@@ -77,6 +77,8 @@ export default function PropertyCard({
                         {heroImage ? (
                             <Image
                                 src={heroImage}
+                                loading={index === 0 ? 'eager' : 'lazy'}
+                                fetchPriority={index === 0 ? 'high' : 'auto'}
                                 alt={property.name}
                                 fill
                                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

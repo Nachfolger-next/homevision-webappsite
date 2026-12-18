@@ -1,3 +1,4 @@
+import { listingSlug, directDescription } from './booking-copy';
 // ============================================================
 // Hostaway API Client
 // Handles OAuth2 auth, token caching, and all booking endpoints
@@ -173,18 +174,6 @@ async function hostawayFetch<T>(
     return data.result;
 }
 
-// ─── Slug Generation ────────────────────────────────────────
-
-function generateSlug(name: string, id: number): string {
-    const base = name
-        .toLowerCase()
-        .replace(/[^a-z0-9\s-]/g, '')
-        .replace(/\s+/g, '-')
-        .replace(/-+/g, '-')
-        .trim();
-    return `${base}-${id}`;
-}
-
 // ─── Dictionary Caching ─────────────────────────────────────
 
 let cachedBedTypes: HostawayBedTypeDictionary[] | null = null;
@@ -209,6 +198,13 @@ export async function getBedTypes(): Promise<HostawayBedTypeDictionary[]> {
 
     return bedTypesPromise;
 }
+
+// Direct booking policy confirmed for the current portfolio. New listings
+// keep their individual channel settings until their policy is confirmed.
+const flexibleArrivalIds = new Set([
+    226961, 227004, 227094, 263225, 316453, 383939, 385055, 455593,
+    465070, 467874, 504325, 505631, 511904, 568717, 605605,
+]);
 
 // ─── Listing Sanitization ───────────────────────────────────
 
@@ -242,11 +238,12 @@ async function sanitizeListing(
         quantity: b.quantity
     }));
 
+    const flexibleArrival = flexibleArrivalIds.has(listing.id);
     return {
         id: listing.id,
-        slug: generateSlug(listing.name, listing.id),
+        slug: listingSlug(listing.name, listing.id),
         name: listing.name, // Titles should always remain in their original English form
-        description: tDesc || listing.description,
+        description: directDescription(tDesc || listing.description || ''),
         city: listing.city,
         publicAddress: listing.publicAddress,
         price: listing.price,
@@ -259,9 +256,9 @@ async function sanitizeListing(
         petsAllowed: listing.maxPetsAllowed !== null && listing.maxPetsAllowed > 0,
         lat: listing.lat,
         lng: listing.lng,
-        checkInTimeStart: listing.checkInTimeStart,
-        checkInTimeEnd: listing.checkInTimeEnd,
-        checkOutTime: listing.checkOutTime,
+        checkInTimeStart: flexibleArrival ? 15 : listing.checkInTimeStart,
+        checkInTimeEnd: flexibleArrival ? null : listing.checkInTimeEnd,
+        checkOutTime: flexibleArrival ? 11 : listing.checkOutTime,
         minNights: listing.minNights,
         currencyCode: listing.currencyCode,
         amenityIds: listing.listingAmenities?.map((a) => a.amenityId) ?? [],
@@ -308,7 +305,7 @@ export async function getListingBySlug(
     lang: string = 'en'
 ): Promise<PropertyListing | null> {
     const listings = await hostawayFetch<HostawayListing[]>('/listings');
-    const matched = listings.find((l) => generateSlug(l.name, l.id) === slug);
+    const matched = listings.find((l) => listingSlug(l.name, l.id) === slug);
     if (!matched) return null;
 
     const sanitized = await sanitizeListing(matched, lang, false);
