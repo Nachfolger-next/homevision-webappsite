@@ -60,7 +60,7 @@ export default async function TwoBedroomsPage({ params }: Props) {
                         <p className="max-w-2xl text-white/90 leading-relaxed">{copy.guide}</p>
                     </div>
                 </section>
-                <div className="container grid gap-8 md:grid-cols-2 py-12">
+                <div className="container grid gap-8 md:grid-cols-2 !py-12">
                     {items.map((item, index) => (
                         <Link key={item.id} href={item.href} prefetch={false}
                             className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">

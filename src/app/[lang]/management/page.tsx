@@ -119,7 +119,7 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
-                <div className="container relative z-10 pb-12 md:pb-32">
+                <div className="container relative z-10 !pb-12 md:!pb-24">
                     <span className="editorial-rule mb-6 md:mb-8 block" style={{ background: 'white', opacity: 0.4 }} />
                     <h1 className="text-[2rem] md:text-6xl lg:text-7xl font-serif mb-4 md:mb-6 text-white tracking-[-0.03em] leading-[1.15] md:leading-[0.95]">
                         {getLocalized(content.hero.title, lang)}
@@ -139,7 +139,7 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
             </section>
 
             {/* Introduction */}
-            <section className="py-16 md:py-40 container">
+            <section className="!py-16 md:!py-32 container">
                 <div className="max-w-4xl mx-auto text-center">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-accent)] font-medium mb-4 md:mb-6 block">
                         {({ el: 'Πλήρης Διαχείριση', en: 'Full Service Management', ru: 'Полный комплекс услуг по управлению', tr: 'Tam Mülk Yönetimi', bg: 'Пълно обслужване при управление', he: 'ניהול שירות מלא' }[lang] || 'Full Service Management')}
