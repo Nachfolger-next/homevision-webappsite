@@ -106,7 +106,7 @@ export default function PropertySearch({
     return (
         <motion.form
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-50 w-full max-w-4xl mx-auto"

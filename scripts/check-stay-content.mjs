@@ -12,6 +12,7 @@ for (const lang of languages) {
     const dir = '.next/server/app/' + lang + '/properties';
     const catalog = read(dir + '.html').split('<script>self.__next_f')[0];
     const files = readdirSync(dir);
+    assert.equal(catalog.match(/<a [^>]*href="[^"]*\/properties\//g)?.length, Object.keys(descriptions).length, "Expect one card per stay in " + lang);
     for (const [id, { copy }] of Object.entries(descriptions)) {
         const path = files.find(f => f.endsWith('-' + id + '.html'));
         assert(path, 'Review missing or retired stay ' + id);

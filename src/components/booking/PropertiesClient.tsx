@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect, useMemo, useCallback, useSyncExternalStore } from 'react';
+import { useState, useMemo, useCallback, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Map as MapIcon, List, X } from 'lucide-react';
+import { Map as MapIcon, List } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PropertySearch from '@/components/booking/PropertySearch';
@@ -42,11 +42,9 @@ interface PropertiesClientProps {
 }
 
 export default function PropertiesClient({ lang, initialListings, dict }: PropertiesClientProps) {
-    const [listings, setListings] = useState<PropertyListing[]>(initialListings);
+    const listings = initialListings;
     const [availableIds, setAvailableIds] = useState<number[] | null>(null);
     const [loading, setLoading] = useState(false);
-    // Since we have server data, we are never "initial loading"
-    const [initialLoading, setInitialLoading] = useState(false);
     const [hasSearched, setHasSearched] = useState(false);
     const [filters, setFilters] = useState<FilterState>({});
     const [searchDates, setSearchDates] = useState<{ checkIn: string; checkOut: string; guests: number } | null>(null);
@@ -243,6 +241,12 @@ export default function PropertiesClient({ lang, initialListings, dict }: Proper
     // Determine if we have listings with geo data to show map
     const hasGeoListings = displayedListings.some(l => l.lat && l.lng);
 
+    const split = showMap && hasGeoListings;
+    const mobileMap = mobileView === 'map' && hasGeoListings;
+    const grid = split
+        ? 'grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6'
+        : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
+
     // Rendering helpers
     const renderListingCards = (gridCols: string) => (
         <motion.div 
@@ -351,9 +355,8 @@ export default function PropertiesClient({ lang, initialListings, dict }: Proper
                         </motion.h1>
 
                         <motion.p
-                            initial={{ opacity: 0 }}
+                            initial={false}
                             animate={{ opacity: 1 }}
-                            transition={{ duration: 0.8, delay: 0.5 }}
                             className="text-white/60 text-sm md:text-base md:text-center mb-10 max-w-xl mx-auto"
                         >
                             {subtitleText[lang]}
@@ -423,7 +426,7 @@ export default function PropertiesClient({ lang, initialListings, dict }: Proper
                                 {propertiesAvailable[lang](displayedListings.length)}
                             </motion.p>
                         )}
-                        {!initialLoading && !hasSearched && listings.length > 0 && (
+                        {!hasSearched && listings.length > 0 && (
                             <motion.p
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
@@ -434,105 +437,42 @@ export default function PropertiesClient({ lang, initialListings, dict }: Proper
                         )}
                     </div>
 
-                    {/* =============== DESKTOP: Split Layout =============== */}
-                    <div className="hidden md:block">
-                        {showMap && hasGeoListings && !initialLoading ? (
-                            /* Split view: list left + map right */
-                            <div className="flex relative items-start">
-                                {/* Left: Scrollable listing cards (naturally controls page height) */}
-                                <div className="w-[55%] xl:w-[60%] px-6 pb-20 pt-2">
-                                    {loading
-                                        ? renderSkeletons(4, 'grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6')
-                                        : displayedListings.length > 0
-                                            ? renderListingCards('grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6')
-                                            : hasSearched && renderEmptyState()
-                                    }
-                                </div>
-
-                                {/* Right: Sticky map */}
-                                <div
-                                    className="flex-1 sticky self-start"
-                                    style={{
-                                        top: '80px', // Header offset
-                                        height: 'calc(100vh - 80px)'
-                                    }}
-                                >
-                                    {desktop && (
-                                        <PropertyMap
-                                            listings={displayedListings}
-                                            hoveredId={hoveredListingId}
-                                            selectedId={selectedListingId}
-                                            onSelectListing={handleSelectMapListing}
-                                            lang={lang}
-                                            pricingMap={pricingMap}
-                                            checkIn={searchDates?.checkIn}
-                                            checkOut={searchDates?.checkOut}
-                                            guests={searchDates?.guests}
-                                            dict={dict}
-                                        />
-                                    )}
-                                </div>
-                            </div>
-                        ) : (
-                            /* Full-width grid (no map) */
-                            <div className="container py-8 pb-24">
-                                {(initialLoading || loading)
-                                    ? renderSkeletons(4, 'grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6')
+                    {/* Render one set of cards for all breakpoints, including before hydration. */}
+                    <div className={split ? 'md:flex relative items-start' : ''}>
+                        <div className={mobileMap ? 'hidden md:contents' : 'contents'}>
+                            <div className={split
+                                ? 'w-full md:w-[55%] xl:w-[60%] px-6 py-6 md:pb-20 md:pt-2'
+                                : 'container py-6 md:py-8 md:pb-24'}>
+                                {loading
+                                    ? renderSkeletons(4, grid)
                                     : displayedListings.length > 0
-                                        ? renderListingCards('grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6')
-                                        : hasSearched && renderEmptyState()
-                                }
+                                        ? renderListingCards(grid)
+                                        : renderEmptyState()}
+                            </div>
+                        </div>
+                        {(split || mobileMap) && (
+                            <div className={`${mobileMap ? 'block' : 'hidden'} ${split ? 'md:block' : 'md:hidden'} md:flex-1 md:sticky md:top-20 md:self-start h-[calc(100vh-80px)]`}>
+                                {(desktop ? split : mobileMap) && (
+                                    <PropertyMap
+                                        listings={displayedListings}
+                                        hoveredId={desktop ? hoveredListingId : null}
+                                        selectedId={selectedListingId}
+                                        onSelectListing={handleSelectMapListing}
+                                        lang={lang}
+                                        pricingMap={pricingMap}
+                                        checkIn={searchDates?.checkIn}
+                                        checkOut={searchDates?.checkOut}
+                                        guests={searchDates?.guests}
+                                        dict={dict}
+                                    />
+                                )}
                             </div>
                         )}
                     </div>
 
-                    {/* =============== MOBILE: Toggle List / Map =============== */}
                     <div className="md:hidden">
-                        {/* Content */}
-                        <AnimatePresence mode="wait" initial={false}>
-                            {mobileView === 'list' ? (
-                                <motion.div
-                                    key="mobile-list"
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    className="container py-6"
-                                >
-                                    {(initialLoading || loading)
-                                        ? renderSkeletons(2, 'grid grid-cols-1 gap-6')
-                                        : displayedListings.length > 0
-                                            ? renderListingCards('grid grid-cols-1 gap-6')
-                                            : hasSearched && renderEmptyState()
-                                    }
-                                </motion.div>
-                            ) : (
-                                <motion.div
-                                    key="mobile-map"
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    style={{ height: 'calc(100vh - 80px)' }}
-                                >
-                                    {!desktop && hasGeoListings && (
-                                        <PropertyMap
-                                            listings={displayedListings}
-                                            hoveredId={null}
-                                            selectedId={selectedListingId}
-                                            onSelectListing={handleSelectMapListing}
-                                            lang={lang}
-                                            pricingMap={pricingMap}
-                                            checkIn={searchDates?.checkIn}
-                                            checkOut={searchDates?.checkOut}
-                                            guests={searchDates?.guests}
-                                            dict={dict}
-                                        />
-                                    )}
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-
                         {/* Floating toggle button */}
-                        {hasGeoListings && !initialLoading && (
+                        {hasGeoListings && (
                             <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
                                 <button
                                     onClick={() => setMobileView(mobileView === 'list' ? 'map' : 'list')}
