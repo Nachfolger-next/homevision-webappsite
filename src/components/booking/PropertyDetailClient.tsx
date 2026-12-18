@@ -309,7 +309,8 @@ export default function PropertyDetailClient({
             const englishName = englishAmenityMap[id];
             if (!name) return null;
             const IconComponent = getAmenityIcon(englishName || name);
-            return { icon: <IconComponent size={20} />, label: name };
+            const label = englishName?.toLowerCase() === 'wireless' ? 'Wi-Fi' : name;
+            return { icon: <IconComponent size={20} />, label };
         })
         .filter(Boolean) as { icon: React.ReactNode; label: string }[];
     const visibleAmenities = showAllAmenities
@@ -523,7 +524,7 @@ export default function PropertyDetailClient({
                                     ))}
                                 </div>
 
-                                {resolvedAmenities.length > 8 && (
+                                {resolvedAmenities.length > 10 && (
                                     <button
                                         onClick={() => setShowAllAmenities(!showAllAmenities)}
                                         className="mt-5 px-6 py-3 border border-[var(--color-text)] rounded-lg text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-neutral-100)] transition-colors cursor-pointer"

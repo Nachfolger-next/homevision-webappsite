@@ -25,48 +25,40 @@ function getBedIcon(name: string) {
     return BedDouble;
 }
 
-export default function BedConfiguration({ bedTypes, bedroomsNumber, dict, lang }: BedConfigurationProps) {
-    if (!bedTypes || bedTypes.length === 0) return null;
+// Hostaway lists beds, not room assignments. A sofa bed does not imply
+// another bedroom. Keep names for unrecognised inventory intact.
+const labels: Record<string, Record<Locale, string>> = {
+    'queen bed': { el: 'Κρεβάτι queen size', en: 'Queen bed', ru: 'Кровать queen-size', tr: 'Queen boy yatak', bg: 'Легло queen size', he: 'מיטת קווין' },
+    'double bed': { el: 'Διπλό κρεβάτι', en: 'Double bed', ru: 'Двуспальная кровать', tr: 'Çift kişilik yatak', bg: 'Двойно легло', he: 'מיטה זוגית' },
+    'single bed': { el: 'Μονό κρεβάτι', en: 'Single bed', ru: 'Односпальная кровать', tr: 'Tek kişilik yatak', bg: 'Единично легло', he: 'מיטת יחיד' },
+    'full sofa bed': { el: 'Καναπές κρεβάτι (full size)', en: 'Full sofa bed', ru: 'Раскладной диван (full size)', tr: 'Çekyat (full size)', bg: 'Разтегателен диван (full size)', he: 'ספה נפתחת בגודל מלא' },
+};
 
-    // We don't have explicit room assignments from Hostaway API standard listing payload
-    // So we will display the bed inventory across available "Bedroom" cards.
-    // We'll create one card per bedroom if we have that, or just show the beds.
-    
-    // In many cases, it's better to just list them out per bed type, but for a premium feel
-    // and matching the competitor, we will render "Spaces" (e.g., Space 1, Space 2) loosely.
-    // If bedrooms == beds, we can map 1:1. Otherwise we just render the bed variants as cards.
-    
-    // Since we lack strict room mapping, we'll render each distinct bed type as a card, showing the quantity.
-    // This is honest to the data and visually clean.
+export default function BedConfiguration({ bedTypes, dict, lang }: BedConfigurationProps) {
+    if (!bedTypes?.length) return null;
+    const counts = new Map<string, number>();
+    for (const bed of bedTypes) {
+        const name = bed.name.trim();
+        counts.set(name, (counts.get(name) ?? 0) + bed.quantity);
+    }
 
     return (
         <section className="py-8">
             <h2 className="font-serif text-xl text-[var(--color-text)] mb-6">
-                {t(dict, 'property.whereYouWillSleep') || (lang === 'el' ? 'Πού θα κοιμηθείτε' : "Where you'll sleep")}
+                {t(dict, 'property.whereYouWillSleep', "Where you'll sleep")}
             </h2>
-            
-            {/* Horizontal scroll container with hidden scrollbar for a clean native feel */}
-            <div className="flex overflow-x-auto gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-hide snap-x">
-                {bedTypes.map((bed, idx) => {
-                    const Icon = getBedIcon(bed.name);
-                    
+            <ul className="grid gap-3 sm:grid-cols-2">
+                {[...counts].map(([name, count]) => {
+                    const Icon = getBedIcon(name);
                     return (
-                        <div 
-                            key={`${bed.id}-${idx}`}
-                            className="bg-white border border-[var(--color-neutral-200)] rounded-xl p-5 min-w-[160px] max-w-[200px] flex-shrink-0 snap-start shadow-sm hover:shadow-md hover:border-[var(--color-neutral-300)] transition-all duration-300"
-                        >
-                            <Icon size={24} className="text-[var(--color-neutral-600)] mb-8" strokeWidth={1.5} />
-                            
-                            <h3 className="text-sm font-semibold text-[var(--color-text)] mb-1">
-                                {t(dict, 'property.bedType') || (lang === 'el' ? 'Κρεβάτι' : 'Bed')} {idx + 1}
-                            </h3>
-                            <p className="text-xs text-[var(--color-neutral-500)] font-medium">
-                                {bed.quantity} {bed.quantity === 1 ? '' : 'x '} {bed.name}
-                            </p>
-                        </div>
+                        <li key={name} className="flex items-center gap-3 bg-white border border-[var(--color-neutral-200)] rounded-xl p-4 text-sm">
+                            <Icon aria-hidden="true" size={22} strokeWidth={1.5} className="shrink-0" />
+                            <bdi dir="ltr">{count} ×</bdi>
+                            <span>{labels[name.toLowerCase()]?.[lang] ?? name}</span>
+                        </li>
                     );
                 })}
-            </div>
+            </ul>
         </section>
     );
 }

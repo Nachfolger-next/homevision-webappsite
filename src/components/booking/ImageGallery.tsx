@@ -6,6 +6,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X, Grid2x2 } from 'lucide-react';
 import { t, Dictionary } from '@/lib/get-dictionary';
 
+// Ignore exported filenames. The localized listing name and index also work in RTL.
+function photoAlt(caption: string | null, title: string, index: number, total: number) {
+    const text = caption?.trim();
+    return text && !/\.(?:jpe?g|png|webp|heic)$/i.test(text)
+        ? text
+        : `${title} · ${index + 1}/${total}`;
+}
+
 interface ImageGalleryProps {
     cover?: string;
     images: { url: string; caption: string | null }[];
@@ -65,7 +73,7 @@ export default function ImageGallery({
                         >
                             <Image
                                 src={mosaicImages[0].url}
-                                alt={mosaicImages[0].caption || `${propertyName} - Photo 1`}
+                                alt={photoAlt(mosaicImages[0].caption, propertyName, 0, images.length)}
                                 fill
                                 sizes="50vw"
                                 className="object-cover transition-[filter] duration-300 group-hover:brightness-90"
@@ -83,7 +91,7 @@ export default function ImageGallery({
                                 >
                                     <Image
                                         src={img.url}
-                                        alt={img.caption || `${propertyName} - Photo ${i + 2}`}
+                                        alt={photoAlt(img.caption, propertyName, i + 1, images.length)}
                                         fill
                                         sizes="25vw"
                                         className="object-cover transition-[filter] duration-300 group-hover:brightness-90"
@@ -102,7 +110,7 @@ export default function ImageGallery({
                                 >
                                     <Image
                                         src={img.url}
-                                        alt={img.caption || `${propertyName} - Photo ${i + 4}`}
+                                        alt={photoAlt(img.caption, propertyName, i + 3, images.length)}
                                         fill
                                         sizes="25vw"
                                         className="object-cover transition-[filter] duration-300 group-hover:brightness-90"
@@ -164,7 +172,7 @@ export default function ImageGallery({
                         >
                             <Image
                                 src={images[lightboxIndex].url}
-                                alt={images[lightboxIndex].caption || `${propertyName} - Photo ${lightboxIndex + 1}`}
+                                alt={photoAlt(images[lightboxIndex].caption, propertyName, lightboxIndex, images.length)}
                                 fill
                                 sizes="100vw"
                                 className="object-contain"
@@ -221,7 +229,7 @@ function MobileGallery({
             >
                 <Image
                     src={images[currentIndex].url}
-                    alt={images[currentIndex].caption || `${propertyName} - Photo ${currentIndex + 1}`}
+                    alt={photoAlt(images[currentIndex].caption, propertyName, currentIndex, images.length)}
                     fill
                     sizes="100vw"
                     className="object-cover"
