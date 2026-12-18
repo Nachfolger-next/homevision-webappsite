@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Map as MapIcon, List, X } from 'lucide-react';
@@ -12,6 +12,18 @@ import FilterBar, { FilterState } from '@/components/booking/FilterBar';
 import type { PropertyListing } from '@/lib/hostaway-types';
 import type { Locale } from '@/i18n-config';
 import type { Dictionary } from '@/lib/get-dictionary';
+
+// Match Tailwind md. CSS alone hides a map but still downloads its code and tiles.
+const desktopQuery = '(min-width: 768px)';
+
+function watchDesktop(listener: () => void) {
+    const media = window.matchMedia(desktopQuery);
+    media.addEventListener('change', listener);
+    return () => media.removeEventListener('change', listener);
+}
+
+const isDesktop = () => window.matchMedia(desktopQuery).matches;
+const serverDesktop = () => false;
 
 // Lazy-load map to avoid SSR issues with Mapbox GL
 const PropertyMap = dynamic(() => import('@/components/booking/PropertyMap'), {
@@ -39,6 +51,8 @@ export default function PropertiesClient({ lang, initialListings, dict }: Proper
     const [filters, setFilters] = useState<FilterState>({});
     const [searchDates, setSearchDates] = useState<{ checkIn: string; checkOut: string; guests: number } | null>(null);
     const [pricingMap, setPricingMap] = useState<Record<number, number>>({}); // listingId -> all-in nightly rate
+
+    const desktop = useSyncExternalStore(watchDesktop, isDesktop, serverDesktop);
 
     // Map state
     const [showMap, setShowMap] = useState(true);
@@ -240,7 +254,7 @@ export default function PropertiesClient({ lang, initialListings, dict }: Proper
                     transition: { staggerChildren: 0.1 }
                 }
             }}
-            initial="hidden"
+            initial={false}
             animate="show"
         >
             <AnimatePresence mode="popLayout">
@@ -443,18 +457,20 @@ export default function PropertiesClient({ lang, initialListings, dict }: Proper
                                         height: 'calc(100vh - 80px)'
                                     }}
                                 >
-                                    <PropertyMap
-                                        listings={displayedListings}
-                                        hoveredId={hoveredListingId}
-                                        selectedId={selectedListingId}
-                                        onSelectListing={handleSelectMapListing}
-                                        lang={lang}
-                                        pricingMap={pricingMap}
-                                        checkIn={searchDates?.checkIn}
-                                        checkOut={searchDates?.checkOut}
-                                        guests={searchDates?.guests}
-                                        dict={dict}
-                                    />
+                                    {desktop && (
+                                        <PropertyMap
+                                            listings={displayedListings}
+                                            hoveredId={hoveredListingId}
+                                            selectedId={selectedListingId}
+                                            onSelectListing={handleSelectMapListing}
+                                            lang={lang}
+                                            pricingMap={pricingMap}
+                                            checkIn={searchDates?.checkIn}
+                                            checkOut={searchDates?.checkOut}
+                                            guests={searchDates?.guests}
+                                            dict={dict}
+                                        />
+                                    )}
                                 </div>
                             </div>
                         ) : (
@@ -473,7 +489,7 @@ export default function PropertiesClient({ lang, initialListings, dict }: Proper
                     {/* =============== MOBILE: Toggle List / Map =============== */}
                     <div className="md:hidden">
                         {/* Content */}
-                        <AnimatePresence mode="wait">
+                        <AnimatePresence mode="wait" initial={false}>
                             {mobileView === 'list' ? (
                                 <motion.div
                                     key="mobile-list"
@@ -497,7 +513,7 @@ export default function PropertiesClient({ lang, initialListings, dict }: Proper
                                     exit={{ opacity: 0 }}
                                     style={{ height: 'calc(100vh - 80px)' }}
                                 >
-                                    {hasGeoListings && (
+                                    {!desktop && hasGeoListings && (
                                         <PropertyMap
                                             listings={displayedListings}
                                             hoveredId={null}
