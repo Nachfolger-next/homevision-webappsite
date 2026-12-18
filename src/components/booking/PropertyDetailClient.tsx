@@ -114,6 +114,7 @@ function getAmenityIcon(name: string): LucideIcon {
 
 interface PropertyDetailClientProps {
     property: PropertyListing;
+    cover?: string;
     lang: Locale;
     amenityMap: Record<number, string>;
     englishAmenityMap: Record<number, string>;
@@ -122,6 +123,7 @@ interface PropertyDetailClientProps {
 
 export default function PropertyDetailClient({
     property,
+    cover,
     lang,
     amenityMap,
     englishAmenityMap,
@@ -393,7 +395,7 @@ export default function PropertyDetailClient({
                         Image Gallery (Mosaic)
                     ═══════════════════════════════════ */}
                     <section className="mb-6">
-                        <ImageGallery images={property.images} propertyName={property.name} dict={dict} />
+                        <ImageGallery cover={cover} images={property.images} propertyName={property.name} dict={dict} />
                     </section>
 
                     <div className="grid grid-cols-1 md:grid-cols-[1fr_380px] gap-10 md:gap-14">

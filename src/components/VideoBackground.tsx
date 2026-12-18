@@ -5,25 +5,44 @@ import { useRef, useEffect } from 'react';
 interface VideoBackgroundProps {
     src: string;
     poster?: string;
+    desktopOnly?: boolean;
     className?: string;
 }
 
-export default function VideoBackground({ src, poster, className = '' }: VideoBackgroundProps) {
+export default function VideoBackground({ src, poster, desktopOnly = false, className = '' }: VideoBackgroundProps) {
     const videoRef = useRef<HTMLVideoElement>(null);
 
     useEffect(() => {
-        // Ensure video plays after mounting
-        if (videoRef.current) {
-            videoRef.current.play().catch(() => {
-                // Autoplay was prevented, video will show poster instead
-            });
+        const video = videoRef.current;
+        if (!video) return;
+        if (!desktopOnly) {
+            video.play().catch(() => {});
+            return;
         }
-    }, []);
+
+        // Do not expose a source to the preload scanner on small screens.
+        const media = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+        const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+        const sync = () => {
+            if (media.matches && !connection?.saveData) {
+                video.src = src;
+                video.play().catch(() => {});
+            } else if (video.hasAttribute('src')) {
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+            }
+        };
+        sync();
+        media.addEventListener('change', sync);
+        return () => media.removeEventListener('change', sync);
+    }, [desktopOnly, src]);
 
     return (
         <video
             ref={videoRef}
-            autoPlay
+            autoPlay={!desktopOnly}
+            preload={desktopOnly ? 'none' : undefined}
             muted
             loop
             playsInline
@@ -31,7 +50,7 @@ export default function VideoBackground({ src, poster, className = '' }: VideoBa
             style={{ filter: 'contrast(1.1) brightness(0.85)' }}
             poster={poster}
         >
-            <source src={src} type="video/mp4" />
+            {!desktopOnly && <source src={src} type="video/mp4" />}
         </video>
     );
 }

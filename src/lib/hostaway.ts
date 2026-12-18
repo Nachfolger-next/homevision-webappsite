@@ -1,3 +1,4 @@
+import { stayDescription } from './stay-description';
 import { listingSlug, directDescription } from './booking-copy';
 // ============================================================
 // Hostaway API Client
@@ -213,10 +214,11 @@ async function sanitizeListing(
     lang: string = 'en',
     skipDescriptionTranslation: boolean = false
 ): Promise<PropertyListing> {
-    let tDesc = listing.description;
+    const localized = stayDescription(listing, directDescription(listing.description || ''), lang);
+    let tDesc = localized ?? listing.description;
 
     try {
-        if (lang !== 'en') {
+        if (localized === undefined && lang !== 'en') {
             const translations = (await import(`@/translations/properties-${lang}.json`)).default as Record<string, { name: string, description: string }>;
             if (translations && translations[listing.id.toString()]) {
                 tDesc = translations[listing.id.toString()].description || tDesc;

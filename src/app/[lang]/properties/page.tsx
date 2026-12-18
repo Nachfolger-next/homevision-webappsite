@@ -1,3 +1,5 @@
+import { listingCopy } from '@/lib/booking-copy';
+import { coverUrl } from '@/lib/stay-cover';
 import { pageMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 import PropertiesClient from '@/components/booking/PropertiesClient';
@@ -23,5 +25,17 @@ export default async function PropertiesPage({
         : [];
     const dict = await getDictionary(lang as Locale);
 
-    return <PropertiesClient lang={lang as Locale} initialListings={listings} dict={dict} />;
+    // Cards need only the cover and the map popup uses at most five photos.
+    // Keep detail text and the remaining gallery out of the serialized catalog.
+    const cards = listings.map(p => ({
+        ...p,
+        name: listingCopy(p, lang as Locale).title,
+        description: '',
+        amenityIds: [],
+        bedTypes: [],
+        images: p.images.slice(0, 5).map((photo, i) =>
+            i === 0 ? { ...photo, url: coverUrl(photo.url) } : photo),
+    }));
+
+    return <PropertiesClient lang={lang as Locale} initialListings={cards} dict={dict} />;
 }
