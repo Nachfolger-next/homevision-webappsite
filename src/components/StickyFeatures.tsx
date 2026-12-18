@@ -109,7 +109,7 @@ const DynamicPricingVisual = ({ lang }: { lang: Locale }) => (
         <div className="flex justify-between items-start mb-6 z-10 relative">
             <div>
                 <span className="text-[10px] text-[var(--color-neutral-500)] font-medium uppercase tracking-widest">
-                    {({ el: 'Ημερησια Εσοδα', en: 'Daily Revenue', ru: 'Дневной доход', tr: 'Günlük Gelir', bg: 'Дневни приходи', he: 'הכנסה יומית' }[lang] || 'Daily Revenue')}
+                    {({ de: "Tageseinnahmen", el: 'Ημερησια Εσοδα', en: 'Daily Revenue', ru: 'Дневной доход', tr: 'Günlük Gelir', bg: 'Дневни приходи', he: 'הכנסה יומית' }[lang] || 'Daily Revenue')}
                 </span>
                 <h4 className="text-3xl md:text-4xl font-serif text-[var(--color-text)] tracking-tight mt-1">€485.00</h4>
             </div>
@@ -145,7 +145,7 @@ const DynamicPricingVisual = ({ lang }: { lang: Locale }) => (
             className="absolute top-[45%] right-[25%] bg-white shadow-xl rounded-xl p-4 border border-[var(--color-neutral-200)] text-center z-20"
         >
             <span className="text-[9px] text-[var(--color-neutral-500)] uppercase tracking-widest block mb-1">
-                {({ el: 'Εξυπνη Τιμη', en: 'Smart Price', ru: 'Умная цена', tr: 'Akıllı Fiyat', bg: 'Смарт цена', he: 'מחיר חכם' }[lang] || 'Smart Price')}
+                {({ de: "Optimierter Preis", el: 'Εξυπνη Τιμη', en: 'Smart Price', ru: 'Умная цена', tr: 'Akıllı Fiyat', bg: 'Смарт цена', he: 'מחיר חכם' }[lang] || 'Smart Price')}
             </span>
             <span className="text-xl font-serif font-medium text-[var(--color-accent)]">€520</span>
         </motion.div>
@@ -157,10 +157,10 @@ const CommVisual = ({ lang }: { lang: Locale }) => (
         {/* Subtle messenger chrome */}
         <div className="absolute top-4 left-6 right-6 flex items-center justify-between opacity-40">
             <span className="text-[9px] font-medium tracking-wide text-[var(--color-neutral-500)]">
-                {({ el: 'Μηνύματα', en: 'Messages', ru: 'Сообщения', tr: 'Mesajlar', bg: 'Съобщения', he: 'הודעות' }[lang] || 'Messages')}
+                {({ de: "Nachrichten", el: 'Μηνύματα', en: 'Messages', ru: 'Сообщения', tr: 'Mesajlar', bg: 'Съобщения', he: 'הודעות' }[lang] || 'Messages')}
             </span>
             <span className="text-[9px] text-[var(--color-neutral-400)]">
-                {({ el: 'Σήμερα', en: 'Today', ru: 'Сегодня', tr: 'Bugün', bg: 'Днес', he: 'היום' }[lang] || 'Today')}
+                {({ de: "Heute", el: 'Σήμερα', en: 'Today', ru: 'Сегодня', tr: 'Bugün', bg: 'Днес', he: 'היום' }[lang] || 'Today')}
             </span>
         </div>
 
@@ -174,11 +174,11 @@ const CommVisual = ({ lang }: { lang: Locale }) => (
                 <div className="flex gap-2 items-center mb-1.5">
                     <div className="w-5 h-5 rounded-full bg-orange-100 flex items-center justify-center text-[8px] font-bold text-orange-600">G</div>
                     <span className="text-[9px] text-[var(--color-neutral-400)] font-medium">
-                        {({ el: 'Επισκέπτης', en: 'Guest', ru: 'Гость', tr: 'Misafir', bg: 'Гост', he: 'אורח' }[lang] || 'Guest')} • 10:42 AM
+                        {({ de: "Gast", el: 'Επισκέπτης', en: 'Guest', ru: 'Гость', tr: 'Misafir', bg: 'Гост', he: 'אורח' }[lang] || 'Guest')} • 10:42 AM
                     </span>
                 </div>
                 <p className="text-sm text-[var(--color-text)] leading-snug">
-                    {({ el: 'Γεια σας! Είναι διαθέσιμο το early check-in;', en: 'Hi! Is early check-in available?', ru: 'Привет! Доступен ли ранний заезд?', tr: 'Merhaba! Erken giriş mümkün mü?', bg: 'Здравейте! Възможен ли е ранен чек-ин?', he: 'היי! האם צ\'ק-אין מוקדם אפשרי?' }[lang] || 'Hi! Is early check-in available?')}
+                    {({ de: "Hallo! Ist eine fr\u00FChere Anreise m\u00F6glich?", el: 'Γεια σας! Είναι διαθέσιμο το early check-in;', en: 'Hi! Is early check-in available?', ru: 'Привет! Доступен ли ранний заезд?', tr: 'Merhaba! Erken giriş mümkün mü?', bg: 'Здравейте! Възможен ли е ранен чек-ин?', he: 'היי! האם צ\'ק-אין מוקדם אפשרי?' }[lang] || 'Hi! Is early check-in available?')}
                 </p>
             </motion.div>
 
@@ -194,7 +194,7 @@ const CommVisual = ({ lang }: { lang: Locale }) => (
                     <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[8px] font-bold text-white">H</div>
                 </div>
                 <p className="text-sm text-white leading-snug">
-                    {({ el: 'Απολύτως! Το διαμέρισμα είναι έτοιμο. Το φροντίζουμε τώρα. 🏠', en: 'Absolutely! The apartment is ready for you. Taking care of it now. 🏠', ru: 'Абсолютно! Квартира готова для вас. Заботимся об этом сейчас. 🏠', tr: 'Kesinlikle! Daire sizin için hazır. Şu an ilgileniyoruz. 🏠', bg: 'Абсолютно! Апартаментът е готов за вас. Грижим се за това. 🏠', he: 'בהחלט! הדירה מוכנה עבורך. מטפלים בזה עכשיו. 🏠' }[lang] || 'Absolutely! The apartment is ready for you. Taking care of it now. 🏠')}
+                    {({ de: "Ja, die Wohnung ist f\u00FCr Sie bereit. Ich k\u00FCmmere mich darum. \uD83C\uDFE0", el: 'Απολύτως! Το διαμέρισμα είναι έτοιμο. Το φροντίζουμε τώρα. 🏠', en: 'Absolutely! The apartment is ready for you. Taking care of it now. 🏠', ru: 'Абсолютно! Квартира готова для вас. Заботимся об этом сейчас. 🏠', tr: 'Kesinlikle! Daire sizin için hazır. Şu an ilgileniyoruz. 🏠', bg: 'Абсолютно! Апартаментът е готов за вас. Грижим се за това. 🏠', he: 'בהחלט! הדירה מוכנה עבורך. מטפלים בזה עכשיו. 🏠' }[lang] || 'Absolutely! The apartment is ready for you. Taking care of it now. 🏠')}
                 </p>
             </motion.div>
         </div>
@@ -208,7 +208,7 @@ const CommVisual = ({ lang }: { lang: Locale }) => (
         >
             <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-[9px] text-[var(--color-neutral-400)] font-medium tracking-wide">
-                {({ el: 'Μέσος χρόνος: 1 λεπτό', en: 'Avg response: 1 min', ru: 'Ср. время ответа: 1 мин', tr: 'Ort. yanıt: 1 dk', bg: 'Ср. време за отговор: 1 мин', he: 'זמן תגובה ממוצע: 1 דק' }[lang] || 'Avg response: 1 min')}
+                {({ de: "\u00D8 Antwortzeit 1 Min.", el: 'Μέσος χρόνος: 1 λεπτό', en: 'Avg response: 1 min', ru: 'Ср. время ответа: 1 мин', tr: 'Ort. yanıt: 1 dk', bg: 'Ср. време за отговор: 1 мин', he: 'זמן תגובה ממוצע: 1 דק' }[lang] || 'Avg response: 1 min')}
             </span>
         </motion.div>
     </div>
@@ -236,9 +236,9 @@ const VettingVisual = ({ lang }: { lang: Locale }) => (
             {/* Verification rows */}
             <div className="space-y-3 mb-5">
                 {[
-                    { label: { el: 'Ταυτότητα', en: 'Identity', ru: 'Личность', tr: 'Kimlik', bg: 'Самоличност', he: 'זהות' }[lang] || 'Identity', status: { el: 'Επαληθεύτηκε', en: 'Verified', ru: 'Проверено', tr: 'Doğrulandı', bg: 'Потвърдено', he: 'מאומת' }[lang] || 'Verified', delay: 0.3 },
-                    { label: { el: 'Κριτικές', en: 'Reviews', ru: 'Отзывы', tr: 'Yorumlar', bg: 'Отзиви', he: 'ביקורות' }[lang] || 'Reviews', status: "5.0 (12)", delay: 0.5 },
-                    { label: { el: 'Κρατ. ID', en: 'Gov. ID', ru: 'Гос. ID', tr: 'Resmi Kimlik', bg: 'Лична карта', he: 'תעודה מזהה' }[lang] || 'Gov. ID', status: { el: 'Επιβεβαιώθηκε', en: 'Confirmed', ru: 'Подтверждено', tr: 'Onaylandı', bg: 'Потвърдено', he: 'אושר' }[lang] || 'Confirmed', delay: 0.7 },
+                    { label: { de: "Identit\u00E4t", el: 'Ταυτότητα', en: 'Identity', ru: 'Личность', tr: 'Kimlik', bg: 'Самоличност', he: 'זהות' }[lang] || 'Identity', status: { de: "Gepr\u00FCft", el: 'Επαληθεύτηκε', en: 'Verified', ru: 'Проверено', tr: 'Doğrulandı', bg: 'Потвърдено', he: 'מאומת' }[lang] || 'Verified', delay: 0.3 },
+                    { label: { de: "Bewertungen", el: 'Κριτικές', en: 'Reviews', ru: 'Отзывы', tr: 'Yorumlar', bg: 'Отзиви', he: 'ביקורות' }[lang] || 'Reviews', status: "5.0 (12)", delay: 0.5 },
+                    { label: { de: "Ausweisdokument", el: 'Κρατ. ID', en: 'Gov. ID', ru: 'Гос. ID', tr: 'Resmi Kimlik', bg: 'Лична карта', he: 'תעודה מזהה' }[lang] || 'Gov. ID', status: { de: "Best\u00E4tigt", el: 'Επιβεβαιώθηκε', en: 'Confirmed', ru: 'Подтверждено', tr: 'Onaylandı', bg: 'Потвърдено', he: 'אושר' }[lang] || 'Confirmed', delay: 0.7 },
                 ].map((row, i) => (
                     <motion.div
                         key={i}
@@ -263,7 +263,7 @@ const VettingVisual = ({ lang }: { lang: Locale }) => (
                 className="h-1 bg-emerald-500 w-full mb-2 origin-left rounded-full"
             />
             <span className="text-[10px] text-emerald-600 font-bold uppercase tracking-widest">
-                {({ el: 'Ασφαλες', en: 'Safe to Book', ru: 'Безопасно', tr: 'Güvenli', bg: 'Безопасно', he: 'בטוח' }[lang] || 'Safe to Book')}
+                {({ de: "Buchung gepr\u00FCft", el: 'Ασφαλες', en: 'Safe to Book', ru: 'Безопасно', tr: 'Güvenli', bg: 'Безопасно', he: 'בטוח' }[lang] || 'Safe to Book')}
             </span>
         </motion.div>
 
@@ -291,10 +291,10 @@ const AppVisual = ({ lang }: { lang: Locale }) => (
                 <div className="px-3 mt-3">
                     {/* Greeting */}
                     <div className="text-[8px] text-slate-500 mb-1">
-                        {({ el: 'Καλημέρα', en: 'Good morning', ru: 'Доброе утро', tr: 'Günaydın', bg: 'Добро утро', he: 'בוקר טוב' }[lang] || 'Good morning')}
+                        {({ de: "Guten Morgen", el: 'Καλημέρα', en: 'Good morning', ru: 'Доброе утро', tr: 'Günaydın', bg: 'Добро утро', he: 'בוקר טוב' }[lang] || 'Good morning')}
                     </div>
                     <div className="text-[10px] text-white font-medium mb-3">
-                        {({ el: 'Τα Ακίνητά Σας', en: 'Your Properties', ru: 'Ваши объекты', tr: 'Mülkleriniz', bg: 'Вашите имоти', he: 'הנכסים שלך' }[lang] || 'Your Properties')}
+                        {({ de: "Ihre Immobilien", el: 'Τα Ακίνητά Σας', en: 'Your Properties', ru: 'Ваши объекты', tr: 'Mülkleriniz', bg: 'Вашите имоти', he: 'הנכסים שלך' }[lang] || 'Your Properties')}
                     </div>
 
                     {/* Stats card */}
@@ -305,7 +305,7 @@ const AppVisual = ({ lang }: { lang: Locale }) => (
                         className="bg-[var(--color-accent)] rounded-xl p-3 mb-2"
                     >
                         <div className="text-[7px] text-white/60 uppercase tracking-wider mb-0.5">
-                            {({ el: 'Αυτο το μηνα', en: 'This Month', ru: 'В этом месяце', tr: 'Bu Ay', bg: 'Този месец', he: 'החודש' }[lang] || 'This Month')}
+                            {({ de: "Dieser Monat", el: 'Αυτο το μηνα', en: 'This Month', ru: 'В этом месяце', tr: 'Bu Ay', bg: 'Този месец', he: 'החודש' }[lang] || 'This Month')}
                         </div>
                         <div className="text-base text-white font-bold">€4,280</div>
                         <div className="flex items-center gap-1 mt-1">
@@ -317,8 +317,8 @@ const AppVisual = ({ lang }: { lang: Locale }) => (
                     {/* Property tiles */}
                     <div className="grid grid-cols-2 gap-1.5">
                         {[
-                            { label: { el: 'Κρατήσεις', en: 'Bookings', ru: 'Бронирования', tr: 'Rezervasyonlar', bg: 'Резервации', he: 'הזמנות' }[lang] || 'Bookings', value: "12" },
-                            { label: { el: 'Πληρότητα', en: 'Occupancy', ru: 'Заполняемость', tr: 'Doluluk', bg: 'Заетост', he: 'תפוסה' }[lang] || 'Occupancy', value: "94%" },
+                            { label: { de: "Buchungen", el: 'Κρατήσεις', en: 'Bookings', ru: 'Бронирования', tr: 'Rezervasyonlar', bg: 'Резервации', he: 'הזמנות' }[lang] || 'Bookings', value: "12" },
+                            { label: { de: "Auslastung", el: 'Πληρότητα', en: 'Occupancy', ru: 'Заполняемость', tr: 'Doluluk', bg: 'Заетост', he: 'תפוסה' }[lang] || 'Occupancy', value: "94%" },
                         ].map((stat, i) => (
                             <motion.div
                                 key={i}
@@ -386,7 +386,7 @@ const SyncVisual = ({ lang }: { lang: Locale }) => (
                     <RefreshCw size={18} className="text-[var(--color-accent)]" />
                 </motion.div>
                 <span className="text-[8px] text-[var(--color-accent)] font-bold uppercase tracking-widest">
-                    {({ el: 'Συγχρονιστηκε', en: 'Synced', ru: 'Синх.', tr: 'Senkronize', bg: 'Синхр.', he: 'מסונכרן' }[lang] || 'Synced')}
+                    {({ de: "Synchronisiert", el: 'Συγχρονιστηκε', en: 'Synced', ru: 'Синх.', tr: 'Senkronize', bg: 'Синхр.', he: 'מסונכרן' }[lang] || 'Synced')}
                 </span>
             </motion.div>
 
@@ -459,7 +459,7 @@ const DirectBookingVisual = ({ lang }: { lang: Locale }) => (
                     <div className="flex justify-between items-end border-b border-[var(--color-neutral-100)] pb-2 mb-1">
                         <div>
                             <span className="text-[10px] text-[var(--color-neutral-400)] uppercase block mb-0.5">
-                                {({ el: 'Τιμη ανα βραδυ', en: 'Price per night', ru: 'Цена за ночь', tr: 'Gecelik Fiyat', bg: 'Цена на нощувка', he: 'מחיר ללילה' }[lang] || 'Price per night')}
+                                {({ de: "Preis pro Nacht", el: 'Τιμη ανα βραδυ', en: 'Price per night', ru: 'Цена за ночь', tr: 'Gecelik Fiyat', bg: 'Цена на нощувка', he: 'מחיר ללילה' }[lang] || 'Price per night')}
                             </span>
                             <span className="text-lg font-serif">€250</span>
                         </div>
@@ -470,7 +470,7 @@ const DirectBookingVisual = ({ lang }: { lang: Locale }) => (
                             transition={{ delay: 0.8, type: "spring", bounce: 0.6 }}
                             className="bg-emerald-100 text-emerald-800 text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1"
                         >
-                            {({ el: '0% Προμήθεια', en: '0% Commission', ru: '0% Комиссии', tr: '%0 Komisyon', bg: '0% Комисионна', he: '0% עמלה' }[lang] || '0% Commission')}
+                            {({ de: "0 % Provision", el: '0% Προμήθεια', en: '0% Commission', ru: '0% Комиссии', tr: '%0 Komisyon', bg: '0% Комисионна', he: '0% עמלה' }[lang] || '0% Commission')}
                         </motion.div>
                     </div>
 
@@ -484,7 +484,7 @@ const DirectBookingVisual = ({ lang }: { lang: Locale }) => (
                     </div>
 
                     <button className="w-full bg-[var(--color-accent)] text-white text-[10px] uppercase font-bold py-2 rounded mt-1">
-                        {({ el: 'Κρατηση Τωρα', en: 'Book Now', ru: 'Забронировать сейчас', tr: 'Hemen Rezervasyon Yap', bg: 'Резервирай сега', he: 'הזמן עכשיו' }[lang] || 'Book Now')}
+                        {({ de: "Jetzt buchen", el: 'Κρατηση Τωρα', en: 'Book Now', ru: 'Забронировать сейчас', tr: 'Hemen Rezervasyon Yap', bg: 'Резервирай сега', he: 'הזמן עכשיו' }[lang] || 'Book Now')}
                     </button>
                 </motion.div>
                 <div className="h-4" /> {/* spacing */}
@@ -496,44 +496,44 @@ const DirectBookingVisual = ({ lang }: { lang: Locale }) => (
 const FeaturesData = [
     {
         id: 'multi-channel',
-        title: { el: 'Πανταχού Παρόντες', en: 'Multi-Channel Presence', ru: 'Мультиканальное присутствие', tr: 'Çoklu Kanal Varlığı', bg: 'Многоканално присъствие', he: 'נוכחות רב-ערוצית' },
-        desc: { el: 'Δεν βασιζόμαστε μόνο στην Airbnb. Δημιουργούμε, βελτιστοποιούμε και προωθούμε την καταχώρησή σας σε κορυφαίες πλατφόρμες (Booking.com, VRBO, Expedia), πολλαπλασιάζοντας δραματικά το κοινό που βλέπει το ακίνητό σας.', en: 'We optimize your listing across all major platforms—Airbnb, Booking.com, VRBO—ensuring maximum visibility.', ru: 'Оптимизация объявления на всех ключевых платформах — Airbnb, Booking.com, VRBO — для максимальной видимости.', tr: 'İlanınızı tüm büyük platformlarda optimize ediyoruz — Airbnb, Booking.com, VRBO — maksimum görünürlük sağlıyoruz.', bg: 'Оптимизираме обявата ви във всички основни платформи — Airbnb, Booking.com, VRBO — за максимална видимост.', he: 'אנחנו מייעלים את המודעה שלכם בכל הפלטפורמות המובילות — Airbnb, Booking.com, VRBO — לנראות מקסימלית.' },
+        title: { de: "Pr\u00E4senz auf mehreren Plattformen", el: 'Πανταχού Παρόντες', en: 'Multi-Channel Presence', ru: 'Мультиканальное присутствие', tr: 'Çoklu Kanal Varlığı', bg: 'Многоканално присъствие', he: 'נוכחות רב-ערוצית' },
+        desc: { de: "Wir optimieren Ihre Inserate auf Airbnb, Booking.com und VRBO f\u00FCr eine hohe Sichtbarkeit.", el: 'Δεν βασιζόμαστε μόνο στην Airbnb. Δημιουργούμε, βελτιστοποιούμε και προωθούμε την καταχώρησή σας σε κορυφαίες πλατφόρμες (Booking.com, VRBO, Expedia), πολλαπλασιάζοντας δραματικά το κοινό που βλέπει το ακίνητό σας.', en: 'We optimize your listing across all major platforms—Airbnb, Booking.com, VRBO—ensuring maximum visibility.', ru: 'Оптимизация объявления на всех ключевых платформах — Airbnb, Booking.com, VRBO — для максимальной видимости.', tr: 'İlanınızı tüm büyük platformlarda optimize ediyoruz — Airbnb, Booking.com, VRBO — maksimum görünürlük sağlıyoruz.', bg: 'Оптимизираме обявата ви във всички основни платформи — Airbnb, Booking.com, VRBO — за максимална видимост.', he: 'אנחנו מייעלים את המודעה שלכם בכל הפלטפורמות המובילות — Airbnb, Booking.com, VRBO — לנראות מקסימלית.' },
         Visual: MultiChannelVisual
     },
     {
         id: 'dynamic-pricing',
-        title: { el: 'Έξυπνη Δυναμική Τιμολόγηση', en: 'Dynamic Pricing', ru: 'Динамическое ценообразование', tr: 'Dinamik Fiyatlandırma', bg: 'Динамично ценообразуване', he: 'תמחור דינמי' },
-        desc: { el: 'Τέλος στις σταθερές τιμές κατ\' εκτίμηση. Οι προηγμένοι αλγόριθμοί μας "διαβάζουν" την αγορά καθημερινά και προσαρμόζουν τις τιμές σας βάσει ζήτησης, εποχικότητας και τοπικών events, διασφαλίζοντας ότι δεν χάνετε ούτε ένα ευρώ.', en: 'Our algorithms analyze market demand, local events, and seasonality to adjust your daily rates automatically.', ru: 'Алгоритмы анализируют спрос, местные события и сезонность для автоматической корректировки цен.', tr: 'Algoritmalarımız pazar talebini, yerel etkinlikleri ve mevsimselliği analiz ederek günlük fiyatlarınızı otomatik ayarlar.', bg: 'Алгоритмите ни анализират търсенето и автоматично коригират дневните ви цени.', he: 'האלגוריתמים שלנו מנתחים ביקוש, אירועים ועונתיות כדי להתאים מחירים אוטומטית.' },
+        title: { de: "Dynamische Preisgestaltung", el: 'Έξυπνη Δυναμική Τιμολόγηση', en: 'Dynamic Pricing', ru: 'Динамическое ценообразование', tr: 'Dinamik Fiyatlandırma', bg: 'Динамично ценообразуване', he: 'תמחור דינמי' },
+        desc: { de: "Unsere Algorithmen ber\u00FCcksichtigen Nachfrage, lokale Veranstaltungen und Saisonverl\u00E4ufe und passen Ihre Tagespreise automatisch an.", el: 'Τέλος στις σταθερές τιμές κατ\' εκτίμηση. Οι προηγμένοι αλγόριθμοί μας "διαβάζουν" την αγορά καθημερινά και προσαρμόζουν τις τιμές σας βάσει ζήτησης, εποχικότητας και τοπικών events, διασφαλίζοντας ότι δεν χάνετε ούτε ένα ευρώ.', en: 'Our algorithms analyze market demand, local events, and seasonality to adjust your daily rates automatically.', ru: 'Алгоритмы анализируют спрос, местные события и сезонность для автоматической корректировки цен.', tr: 'Algoritmalarımız pazar talebini, yerel etkinlikleri ve mevsimselliği analiz ederek günlük fiyatlarınızı otomatik ayarlar.', bg: 'Алгоритмите ни анализират търсенето и автоматично коригират дневните ви цени.', he: 'האלגוריתמים שלנו מנתחים ביקוש, אירועים ועונתיות כדי להתאים מחירים אוטומטית.' },
         Visual: DynamicPricingVisual
     },
     {
         id: 'communication',
-        title: { el: '24/7 Άμεση Επικοινωνία', en: '24/7 Guest Communication', ru: 'Круглосуточная связи', tr: '7/24 Misafir İletişimi', bg: '24/7 Комуникация с гости', he: 'תקשורת אורחים 24/7' },
-        desc: { el: 'Στη φιλοξενία, η ταχύτητα φέρνει κρατήσεις. Η ομάδα μας απαντά στα μηνύματα των υποψήφιων και ενεργών επισκεπτών σας μέσα σε λίγα λεπτά, μέρα και νύχτα. Εξασφαλίζουμε τον τίτλο του Superhost, ενώ εσείς κοιμάστε.', en: 'We handle every inquiry within minutes. Late-night check-ins? Emergency questions? We are always online.', ru: 'Отвечаем на каждый запрос за минуты. Ночной заезд? Срочные вопросы? Мы всегда на связи.', tr: 'Her soruyu dakikalar içinde yanıtlıyoruz. Gece girişleri? Acil sorular? Her zaman çevrimiçiyiz.', bg: 'Отговаряме на всяко запитване за минути. Нощно настаняване? Спешни въпроси? Винаги сме онлайн.', he: 'אנחנו מטפלים בכל פנייה תוך דקות. צ\'ק-אין מאוחר? שאלות דחופות? אנחנו תמיד מחוברים.' },
+        title: { de: "G\u00E4stekommunikation rund um die Uhr", el: '24/7 Άμεση Επικοινωνία', en: '24/7 Guest Communication', ru: 'Круглосуточная связи', tr: '7/24 Misafir İletişimi', bg: '24/7 Комуникация с гости', he: 'תקשורת אורחים 24/7' },
+        desc: { de: "Wir beantworten Anfragen innerhalb weniger Minuten und sind auch bei sp\u00E4ter Anreise oder dringenden Fragen erreichbar.", el: 'Στη φιλοξενία, η ταχύτητα φέρνει κρατήσεις. Η ομάδα μας απαντά στα μηνύματα των υποψήφιων και ενεργών επισκεπτών σας μέσα σε λίγα λεπτά, μέρα και νύχτα. Εξασφαλίζουμε τον τίτλο του Superhost, ενώ εσείς κοιμάστε.', en: 'We handle every inquiry within minutes. Late-night check-ins? Emergency questions? We are always online.', ru: 'Отвечаем на каждый запрос за минуты. Ночной заезд? Срочные вопросы? Мы всегда на связи.', tr: 'Her soruyu dakikalar içinde yanıtlıyoruz. Gece girişleri? Acil sorular? Her zaman çevrimiçiyiz.', bg: 'Отговаряме на всяко запитване за минути. Нощно настаняване? Спешни въпроси? Винаги сме онлайн.', he: 'אנחנו מטפלים בכל פנייה תוך דקות. צ\'ק-אין מאוחר? שאלות דחופות? אנחנו תמיד מחוברים.' },
         Visual: CommVisual
     },
     {
         id: 'vetting',
-        title: { el: 'Αυστηρό Guest Screening', en: 'Guest Vetting', ru: 'Проверка гостей', tr: 'Misafir Doğrulaması', bg: 'Проверка на гости', he: 'סינון אורחים' },
-        desc: { el: 'Προστατεύουμε το ακίνητό σας ψηφιακά. Πριν επιβεβαιωθεί οποιαδήποτε κράτηση, ελέγχουμε σχολαστικά το προφίλ, την ταυτότητα και τις προηγούμενες κριτικές του επισκέπτη, αποτρέποντας τα κακά σενάρια.', en: 'Safety first. We screen guest profiles and reviews before accepting bookings to ensure your property remains secure.', ru: 'Безопасность прежде всего. Мы проверяем профили и отзывы гостей перед принятием бронирований.', tr: 'Güvenlik önceliğimiz. Rezervasyonları kabul etmeden önce misafir profillerini ve yorumlarını inceliyoruz.', bg: 'Безопасността е на първо място. Проверяваме профилите и отзивите на гостите.', he: 'בטיחות קודם. אנחנו בודקים פרופילי אורחים וביקורות לפני קבלת הזמנות.' },
+        title: { de: "Pr\u00FCfung der G\u00E4steprofile", el: 'Αυστηρό Guest Screening', en: 'Guest Vetting', ru: 'Проверка гостей', tr: 'Misafir Doğrulaması', bg: 'Проверка на гости', he: 'סינון אורחים' },
+        desc: { de: "Wir pr\u00FCfen G\u00E4steprofile und Bewertungen vor der Annahme einer Buchung zum Schutz Ihrer Immobilie.", el: 'Προστατεύουμε το ακίνητό σας ψηφιακά. Πριν επιβεβαιωθεί οποιαδήποτε κράτηση, ελέγχουμε σχολαστικά το προφίλ, την ταυτότητα και τις προηγούμενες κριτικές του επισκέπτη, αποτρέποντας τα κακά σενάρια.', en: 'Safety first. We screen guest profiles and reviews before accepting bookings to ensure your property remains secure.', ru: 'Безопасность прежде всего. Мы проверяем профили и отзывы гостей перед принятием бронирований.', tr: 'Güvenlik önceliğimiz. Rezervasyonları kabul etmeden önce misafir profillerini ve yorumlarını inceliyoruz.', bg: 'Безопасността е на първо място. Проверяваме профилите и отзивите на гостите.', he: 'בטיחות קודם. אנחנו בודקים פרופילי אורחים וביקורות לפני קבלת הזמנות.' },
         Visual: VettingVisual
     },
     {
         id: 'app',
-        title: { el: 'Πλήρης Έλεγχος στο Κινητό Σας', en: 'Owner App Access', ru: 'Приложение владельца', tr: 'Sahip Uygulaması', bg: 'Приложение за собственици', he: 'אפליקציית בעלים' },
-        desc: { el: 'Έχετε την πλήρη εικόνα του ακινήτου σας στην τσέπη σας. Παρακολουθήστε ζωντανά τις κρατήσεις και τα επερχόμενα έσοδά σας, με απόλυτη διαφάνεια, από όπου κι αν βρίσκεστε.', en: 'Track earnings, view upcoming bookings, and block dates for your personal use—all from our dedicated Owner App.', ru: 'Отслеживайте доход, просматривайте бронирования и блокируйте даты — всё через приложение владельца.', tr: 'Kazançlarınızı takip edin, gelecek rezervasyonları görüntüleyin ve kişisel kullanım için tarihleri engelleyin.', bg: 'Следете приходите, вижте предстоящите резервации и блокирайте дати — всичко от приложението.', he: 'עקבו אחר הכנסות, צפו בהזמנות עתידיות וחסמו תאריכים — הכל מהאפליקציה.' },
+        title: { de: "Zugang zur Eigent\u00FCmer-App", el: 'Πλήρης Έλεγχος στο Κινητό Σας', en: 'Owner App Access', ru: 'Приложение владельца', tr: 'Sahip Uygulaması', bg: 'Приложение за собственици', he: 'אפליקציית בעלים' },
+        desc: { de: "Verfolgen Sie Einnahmen, sehen Sie kommende Buchungen und sperren Sie Termine f\u00FCr die Eigennutzung in unserer Eigent\u00FCmer-App.", el: 'Έχετε την πλήρη εικόνα του ακινήτου σας στην τσέπη σας. Παρακολουθήστε ζωντανά τις κρατήσεις και τα επερχόμενα έσοδά σας, με απόλυτη διαφάνεια, από όπου κι αν βρίσκεστε.', en: 'Track earnings, view upcoming bookings, and block dates for your personal use—all from our dedicated Owner App.', ru: 'Отслеживайте доход, просматривайте бронирования и блокируйте даты — всё через приложение владельца.', tr: 'Kazançlarınızı takip edin, gelecek rezervasyonları görüntüleyin ve kişisel kullanım için tarihleri engelleyin.', bg: 'Следете приходите, вижте предстоящите резервации и блокирайте дати — всичко от приложението.', he: 'עקבו אחר הכנסות, צפו בהזמנות עתידיות וחסמו תאריכים — הכל מהאפליקציה.' },
         Visual: AppVisual
     },
     {
         id: 'sync',
-        title: { el: 'Αλάνθαστος Συγχρονισμός', en: 'Calendar Sync', ru: 'Синхронизация календаря', tr: 'Takvim Senkronizasyonu', bg: 'Синхронизация на календари', he: 'סנכרון יומנים' },
-        desc: { el: 'Ξεχάστε τον εφιάλτη των διπλοκρατήσεων (double bookings) και τις ποινές των πλατφορμών. Το υπερσύγχρονο λογισμικό μας συγχρονίζει αυτόματα όλα τα ημερολόγιά σας σε κλάσματα δευτερολέπτου.', en: 'Never worry about double bookings. Our centralized system instantly syncs availability across all channels.', ru: 'Забудьте о двойных бронированиях. Централизованная система мгновенно синхронизирует доступность.', tr: 'Çift rezervasyon endişesi yok. Merkezi sistemimiz tüm kanallarda müsaitliği anında senkronize eder.', bg: 'Без двойни резервации. Централизираната ни система синхронизира наличността мигновено.', he: 'בלי דאגה מהזמנות כפולות. המערכת שלנו מסנכרנת זמינות מיידית בכל הערוצים.' },
+        title: { de: "Kalenderabgleich", el: 'Αλάνθαστος Συγχρονισμός', en: 'Calendar Sync', ru: 'Синхронизация календаря', tr: 'Takvim Senkronizasyonu', bg: 'Синхронизация на календари', he: 'סנכרון יומנים' },
+        desc: { de: "Unser zentrales System synchronisiert die Verf\u00FCgbarkeit auf allen Plattformen, um Doppelbuchungen zu vermeiden.", el: 'Ξεχάστε τον εφιάλτη των διπλοκρατήσεων (double bookings) και τις ποινές των πλατφορμών. Το υπερσύγχρονο λογισμικό μας συγχρονίζει αυτόματα όλα τα ημερολόγιά σας σε κλάσματα δευτερολέπτου.', en: 'Never worry about double bookings. Our centralized system instantly syncs availability across all channels.', ru: 'Забудьте о двойных бронированиях. Централизованная система мгновенно синхронизирует доступность.', tr: 'Çift rezervasyon endişesi yok. Merkezi sistemimiz tüm kanallarda müsaitliği anında senkronize eder.', bg: 'Без двойни резервации. Централизираната ни система синхронизира наличността мигновено.', he: 'בלי דאגה מהזמנות כפולות. המערכת שלנו מסנכרנת זמינות מיידית בכל הערוצים.' },
         Visual: SyncVisual
     },
     {
         id: 'direct-booking',
-        title: { el: 'Απευθείας Κρατήσεις (0% Προμήθεια)', en: 'Direct Bookings (0% Commission)', ru: 'Прямые бронирования (0% комиссии)', tr: 'Doğrudan Rezervasyonlar (%0 Komisyon)', bg: 'Директни резервации (0% комисионна)', he: 'הזמנות ישירות (0% עמלה)' },
-        desc: { el: 'Κατασκευάζουμε την προσωπική ιστοσελίδα του ακινήτου σας. Δεχτείτε κρατήσεις απευθείας από τους πελάτες σας χωρίς καμία απολύτως προμήθεια προς τρίτες πλατφόρμες.', en: 'We build your property\'s custom website. Accept bookings directly from your guests without paying any commissions to third-party platforms.', ru: 'Мы создаем собственный сайт вашего объекта недвижимости. Принимайте заказы напрямую от клиентов без комиссий сторонних платформ.', tr: 'Mülkünüz için özel web sitesini kuruyoruz. Üçüncü taraf platformlara komisyon ödemeden doğrudan müşterilerinizden rezervasyon alın.', bg: 'Ще създадем персонализиран уебсайт за вашия имот. Приемайте резервации директно от клиентите си без никаква комисионна за платформи на трети страни.', he: 'אנו בונים אתר אישי לנכס שלך. קבל הזמנות ישירות מלקוחות ללא עמלות לפלטפורמות צד שלישי.' },
+        title: { de: "Direktbuchungen (0 % Provision)", el: 'Απευθείας Κρατήσεις (0% Προμήθεια)', en: 'Direct Bookings (0% Commission)', ru: 'Прямые бронирования (0% комиссии)', tr: 'Doğrudan Rezervasyonlar (%0 Komisyon)', bg: 'Директни резервации (0% комисионна)', he: 'הזמנות ישירות (0% עמלה)' },
+        desc: { de: "Wir erstellen eine eigene Website f\u00FCr Ihre Unterkunft. So erhalten Sie Direktbuchungen ohne Provisionen an Buchungsplattformen.", el: 'Κατασκευάζουμε την προσωπική ιστοσελίδα του ακινήτου σας. Δεχτείτε κρατήσεις απευθείας από τους πελάτες σας χωρίς καμία απολύτως προμήθεια προς τρίτες πλατφόρμες.', en: 'We build your property\'s custom website. Accept bookings directly from your guests without paying any commissions to third-party platforms.', ru: 'Мы создаем собственный сайт вашего объекта недвижимости. Принимайте заказы напрямую от клиентов без комиссий сторонних платформ.', tr: 'Mülkünüz için özel web sitesini kuruyoruz. Üçüncü taraf platformlara komisyon ödemeden doğrudan müşterilerinizden rezervasyon alın.', bg: 'Ще създадем персонализиран уебсайт за вашия имот. Приемайте резервации директно от клиентите си без никаква комисионна за платформи на трети страни.', he: 'אנו בונים אתר אישי לנכס שלך. קבל הזמנות ישירות מלקוחות ללא עמלות לפלטפורמות צד שלישי.' },
         Visual: DirectBookingVisual
     },
 ];
@@ -551,10 +551,10 @@ export default function StickyFeatures({ lang }: { lang: Locale }) {
                         Features
                     </span>
                     <h2 className="text-4xl md:text-5xl font-serif mb-6 text-slate-900">
-                        {({ el: 'Όλα όσα προσφέρουμε', en: 'Everything we offer', ru: 'Всё, что мы предлагаем', tr: 'Sunduğumuz her şey', bg: 'Всичко, което предлагаме', he: 'כל מה שאנחנו מציעים' }[lang] || 'Everything we offer')}
+                        {({ de: "Unser gesamtes Angebot", el: 'Όλα όσα προσφέρουμε', en: 'Everything we offer', ru: 'Всё, что мы предлагаем', tr: 'Sunduğumuz her şey', bg: 'Всичко, което предлагаме', he: 'כל מה שאנחנו מציעים' }[lang] || 'Everything we offer')}
                     </h2>
                     <p className="text-lg text-slate-500 leading-relaxed font-light">
-                        {({ el: 'Κάθε λεπτομέρεια, κάθε επαφή — σχεδιασμένη για να μεγιστοποιήσει τα αποτελέσματα.', en: 'Every detail, every touchpoint — designed to maximize your results and delight your guests.', ru: 'Каждая деталь, каждое касание — для максимальных результатов.', tr: 'Her detay, her temas noktası — sonuçlarınızı en üst düzeye çıkarmak için tasarlandı.', bg: 'Всеки детайл, всяка точка на контакт — проектирани за максимални резултати.', he: 'כל פרט, כל נקודת מגע — מתוכנן למקסם תוצאות.' }[lang] || 'Every detail, every touchpoint — designed to maximize your results and delight your guests.')}
+                        {({ de: "Jedes Detail der Betreuung ist auf gute Ergebnisse und zufriedene G\u00E4ste ausgerichtet.", el: 'Κάθε λεπτομέρεια, κάθε επαφή — σχεδιασμένη για να μεγιστοποιήσει τα αποτελέσματα.', en: 'Every detail, every touchpoint — designed to maximize your results and delight your guests.', ru: 'Каждая деталь, каждое касание — для максимальных результатов.', tr: 'Her detay, her temas noktası — sonuçlarınızı en üst düzeye çıkarmak için tasarlandı.', bg: 'Всеки детайл, всяка точка на контакт — проектирани за максимални резултати.', he: 'כל פרט, כל נקודת מגע — מתוכנן למקסם תוצאות.' }[lang] || 'Every detail, every touchpoint — designed to maximize your results and delight your guests.')}
                     </p>
                 </div>
 
@@ -659,3 +659,4 @@ function FeatureText({ feature, lang, idx, setActiveIndex }: { feature: any, lan
         </motion.div>
     );
 }
+

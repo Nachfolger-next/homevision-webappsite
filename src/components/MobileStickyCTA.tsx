@@ -7,7 +7,7 @@ import Link from 'next/link';
 import type { Locale } from '@/i18n-config';
 
 const dictionary: Record<string, Record<Locale, string>> = {
-    checkAvailability: {
+    checkAvailability: { de: "Verf\u00FCgbarkeit pr\u00FCfen",
         en: 'Check Availability',
         el: 'Έλεγχος Διαθεσιμότητας',
         ru: 'Проверить доступность',
@@ -58,3 +58,4 @@ export default function MobileStickyCTA({ lang }: MobileStickyCTAProps) {
         </AnimatePresence>
     );
 }
+

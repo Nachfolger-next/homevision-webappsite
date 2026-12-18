@@ -346,6 +346,7 @@ export default function PropertyDetailClient({
                 <main className="min-h-screen bg-[var(--color-surface)] pt-28 pb-20">
                     <div className="container">
                         <BookingForm
+                            lang={lang}
                             propertyName={property.name}
                             propertyImage={property.images?.[0]?.url}
                             checkIn={bookingParams.checkIn}
@@ -374,11 +375,11 @@ export default function PropertyDetailClient({
                 <footer className="bg-white border-t border-[var(--color-neutral-200)] py-8 mt-auto text-center relative z-10">
                     <div className="container flex flex-col md:flex-row items-center justify-between gap-4">
                         <p className="text-xs text-[var(--color-neutral-500)]">
-                            &copy; {new Date().getFullYear()} Homevision. All rights reserved.
+                            &copy; {new Date().getFullYear()} Homevision. {lang === 'de' ? 'Alle Rechte vorbehalten.' : 'All rights reserved.'}
                         </p>
                         <div className="flex justify-center gap-6 text-xs text-[var(--color-neutral-500)]">
-                            <Link href={`/${lang}/privacy`} target="_blank" className="hover:text-[var(--color-text)] transition-colors underline decoration-[var(--color-neutral-300)] underline-offset-4">Privacy Policy</Link>
-                            <Link href={`/${lang}/terms`} target="_blank" className="hover:text-[var(--color-text)] transition-colors underline decoration-[var(--color-neutral-300)] underline-offset-4">Terms of Service</Link>
+                            <Link href={`/${lang}/privacy`} target="_blank" className="hover:text-[var(--color-text)] transition-colors underline decoration-[var(--color-neutral-300)] underline-offset-4">{lang === 'de' ? 'Datenschutzerklärung' : 'Privacy Policy'}</Link>
+                            <Link href={`/${lang}/terms`} target="_blank" className="hover:text-[var(--color-text)] transition-colors underline decoration-[var(--color-neutral-300)] underline-offset-4">{lang === 'de' ? 'Nutzungsbedingungen' : 'Terms of Service'}</Link>
                         </div>
                     </div>
                 </footer>
@@ -684,7 +685,7 @@ function ReviewCard({ review, dict, lang }: { review: HostawayReview; dict: Dict
     const isLong = textToShow && textToShow.length > 200;
 
     // Determine locale string for date formatting
-    const localeMap: Record<string, string> = { el: 'el-GR', en: 'en-GB', ru: 'ru-RU', tr: 'tr-TR', bg: 'bg-BG', he: 'he-IL' };
+    const localeMap: Record<string, string> = { de: "de-DE", el: 'el-GR', en: 'en-GB', ru: 'ru-RU', tr: 'tr-TR', bg: 'bg-BG', he: 'he-IL' };
     const dateLocale = localeMap[lang] || 'en-GB';
 
     return (
@@ -755,3 +756,4 @@ function QueryBookingCard(props: React.ComponentProps<typeof BookingCard>) {
         />
     );
 }
+

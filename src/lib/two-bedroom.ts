@@ -6,7 +6,12 @@ export function twoBedrooms(p: PropertyListing) {
         ['thessaloniki', 'panorama', 'θεσσαλονίκη', 'πανόραμα'].includes(p.city?.trim().toLowerCase());
 }
 
-export const collection = {
+export const collection = { de: {
+    title: "Ferienwohnungen mit zwei Schlafzimmern in Thessaloniki",
+    description: "Vergleichen Sie Ferienwohnungen mit zwei Schlafzimmern in Thessaloniki und Umgebung. Pr\u00FCfen Sie Betten, Zugang und Ausstattung und fragen Sie direkt bei Homevision an.",
+    guide: "Reisen Sie als zwei Paare? Pr\u00FCfen Sie, ob beide Schlafzimmer ein Doppelbett haben. Familien und Gruppen sollten auch auf Einzelbetten, Etagenbetten und Schlafsofas im Wohnzimmer achten. \u00D6ffnen Sie eine Unterkunft, um Preise und Verf\u00FCgbarkeit f\u00FCr Ihre Reisedaten zu pr\u00FCfen.",
+    all: "Alle Ferienwohnungen", guests: "Bis zu {n} G\u00E4ste", link: "Ferienwohnungen mit zwei Schlafzimmern vergleichen",
+},
     el: {
         title: 'Διαμερίσματα με δύο υπνοδωμάτια στη Θεσσαλονίκη',
         description: 'Συγκρίνετε διαμερίσματα με δύο υπνοδωμάτια στη Θεσσαλονίκη και στα περίχωρα. Δείτε κρεβάτια, πρόσβαση και παροχές και ζητήστε κράτηση απευθείας από τη Homevision.',
@@ -44,3 +49,4 @@ export const collection = {
         all: 'כל הדירות', guests: 'עד {n} אורחים', link: 'השוואת דירות עם שני חדרי שינה',
     },
 };
+

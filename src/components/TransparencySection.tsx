@@ -5,8 +5,8 @@ import { motion, useMotionValue, useTransform, animate, useScroll } from 'framer
 import { Locale } from '@/i18n-config';
 
 const content = {
-    title: { el: 'Απόλυτη Διαφάνεια. Καμία Κρυφή Χρέωση.', en: 'Full Visibility From Anywhere. No Surprises.', ru: 'Полная видимость откуда угодно. Никаких сюрпризов.', tr: 'Her Yerden Tam Görünürlük. Sürpriz Yok.', bg: 'Пълна видимост откъдето и да сте. Без изненади.', he: 'נראות מלאה מכל מקום. בלי הפתעות.' },
-    subtitle: {
+    title: { de: "\u00DCberall den \u00DCberblick behalten.", el: 'Απόλυτη Διαφάνεια. Καμία Κρυφή Χρέωση.', en: 'Full Visibility From Anywhere. No Surprises.', ru: 'Полная видимость откуда угодно. Никаких сюрпризов.', tr: 'Her Yerden Tam Görünürlük. Sürpriz Yok.', bg: 'Пълна видимост откъдето и да сте. Без изненади.', he: 'נראות מלאה מכל מקום. בלי הפתעות.' },
+    subtitle: { de: "Ihr Eigent\u00FCmerportal bietet rund um die Uhr Echtzeitzugriff auf Buchungen, Einnahmen und Wartungsberichte in englischer Sprache, von jedem Ger\u00E4t aus.",
         el: 'Ξεχάστε τις αμφιβολίες. Μέσα από το υπερσύγχρονο portal μας, έχετε την πλήρη εικόνα του ακινήτου σας, 24/7, απευθείας από την οθόνη σας.',
         en: 'Your owner dashboard gives you real-time access to bookings, revenue, and maintenance reports — in English, 24/7, from any device. No need to call. No need to wonder.',
         ru: 'Ваша панель владельца даёт доступ в реальном времени к бронированиям, доходам и отчётам — 24/7, с любого устройства. Не нужно звонить. Не нужно гадать.',
@@ -15,10 +15,10 @@ const content = {
         he: 'לוח הבקרה שלכם נותן גישה בזמן אמת להזמנות, הכנסות ודוחות תחזוקה — 24/7, מכל מכשיר. אין צורך להתקשר. אין צורך לתהות.'
     },
     features: [
-        { el: 'Ζωντανή προβολή κρατήσεων', en: 'Live Booking Calendar', ru: 'Живой календарь бронирований', tr: 'Canlı Rezervasyon Takvimi', bg: 'Календар на резервациите на живо', he: 'יומן הזמנות חי' },
-        { el: 'Αναλυτικές οικονομικές αναφορές', en: 'Detailed Financial Reports', ru: 'Подробные финансовые отчёты', tr: 'Detaylı Finansal Raporlar', bg: 'Подробни финансови отчети', he: 'דוחות כספיים מפורטים' },
-        { el: 'Ιστορικό συντήρησης', en: 'Maintenance History', ru: 'История обслуживания', tr: 'Bakım Geçmişi', bg: 'История на поддръжката', he: 'היסטוריית תחזוקה' },
-        { el: 'Άμεση επικοινωνία', en: 'Direct Communication', ru: 'Прямая коммуникация', tr: 'Doğrudan İletişim', bg: 'Директна комуникация', he: 'תקשורת ישירה' },
+        { de: "Aktueller Buchungskalender", el: 'Ζωντανή προβολή κρατήσεων', en: 'Live Booking Calendar', ru: 'Живой календарь бронирований', tr: 'Canlı Rezervasyon Takvimi', bg: 'Календар на резервациите на живо', he: 'יומן הזמנות חי' },
+        { de: "Detaillierte Finanzberichte", el: 'Αναλυτικές οικονομικές αναφορές', en: 'Detailed Financial Reports', ru: 'Подробные финансовые отчёты', tr: 'Detaylı Finansal Raporlar', bg: 'Подробни финансови отчети', he: 'דוחות כספיים מפורטים' },
+        { de: "Wartungsverlauf", el: 'Ιστορικό συντήρησης', en: 'Maintenance History', ru: 'История обслуживания', tr: 'Bakım Geçmişi', bg: 'История на поддръжката', he: 'היסטוריית תחזוקה' },
+        { de: "Direkte Kommunikation", el: 'Άμεση επικοινωνία', en: 'Direct Communication', ru: 'Прямая коммуникация', tr: 'Doğrudan İletişim', bg: 'Директна комуникация', he: 'תקשורת ישירה' },
     ]
 };
 
@@ -170,7 +170,7 @@ export default function TransparencySection({ lang }: { lang: Locale }) {
                         >
                             <span className="editorial-rule mb-8 block" style={{ background: 'var(--color-accent)', opacity: 0.6 }} />
                             <span className="text-[var(--color-accent)] text-[10px] uppercase tracking-[0.25em] font-medium mb-4 block">
-                                {({ el: 'Πίνακας Ελέγχου', en: 'Owner Dashboard', ru: 'Панель управления', tr: 'Sahip Paneli', bg: 'Табло за управление', he: 'לוח בקרה לבעלים' }[lang] || 'Owner Dashboard')}
+                                {({ de: "Eigent\u00FCmerportal", el: 'Πίνακας Ελέγχου', en: 'Owner Dashboard', ru: 'Панель управления', tr: 'Sahip Paneli', bg: 'Табло за управление', he: 'לוח בקרה לבעלים' }[lang] || 'Owner Dashboard')}
                             </span>
                             <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif mb-6 tracking-[-0.03em] leading-[1.05]">
                                 {getLocalized(content.title, lang)}
@@ -232,17 +232,17 @@ export default function TransparencySection({ lang }: { lang: Locale }) {
                                 {/* Main Stats Row */}
                                 <div className="grid grid-cols-2 gap-6 md:gap-8 mb-10">
                                     <div className="space-y-2">
-                                        <span className="text-[9px] md:text-[10px] uppercase tracking-widest text-white/40 font-medium">{({ el: 'Μηνιαίο Εισόδημα', en: 'Monthly Income', ru: 'Месячный доход', tr: 'Aylık Gelir', bg: 'Месечен приход', he: 'הכנסה חודשית' }[lang] || 'Monthly Income')}</span>
+                                        <span className="text-[9px] md:text-[10px] uppercase tracking-widest text-white/40 font-medium">{({ de: "Monatliche Einnahmen", el: 'Μηνιαίο Εισόδημα', en: 'Monthly Income', ru: 'Месячный доход', tr: 'Aylık Gelir', bg: 'Месечен приход', he: 'הכנסה חודשית' }[lang] || 'Monthly Income')}</span>
                                         <div className="text-3xl md:text-4xl font-serif text-[var(--color-accent)] drop-shadow-sm">
                                             €<AnimatedNumber value={12840} />
                                         </div>
                                         <div className="text-[9px] md:text-[10px] text-emerald-400/90 font-medium mt-1 flex items-center gap-1">
-                                            <span>{({ el: '↑ 12% από προηγ. μήνα', en: '↑ 12% vs last month', ru: '↑ 12% к пред. месяцу', tr: '↑ 12% geçen aya göre', bg: '↑ 12% спрямо миналия месец', he: '↑ 12% לעומת חודש שעבר' }[lang] || '↑ 12% vs last month')}</span>
+                                            <span>{({ de: "\u2191 12 % gegen\u00FCber dem Vormonat", el: '↑ 12% από προηγ. μήνα', en: '↑ 12% vs last month', ru: '↑ 12% к пред. месяцу', tr: '↑ 12% geçen aya göre', bg: '↑ 12% спрямо миналия месец', he: '↑ 12% לעומת חודש שעבר' }[lang] || '↑ 12% vs last month')}</span>
                                         </div>
                                     </div>
                                     <div className="space-y-2">
                                         <div className="flex items-center gap-2">
-                                            <span className="text-[9px] md:text-[10px] uppercase tracking-widest text-white/40 font-medium">{({ el: 'Πληρότητα', en: 'Occupancy Rate', ru: 'Заполняемость', tr: 'Doluluk Oranı', bg: 'Заетост', he: 'שיעור תפוסה' }[lang] || 'Occupancy Rate')}</span>
+                                            <span className="text-[9px] md:text-[10px] uppercase tracking-widest text-white/40 font-medium">{({ de: "Auslastung", el: 'Πληρότητα', en: 'Occupancy Rate', ru: 'Заполняемость', tr: 'Doluluk Oranı', bg: 'Заетост', he: 'שיעור תפוסה' }[lang] || 'Occupancy Rate')}</span>
                                             <span className="relative flex h-2 w-2">
                                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
                                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -266,15 +266,15 @@ export default function TransparencySection({ lang }: { lang: Locale }) {
                                 {/* Chart Area */}
                                 <div className="mb-10 w-full overflow-hidden">
                                     <div className="flex items-center justify-between mb-4">
-                                        <span className="text-[9px] md:text-[10px] uppercase tracking-widest text-white/40 font-medium">{({ el: 'Αναλυτικά Έσοδα', en: 'Earnings Analytics', ru: 'Аналитика доходов', tr: 'Gelir Analizi', bg: 'Анализ на приходи', he: 'אנליטיקת הכנסות' }[lang] || 'Earnings Analytics')}</span>
-                                        <span className="text-[9px] text-white/20 tracking-wide">{({ el: 'Τελευταίοι 6 Μήνες', en: 'Last 6 Months', ru: 'Последние 6 месяцев', tr: 'Son 6 Ay', bg: 'Последните 6 месеца', he: '6 החודשים האחרונים' }[lang] || 'Last 6 Months')}</span>
+                                        <span className="text-[9px] md:text-[10px] uppercase tracking-widest text-white/40 font-medium">{({ de: "Ertragsanalyse", el: 'Αναλυτικά Έσοδα', en: 'Earnings Analytics', ru: 'Аналитика доходов', tr: 'Gelir Analizi', bg: 'Анализ на приходи', he: 'אנליטיקת הכנסות' }[lang] || 'Earnings Analytics')}</span>
+                                        <span className="text-[9px] text-white/20 tracking-wide">{({ de: "Letzte 6 Monate", el: 'Τελευταίοι 6 Μήνες', en: 'Last 6 Months', ru: 'Последние 6 месяцев', tr: 'Son 6 Ay', bg: 'Последните 6 месеца', he: '6 החודשים האחרונים' }[lang] || 'Last 6 Months')}</span>
                                     </div>
                                     <MockupChart />
                                 </div>
 
                                 {/* Recent Activity / Bookings */}
                                 <div className="space-y-3">
-                                    <span className="text-[9px] md:text-[10px] uppercase tracking-widest text-white/40 font-medium block mb-4">{({ el: 'Πρόσφατες Κρατήσεις', en: 'Recent Bookings', ru: 'Последние бронирования', tr: 'Son Rezervasyonlar', bg: 'Скорошни резервации', he: 'הזמנות אחרונות' }[lang] || 'Recent Bookings')}</span>
+                                    <span className="text-[9px] md:text-[10px] uppercase tracking-widest text-white/40 font-medium block mb-4">{({ de: "Aktuelle Buchungen", el: 'Πρόσφατες Κρατήσεις', en: 'Recent Bookings', ru: 'Последние бронирования', tr: 'Son Rezervasyonlar', bg: 'Скорошни резервации', he: 'הזמנות אחרונות' }[lang] || 'Recent Bookings')}</span>
                                     {[
                                         { name: 'Richard D. James', date: 'Jul 12-15', amount: '€1,250' },
                                         { name: 'Jeff Mills', date: 'Jul 16-18', amount: '€480' },
@@ -319,3 +319,4 @@ export default function TransparencySection({ lang }: { lang: Locale }) {
         </section>
     );
 }
+

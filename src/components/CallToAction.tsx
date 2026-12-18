@@ -7,7 +7,7 @@ import { Locale } from '@/i18n-config';
 import MagneticButton from '@/components/ui/MagneticButton';
 
 const content = {
-    title: {
+    title: { de: "M\u00F6chten Sie das Potenzial Ihrer Immobilie aussch\u00F6pfen?",
         el: 'Είστε Έτοιμοι να Απογειώσετε τα Έσοδά σας;',
         en: 'Ready to Unlock Your Property\'s Full Potential?',
         ru: 'Готовы раскрыть полный потенциал вашей недвижимости?',
@@ -15,7 +15,7 @@ const content = {
         bg: 'Готови ли сте да разкриете пълния потенциал на имота си?',
         he: 'מוכנים לשחרר את הפוטנציאל המלא של הנכס?',
     },
-    subtitle: {
+    subtitle: { de: "Jeder Monat mit Leerstand oder geringen Ertr\u00E4gen kostet Einnahmen. Gemeinsam verbessern wir das, unabh\u00E4ngig davon, wo Sie wohnen.",
         el: 'Κάθε μήνα χωρίς διαχείριση, χάνετε έσοδα. Κάντε το πρώτο βήμα σήμερα.',
         en: 'Every month your property sits idle — or underperforms — you lose income. Let\'s change that, no matter where you live.',
         ru: 'Каждый месяц, когда ваша недвижимость простаивает или недорабатывает, вы теряете доход. Давайте это изменим, где бы вы ни жили.',
@@ -23,7 +23,7 @@ const content = {
         bg: 'Всеки месец, в който имотът ви стои празен или не работи на пълна мощност, губите приходи. Нека променим това, където и да живеете.',
         he: 'כל חודש שהנכס שלכם עומד ריק או מתפקד מתחת, אתם מפסידים הכנסות. בואו נשנה את זה, לא משנה איפה אתם גרים.',
     },
-    cta: {
+    cta: { de: "Kontakt aufnehmen",
         el: 'Επικοινωνήστε Μαζί Μας',
         en: 'Get in Touch',
         ru: 'Свяжитесь с нами',
@@ -31,7 +31,7 @@ const content = {
         bg: 'Свържете се с нас',
         he: 'צרו קשר',
     },
-    ctaSecondary: {
+    ctaSecondary: { de: "Ertragsprognose anfordern",
         el: 'Ζητήστε Δωρεάν Εκτίμηση Εσόδων',
         en: 'Request a Revenue Estimate',
         ru: 'Запросите оценку дохода',
@@ -104,3 +104,4 @@ export default function CallToAction({ lang, isContactPage }: { lang: Locale, is
         </section>
     );
 }
+

@@ -64,23 +64,23 @@ function classifyLocation(addressText: string): LocationCategory {
 const L = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';
 
 const LOCATION_META: Record<LocationCategory, { label: Record<string, string>; multiplier: number }> = {
-    city: { label: { el: 'Αθήνα / Θεσσαλονίκη', en: 'Athens / Thessaloniki', ru: 'Афины / Салоники', tr: 'Atina / Selanik', bg: 'Атина / Солун', he: 'אתונה / סלוניקי' }, multiplier: 1.15 },
-    mainland: { label: { el: 'Ηπειρωτική Ελλάδα', en: 'Mainland Greece', ru: 'Материковая Греция', tr: 'Anakara Yunanistan', bg: 'Континентална Гърция', he: 'יוון היבשתית' }, multiplier: 0.85 },
-    islands: { label: { el: 'Ελληνικά Νησιά', en: 'Greek Islands', ru: 'Греческие острова', tr: 'Yunan Adaları', bg: 'Гръцки острови', he: 'האיים היוונים' }, multiplier: 1.60 },
-    coastal: { label: { el: 'Παραθαλάσσιο', en: 'Coastal Resort', ru: 'Прибрежный курорт', tr: 'Kıyı Tatil Yeri', bg: 'Крайбрежен курорт', he: 'אתר חוף' }, multiplier: 1.35 },
-    unknown: { label: { el: 'Ελλάδα', en: 'Greece', ru: 'Греция', tr: 'Yunanistan', bg: 'Гърция', he: 'יוון' }, multiplier: 1.0 },
+    city: { label: { de: "Athen / Thessaloniki", el: 'Αθήνα / Θεσσαλονίκη', en: 'Athens / Thessaloniki', ru: 'Афины / Салоники', tr: 'Atina / Selanik', bg: 'Атина / Солун', he: 'אתונה / סלוניקי' }, multiplier: 1.15 },
+    mainland: { label: { de: "Griechisches Festland", el: 'Ηπειρωτική Ελλάδα', en: 'Mainland Greece', ru: 'Материковая Греция', tr: 'Anakara Yunanistan', bg: 'Континентална Гърция', he: 'יוון היבשתית' }, multiplier: 0.85 },
+    islands: { label: { de: "Griechische Inseln", el: 'Ελληνικά Νησιά', en: 'Greek Islands', ru: 'Греческие острова', tr: 'Yunan Adaları', bg: 'Гръцки острови', he: 'האיים היוונים' }, multiplier: 1.60 },
+    coastal: { label: { de: "K\u00FCstenort", el: 'Παραθαλάσσιο', en: 'Coastal Resort', ru: 'Прибрежный курорт', tr: 'Kıyı Tatil Yeri', bg: 'Крайбрежен курорт', he: 'אתר חוף' }, multiplier: 1.35 },
+    unknown: { label: { de: "Griechenland", el: 'Ελλάδα', en: 'Greece', ru: 'Греция', tr: 'Yunanistan', bg: 'Гърция', he: 'יוון' }, multiplier: 1.0 },
 };
 
 const FINISH_LEVELS: { id: FinishLevel; label: Record<string, string>; description: Record<string, string>; multiplier: number }[] = [
-    { id: 'standard', label: { el: 'Τυπικό', en: 'Standard', ru: 'Стандарт', tr: 'Standart', bg: 'Стандарт', he: 'סטנדרטי' }, description: { el: 'Καθαρό & λειτουργικό', en: 'Clean & functional', ru: 'Чисто и функционально', tr: 'Temiz ve işlevsel', bg: 'Чисто и функционално', he: 'נקי ופונקציונלי' }, multiplier: 1.0 },
-    { id: 'renovated', label: { el: 'Ανακαινισμένο', en: 'Renovated', ru: 'Обновлённый', tr: 'Yenilenmiş', bg: 'Ремонтиран', he: 'משופץ' }, description: { el: 'Μοντέρνο & σύγχρονο', en: 'Modern & updated', ru: 'Современный и обновлённый', tr: 'Modern ve güncel', bg: 'Модерен и обновен', he: 'מודרני ומעודכן' }, multiplier: 1.2 },
-    { id: 'luxury', label: { el: 'Luxury Design', en: 'Luxury Design', ru: 'Люкс дизайн', tr: 'Lüks Tasarım', bg: 'Луксозен дизайн', he: 'עיצוב יוקרתי' }, description: { el: 'Premium φινίρισμα', en: 'Premium finishes', ru: 'Премиум отделка', tr: 'Premium bitişler', bg: 'Премиум завършване', he: 'גימורים יוקרתיים' }, multiplier: 1.5 },
+    { id: 'standard', label: { de: "Standard", el: 'Τυπικό', en: 'Standard', ru: 'Стандарт', tr: 'Standart', bg: 'Стандарт', he: 'סטנדרטי' }, description: { de: "Sauber und funktional", el: 'Καθαρό & λειτουργικό', en: 'Clean & functional', ru: 'Чисто и функционально', tr: 'Temiz ve işlevsel', bg: 'Чисто и функционално', he: 'נקי ופונקציונלי' }, multiplier: 1.0 },
+    { id: 'renovated', label: { de: "Renoviert", el: 'Ανακαινισμένο', en: 'Renovated', ru: 'Обновлённый', tr: 'Yenilenmiş', bg: 'Ремонтиран', he: 'משופץ' }, description: { de: "Modern und zeitgem\u00E4\u00DF", el: 'Μοντέρνο & σύγχρονο', en: 'Modern & updated', ru: 'Современный и обновлённый', tr: 'Modern ve güncel', bg: 'Модерен и обновен', he: 'מודרני ומעודכן' }, multiplier: 1.2 },
+    { id: 'luxury', label: { de: "Hochwertiges Design", el: 'Luxury Design', en: 'Luxury Design', ru: 'Люкс дизайн', tr: 'Lüks Tasarım', bg: 'Луксозен дизайн', he: 'עיצוב יוקרתי' }, description: { de: "Hochwertige Ausstattung", el: 'Premium φινίρισμα', en: 'Premium finishes', ru: 'Премиум отделка', tr: 'Premium bitişler', bg: 'Премиум завършване', he: 'גימורים יוקרתיים' }, multiplier: 1.5 },
 ];
 
 const STEPS: Record<string, string>[] = [
-    { el: 'Διεύθυνση', en: 'Property Address', ru: 'Адрес', tr: 'Adres', bg: 'Адрес', he: 'כתובת' },
-    { el: 'Λεπτομέρειες', en: 'Property Details', ru: 'Детали', tr: 'Detaylar', bg: 'Детайли', he: 'פרטים' },
-    { el: 'Ανάλυση', en: 'Your Analysis', ru: 'Анализ', tr: 'Analiz', bg: 'Анализ', he: 'ניתוח' },
+    { de: "Adresse der Immobilie", el: 'Διεύθυνση', en: 'Property Address', ru: 'Адрес', tr: 'Adres', bg: 'Адрес', he: 'כתובת' },
+    { de: "Angaben zur Immobilie", el: 'Λεπτομέρειες', en: 'Property Details', ru: 'Детали', tr: 'Detaylar', bg: 'Детайли', he: 'פרטים' },
+    { de: "Ihre Auswertung", el: 'Ανάλυση', en: 'Your Analysis', ru: 'Анализ', tr: 'Analiz', bg: 'Анализ', he: 'ניתוח' },
 ];
 
 // --- Animated counter hook ---
@@ -189,8 +189,8 @@ function StepLoading({ address, lang, onComplete }: { address: string; lang: str
     }, [onComplete]);
 
     const messages = [
-        { el: 'Αναλύουμε δεδομένα περιοχής', en: 'Analyzing area data', ru: 'Анализ данных района', tr: 'Bölge verileri analiz ediliyor', bg: 'Анализ на данните за района', he: 'מנתח נתוני אזור' },
-        { el: 'Υπολογισμός βέλτιστων εσόδων', en: 'Calculating optimal revenue', ru: 'Расчёт оптимального дохода', tr: 'Optimal gelir hesaplanıyor', bg: 'Изчисляване на оптимални приходи', he: 'חישוב הכנסות אופטימליות' },
+        { de: "Standortdaten werden ausgewertet", el: 'Αναλύουμε δεδομένα περιοχής', en: 'Analyzing area data', ru: 'Анализ данных района', tr: 'Bölge verileri analiz ediliyor', bg: 'Анализ на данните за района', he: 'מנתח נתוני אזור' },
+        { de: "M\u00F6gliche Einnahmen werden berechnet", el: 'Υπολογισμός βέλτιστων εσόδων', en: 'Calculating optimal revenue', ru: 'Расчёт оптимального дохода', tr: 'Optimal gelir hesaplanıyor', bg: 'Изчисляване на оптимални приходи', he: 'חישוב הכנסות אופטימליות' },
     ];
 
     const [messageIndex, setMessageIndex] = useState(0);
@@ -299,7 +299,7 @@ function StepAddress({
             className="space-y-8"
         >
             <div className="text-center mb-6">
-                <h3 className="text-2xl md:text-3xl font-serif text-[var(--color-text)]">{L({ el: 'Πού βρίσκεται το ακίνητό σας;', en: 'Where is your property?', ru: 'Где находится ваша недвижимость?', tr: 'Mülkünüz nerede?', bg: 'Къде е имотът ви?', he: 'איפה הנכס שלכם?' }, lang)}</h3>
+                <h3 className="text-2xl md:text-3xl font-serif text-[var(--color-text)]">{L({ de: "Wo befindet sich Ihre Immobilie?", el: 'Πού βρίσκεται το ακίνητό σας;', en: 'Where is your property?', ru: 'Где находится ваша недвижимость?', tr: 'Mülkünüz nerede?', bg: 'Къде е имотът ви?', he: 'איפה הנכס שלכם?' }, lang)}</h3>
             </div>
 
             <div className="relative">
@@ -309,13 +309,13 @@ function StepAddress({
                     type="text"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    placeholder={googleReady ? L({ el: 'Καταχωρήστε τη διεύθυνση του ακινήτου...', en: 'Enter your property address...', ru: 'Введите адрес недвижимости...', tr: 'Mülk adresinizi girin...', bg: 'Въведете адреса на имота...', he: 'הזינו את כתובת הנכס...' }, lang) : L({ el: 'π.χ. Αριστοτέλους 5, Θεσσαλονίκη', en: 'e.g. Aristotelous 5, Thessaloniki', ru: 'напр. Аристотелус 5, Салоники', tr: 'örn. Aristotelous 5, Selanik', bg: 'напр. Аристотелус 5, Солун', he: 'למשל אריסטוטלוס 5, סלוניקי' }, lang)}
+                    placeholder={googleReady ? L({ de: "Adresse Ihrer Immobilie eingeben \u2026", el: 'Καταχωρήστε τη διεύθυνση του ακινήτου...', en: 'Enter your property address...', ru: 'Введите адрес недвижимости...', tr: 'Mülk adresinizi girin...', bg: 'Въведете адреса на имота...', he: 'הזינו את כתובת הנכס...' }, lang) : L({ de: "z. B. Aristotelous 5, Thessaloniki", el: 'π.χ. Αριστοτέλους 5, Θεσσαλονίκη', en: 'e.g. Aristotelous 5, Thessaloniki', ru: 'напр. Аристотелус 5, Салоники', tr: 'örn. Aristotelous 5, Selanik', bg: 'напр. Аристотелус 5, Солун', he: 'למשל אריסטוטלוס 5, סלוניקי' }, lang)}
                     className="w-full pl-12 pr-4 py-5 text-base border-2 border-[var(--color-neutral-200)] rounded-2xl focus:outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/10 transition-all bg-white placeholder:text-[var(--color-neutral-300)]"
                     autoComplete="off"
                 />
                 {!googleReady && (
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[9px] uppercase tracking-wider text-[var(--color-neutral-300)]">
-                        {L({ el: 'Ελλάδα', en: 'Greece', ru: 'Греция', tr: 'Yunanistan', bg: 'Гърция', he: 'יוון' }, lang)}
+                        {L({ de: "Griechenland", el: 'Ελλάδα', en: 'Greece', ru: 'Греция', tr: 'Yunanistan', bg: 'Гърция', he: 'יוון' }, lang)}
                     </span>
                 )}
             </div>
@@ -334,7 +334,7 @@ function StepAddress({
                 )}
                 style={address.trim() ? { boxShadow: '0 8px 30px rgba(68, 125, 156, 0.25)' } : {}}
             >
-                {L({ el: 'Ανάλυση Εσόδων', en: 'Get My Estimate', ru: 'Получить оценку', tr: 'Tahminimi Al', bg: 'Вземи оценката', he: 'קבלו הערכה' }, lang)} <ArrowRight size={16} />
+                {L({ de: "Prognose anfordern", el: 'Ανάλυση Εσόδων', en: 'Get My Estimate', ru: 'Получить оценку', tr: 'Tahminimi Al', bg: 'Вземи оценката', he: 'קבלו הערכה' }, lang)} <ArrowRight size={16} />
             </motion.button>
         </motion.div>
     );
@@ -368,14 +368,14 @@ function StepDetails({
             className="space-y-7"
         >
             <div className="text-center mb-2">
-                <h3 className="text-2xl md:text-3xl font-serif text-[var(--color-text)] mb-2">{L({ el: 'Πείτε μας για το ακίνητό σας', en: 'Tell us about your property', ru: 'Расскажите о вашем объекте', tr: 'Mülkünüz hakkında bilgi verin', bg: 'Разкажете ни за имота си', he: 'ספרו לנו על הנכס' }, lang)}</h3>
-                <p className="text-sm text-[var(--color-neutral-500)]">{L({ el: 'Αυτά τα στοιχεία μας βοηθούν να κάνουμε πιο ακριβή εκτίμηση', en: 'These details help us craft a more accurate estimate', ru: 'Эти детали помогают сделать оценку точнее', tr: 'Bu detaylar daha doğru tahmin yapmamıza yardımcı olur', bg: 'Тези детайли ни помагат за по-точна оценка', he: 'פרטים אלה עוזרים לנו להעריך במדויק' }, lang)}</p>
+                <h3 className="text-2xl md:text-3xl font-serif text-[var(--color-text)] mb-2">{L({ de: "Erz\u00E4hlen Sie uns von Ihrer Immobilie", el: 'Πείτε μας για το ακίνητό σας', en: 'Tell us about your property', ru: 'Расскажите о вашем объекте', tr: 'Mülkünüz hakkında bilgi verin', bg: 'Разкажете ни за имота си', he: 'ספרו לנו על הנכס' }, lang)}</h3>
+                <p className="text-sm text-[var(--color-neutral-500)]">{L({ de: "Diese Angaben helfen uns, Ihre Einnahmen genauer einzusch\u00E4tzen", el: 'Αυτά τα στοιχεία μας βοηθούν να κάνουμε πιο ακριβή εκτίμηση', en: 'These details help us craft a more accurate estimate', ru: 'Эти детали помогают сделать оценку точнее', tr: 'Bu detaylar daha doğru tahmin yapmamıza yardımcı olur', bg: 'Тези детайли ни помагат за по-точна оценка', he: 'פרטים אלה עוזרים לנו להעריך במדויק' }, lang)}</p>
             </div>
 
             {/* Bedrooms — pill selector */}
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
                 <label className="block text-[10px] uppercase tracking-[0.2em] text-[var(--color-neutral-500)] mb-3 flex items-center gap-2 font-medium">
-                    <BedDouble size={13} /> {L({ el: 'Υπνοδωμάτια', en: 'Bedrooms', ru: 'Спальни', tr: 'Yatak Odası', bg: 'Спални', he: 'חדרי שינה' }, lang)}
+                    <BedDouble size={13} /> {L({ de: "Schlafzimmer", el: 'Υπνοδωμάτια', en: 'Bedrooms', ru: 'Спальни', tr: 'Yatak Odası', bg: 'Спални', he: 'חדרי שינה' }, lang)}
                 </label>
                 <div className="flex gap-1.5 bg-[var(--color-neutral-100)] rounded-2xl p-1.5 relative">
                     {[1, 2, 3, 4, 5].map(num => (
@@ -409,7 +409,7 @@ function StepDetails({
             {/* Finish Level — visual cards with emojis */}
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
                 <label className="block text-[10px] uppercase tracking-[0.2em] text-[var(--color-neutral-500)] mb-3 flex items-center gap-2 font-medium">
-                    <Sparkles size={13} /> {L({ el: 'Επίπεδο Φινιρίσματος', en: 'Finish Level', ru: 'Уровень отделки', tr: 'Finish Seviyesi', bg: 'Ниво на завършване', he: 'רמת גימור' }, lang)}
+                    <Sparkles size={13} /> {L({ de: "Ausstattungsniveau", el: 'Επίπεδο Φινιρίσματος', en: 'Finish Level', ru: 'Уровень отделки', tr: 'Finish Seviyesi', bg: 'Ниво на завършване', he: 'רמת גימור' }, lang)}
                 </label>
                 <div className="grid grid-cols-3 gap-3">
                     {FINISH_LEVELS.map((level) => (
@@ -443,7 +443,7 @@ function StepDetails({
             {/* Premium Features toggles */}
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
                 <label className="block text-[10px] uppercase tracking-[0.2em] text-[var(--color-neutral-500)] mb-3 font-medium">
-                    {L({ el: 'Premium Χαρακτηριστικά', en: 'Premium Features', ru: 'Премиум характеристики', tr: 'Premium Özellikler', bg: 'Премиум характеристики', he: 'תכונות פרמיום' }, lang)}
+                    {L({ de: "Besondere Ausstattung", el: 'Premium Χαρακτηριστικά', en: 'Premium Features', ru: 'Премиум характеристики', tr: 'Premium Özellikler', bg: 'Премиум характеристики', he: 'תכונות פרמיום' }, lang)}
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                     <motion.button
@@ -462,8 +462,8 @@ function StepDetails({
                         )}>
                             <Waves size={18} />
                         </div>
-                        <span className={cn("text-sm font-semibold", seaView ? "text-[var(--color-accent)]" : "text-[var(--color-text)]")}>{L({ el: 'Θέα Θάλασσα', en: 'Sea View', ru: 'Вид на море', tr: 'Deniz Manzarası', bg: 'Морска гледка', he: 'נוף לים' }, lang)}</span>
-                        <span className="text-[10px] text-[var(--color-neutral-400)]">+40% {L({ el: 'έσοδα', en: 'revenue', ru: 'доход', tr: 'gelir', bg: 'приходи', he: 'הכנסות' }, lang)}</span>
+                        <span className={cn("text-sm font-semibold", seaView ? "text-[var(--color-accent)]" : "text-[var(--color-text)]")}>{L({ de: "Meerblick", el: 'Θέα Θάλασσα', en: 'Sea View', ru: 'Вид на море', tr: 'Deniz Manzarası', bg: 'Морска гледка', he: 'נוף לים' }, lang)}</span>
+                        <span className="text-[10px] text-[var(--color-neutral-400)]">+40% {L({ de: "Einnahmen", el: 'έσοδα', en: 'revenue', ru: 'доход', tr: 'gelir', bg: 'приходи', he: 'הכנסות' }, lang)}</span>
                         <div className={cn(
                             "absolute top-3 right-3 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all",
                             seaView ? "border-[var(--color-accent)] bg-[var(--color-accent)]" : "border-[var(--color-neutral-300)]"
@@ -488,8 +488,8 @@ function StepDetails({
                         )}>
                             <Droplets size={18} />
                         </div>
-                        <span className={cn("text-sm font-semibold", pool ? "text-[var(--color-accent)]" : "text-[var(--color-text)]")}>{L({ el: 'Πισίνα', en: 'Pool', ru: 'Бассейн', tr: 'Havuz', bg: 'Басейн', he: 'בריכה' }, lang)}</span>
-                        <span className="text-[10px] text-[var(--color-neutral-400)]">+25% {L({ el: 'έσοδα', en: 'revenue', ru: 'доход', tr: 'gelir', bg: 'приходи', he: 'הכנסות' }, lang)}</span>
+                        <span className={cn("text-sm font-semibold", pool ? "text-[var(--color-accent)]" : "text-[var(--color-text)]")}>{L({ de: "Pool", el: 'Πισίνα', en: 'Pool', ru: 'Бассейн', tr: 'Havuz', bg: 'Басейн', he: 'בריכה' }, lang)}</span>
+                        <span className="text-[10px] text-[var(--color-neutral-400)]">+25% {L({ de: "Einnahmen", el: 'έσοδα', en: 'revenue', ru: 'доход', tr: 'gelir', bg: 'приходи', he: 'הכנסות' }, lang)}</span>
                         <div className={cn(
                             "absolute top-3 right-3 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all",
                             pool ? "border-[var(--color-accent)] bg-[var(--color-accent)]" : "border-[var(--color-neutral-300)]"
@@ -515,7 +515,7 @@ function StepDetails({
                     className="flex-1 bg-[var(--color-accent)] text-white py-4 rounded-xl text-sm uppercase tracking-[0.15em] font-bold flex items-center justify-center gap-2 hover:bg-[var(--color-accent)]/90 transition-colors cursor-pointer"
                     style={{ boxShadow: '0 8px 30px rgba(68, 125, 156, 0.25)' }}
                 >
-                    {L({ el: 'Δείτε την Εκτίμηση', en: 'See My Estimate', ru: 'Моя оценка', tr: 'Tahminimi Gör', bg: 'Виж оценката', he: 'ראה הערכה' }, lang)} <ArrowRight size={16} />
+                    {L({ de: "Meine Prognose ansehen", el: 'Δείτε την Εκτίμηση', en: 'See My Estimate', ru: 'Моя оценка', tr: 'Tahminimi Gör', bg: 'Виж оценката', he: 'ראה הערכה' }, lang)} <ArrowRight size={16} />
                 </motion.button>
             </motion.div>
 
@@ -597,17 +597,17 @@ function StepReveal({
                 >
                     <Check size={28} className="text-emerald-600" />
                 </motion.div>
-                <h3 className="text-2xl font-serif text-[var(--color-text)]">{L({ el: 'Ευχαριστούμε,', en: 'Thank you,', ru: 'Спасибо,', tr: 'Teşekkürler,', bg: 'Благодарим,', he: 'תודה,' }, lang)} {name}!</h3>
+                <h3 className="text-2xl font-serif text-[var(--color-text)]">{L({ de: "Vielen Dank,", el: 'Ευχαριστούμε,', en: 'Thank you,', ru: 'Спасибо,', tr: 'Teşekkürler,', bg: 'Благодарим,', he: 'תודה,' }, lang)} {name}!</h3>
                 <p className="text-sm text-[var(--color-neutral-500)] max-w-sm mx-auto leading-relaxed">
                     {wantsAnalysisFinal
-                        ? L({ el: 'Η ομάδα μας θα επικοινωνήσει μαζί σας εντός 24 ωρών με λεπτομερή ανάλυση.', en: 'Our team will reach out within 24 hours with a detailed, personalized analysis of your property\u0027s revenue potential.', ru: 'Наша команда свяжется с вами в течение 24 часов.', tr: 'Ekibimiz 24 saat içinde detaylı analiz ile sizinle iletişime geçecektir.', bg: 'Нашият екип ще се свърже с εσάς до 24 часа.', he: 'הצוות שלנו ייצור קשר תוך 24 שעות.' }, lang)
-                        : L({ el: 'Η εκτίμησή σας αποθηκεύτηκε. Μη διστάσετε να επικοινωνήσετε μαζί μας αν χρειαστείτε βοήθεια.', en: 'Your estimate has been saved. Feel free to reach out if you need any assistance managing your property.', ru: 'Ваша оценка сохранена. Обращайтесь к нам за помощью.', tr: 'Tahmininiz kaydedildi. Yardıma ihtiyacınız olursa bizimle iletişime geçmekten çekinmeyin.', bg: 'Оценката ви е запазена. Свържете се с εμάς при нужда.', he: 'ההערכה שלכם נשמרה. צרו קשר אם תצטרכו עזרה.' }, lang)}
+                        ? L({ de: "Unser Team meldet sich innerhalb von 24 Stunden mit einer detaillierten, individuellen Analyse des Ertragspotenzials Ihrer Immobilie.", el: 'Η ομάδα μας θα επικοινωνήσει μαζί σας εντός 24 ωρών με λεπτομερή ανάλυση.', en: 'Our team will reach out within 24 hours with a detailed, personalized analysis of your property\u0027s revenue potential.', ru: 'Наша команда свяжется с вами в течение 24 часов.', tr: 'Ekibimiz 24 saat içinde detaylı analiz ile sizinle iletişime geçecektir.', bg: 'Нашият екип ще се свърже с εσάς до 24 часа.', he: 'הצוות שלנו ייצור קשר תוך 24 שעות.' }, lang)
+                        : L({ de: "Ihre Prognose wurde gespeichert. Kontaktieren Sie uns gerne, wenn Sie Unterst\u00FCtzung bei der Verwaltung ben\u00F6tigen.", el: 'Η εκτίμησή σας αποθηκεύτηκε. Μη διστάσετε να επικοινωνήσετε μαζί μας αν χρειαστείτε βοήθεια.', en: 'Your estimate has been saved. Feel free to reach out if you need any assistance managing your property.', ru: 'Ваша оценка сохранена. Обращайтесь к нам за помощью.', tr: 'Tahmininiz kaydedildi. Yardıma ihtiyacınız olursa bizimle iletişime geçmekten çekinmeyin.', bg: 'Оценката ви е запазена. Свържете се с εμάς при нужда.', he: 'ההערכה שלכם נשמרה. צרו קשר אם תצטרכו עזרה.' }, lang)}
                 </p>
                 <div className="bg-[var(--color-surface)] rounded-2xl p-5 inline-block">
-                    <span className="text-[9px] uppercase tracking-[0.2em] text-[var(--color-neutral-400)] block mb-1">{L({ el: 'Εκτιμώμενα έσοδα', en: 'Your estimated revenue', ru: 'Ваш ориентировочный доход', tr: 'Tahmini geliriniz', bg: 'Ориентировъчен приход', he: 'הכנסה משוערת' }, lang)}</span>
+                    <span className="text-[9px] uppercase tracking-[0.2em] text-[var(--color-neutral-400)] block mb-1">{L({ de: "Ihre gesch\u00E4tzten Einnahmen", el: 'Εκτιμώμενα έσοδα', en: 'Your estimated revenue', ru: 'Ваш ориентировочный доход', tr: 'Tahmini geliriniz', bg: 'Ориентировъчен приход', he: 'הכנסה משוערת' }, lang)}</span>
                     <span className="text-2xl font-serif text-[var(--color-accent)]">
                         €{revenue.min.toLocaleString()} — €{revenue.max.toLocaleString()}
-                        <span className="text-base text-[var(--color-accent)]/60">/{L({ el: 'μήνα', en: 'mo', ru: 'мес', tr: 'ay', bg: 'мес', he: 'חודש' }, lang)}</span>
+                        <span className="text-base text-[var(--color-accent)]/60">/{L({ de: "Monat", el: 'μήνα', en: 'mo', ru: 'мес', tr: 'ay', bg: 'мес', he: 'חודש' }, lang)}</span>
                     </span>
                 </div>
             </motion.div>
@@ -638,7 +638,7 @@ function StepReveal({
                         transition={{ delay: 0.2 }}
                         className="text-white/50 uppercase tracking-[0.2em] text-[10px] font-medium relative z-10 block mb-3"
                     >
-                        {L({ el: 'Εκτιμώμενα Μηνιαία Έσοδα', en: 'Estimated Monthly Revenue', ru: 'Ориентировочный месячный доход', tr: 'Tahmini Aylık Gelir', bg: 'Приблизителен месечен приход', he: 'הכנסה חודשית משוערת' }, lang)}
+                        {L({ de: "Gesch\u00E4tzte monatliche Einnahmen", el: 'Εκτιμώμενα Μηνιαία Έσοδα', en: 'Estimated Monthly Revenue', ru: 'Ориентировочный месячный доход', tr: 'Tahmini Aylık Gelir', bg: 'Приблизителен месечен приход', he: 'הכנסה חודשית משוערת' }, lang)}
                     </motion.span>
 
                     <motion.div
@@ -663,11 +663,11 @@ function StepReveal({
                         className="flex justify-center gap-3 md:gap-5 mt-5 relative z-10 flex-wrap"
                     >
                         {[
-                            { label: L({ el: 'Περιοχή', en: 'Region', ru: 'Регион', tr: 'Bölge', bg: 'Регион', he: 'אזור' }, lang), value: L(LOCATION_META[locationCat].label, lang) },
-                            { label: L({ el: 'Υπνοδωμάτια', en: 'Bedrooms', ru: 'Спальни', tr: 'Yatak', bg: 'Спални', he: 'חדרים' }, lang), value: `${bedrooms}${bedrooms === 5 ? '+' : ''}` },
-                            { label: L({ el: 'Φινίρισμα', en: 'Finish', ru: 'Отделка', tr: 'Finish', bg: 'Завършване', he: 'גימור' }, lang), value: typeof finishLabel === 'string' ? finishLabel : L(finishLabel, lang) },
-                            ...(seaView ? [{ label: L({ el: 'Χαρακτηριστικό', en: 'Feature', ru: 'Особенность', tr: 'Özellik', bg: 'Характеристика', he: 'תכונה' }, lang), value: L({ el: 'Θέα Θάλασσα', en: 'Sea View', ru: 'Вид на море', tr: 'Deniz', bg: 'Море', he: 'ים' }, lang) }] : []),
-                            ...(pool ? [{ label: L({ el: 'Χαρακτηριστικό', en: 'Feature', ru: 'Особенность', tr: 'Özellik', bg: 'Характеристика', he: 'תכונה' }, lang), value: L({ el: 'Πισίνα', en: 'Pool', ru: 'Бассейн', tr: 'Havuz', bg: 'Басейн', he: 'בריכה' }, lang) }] : []),
+                            { label: L({ de: "Region", el: 'Περιοχή', en: 'Region', ru: 'Регион', tr: 'Bölge', bg: 'Регион', he: 'אזור' }, lang), value: L(LOCATION_META[locationCat].label, lang) },
+                            { label: L({ de: "Schlafzimmer", el: 'Υπνοδωμάτια', en: 'Bedrooms', ru: 'Спальни', tr: 'Yatak', bg: 'Спални', he: 'חדרים' }, lang), value: `${bedrooms}${bedrooms === 5 ? '+' : ''}` },
+                            { label: L({ de: "Ausstattung", el: 'Φινίρισμα', en: 'Finish', ru: 'Отделка', tr: 'Finish', bg: 'Завършване', he: 'גימור' }, lang), value: typeof finishLabel === 'string' ? finishLabel : L(finishLabel, lang) },
+                            ...(seaView ? [{ label: L({ de: "Merkmal", el: 'Χαρακτηριστικό', en: 'Feature', ru: 'Особенность', tr: 'Özellik', bg: 'Характеристика', he: 'תכונה' }, lang), value: L({ de: "Meerblick", el: 'Θέα Θάλασσα', en: 'Sea View', ru: 'Вид на море', tr: 'Deniz', bg: 'Море', he: 'ים' }, lang) }] : []),
+                            ...(pool ? [{ label: L({ de: "Merkmal", el: 'Χαρακτηριστικό', en: 'Feature', ru: 'Особенность', tr: 'Özellik', bg: 'Характеристика', he: 'תכונה' }, lang), value: L({ de: "Pool", el: 'Πισίνα', en: 'Pool', ru: 'Бассейн', tr: 'Havuz', bg: 'Басейн', he: 'בריכה' }, lang) }] : []),
                         ].map(item => (
                             <div key={item.label + item.value} className="text-center">
                                 <span className="text-white/35 text-[8px] uppercase tracking-[0.15em] block">{item.label}</span>
@@ -744,8 +744,8 @@ function StepReveal({
                                 className="text-white/90 text-base font-medium mb-1 font-serif text-center px-6"
                             >
                                 {submitting
-                                    ? L({ el: 'Αναλύουμε το ακίνητό σας...', en: 'Analyzing your property...', ru: 'Анализируем ваш объект...', tr: 'Mülkünüz analiz ediliyor...', bg: 'Анализираме имота ви...', he: 'מנתח את הנכס שלכם...' }, lang)
-                                    : L({ el: 'Η εκτίμησή σας είναι έτοιμη', en: 'Your estimate is ready', ru: 'Ваша оценка готова', tr: 'Tahmininiz hazır', bg: 'Оценката ви ετοιμη', he: 'ההערכה שלכם מוכנה' }, lang)}
+                                    ? L({ de: "Ihre Immobilie wird analysiert \u2026", el: 'Αναλύουμε το ακίνητό σας...', en: 'Analyzing your property...', ru: 'Анализируем ваш объект...', tr: 'Mülkünüz analiz ediliyor...', bg: 'Анализираме имота ви...', he: 'מנתח את הנכס שלכם...' }, lang)
+                                    : L({ de: "Ihre Prognose ist fertig", el: 'Η εκτίμησή σας είναι έτοιμη', en: 'Your estimate is ready', ru: 'Ваша оценка готова', tr: 'Tahmininiz hazır', bg: 'Оценката ви ετοιμη', he: 'ההערכה שלכם מוכנה' }, lang)}
                             </motion.p>
                             <motion.p
                                 initial={{ opacity: 0, y: 5 }}
@@ -754,8 +754,8 @@ function StepReveal({
                                 className="text-white/40 text-xs tracking-wide text-center"
                             >
                                 {submitting
-                                    ? L({ el: 'Δημιουργία εξατομικευμένης αναφοράς σε εξέλιξη', en: 'Generating your personalized report', ru: 'Генерация отчёта', tr: 'Kişiselleştirilmiş rapor oluşturuluyor', bg: 'Генериране на отчет', he: 'מפיק דוח מותאם אישית' }, lang)
-                                    : L({ el: 'Συμπληρώστε τα στοιχεία σας για ξεκλείδωμα', en: 'Enter your details below to unlock', ru: 'Введите данные для разблокировки', tr: 'Kilidi açmak için bilgilerinizi girin', bg: 'Въведете данните си за ξεκλείδване', he: 'הזינו פרטים לפתיחה' }, lang)}
+                                    ? L({ de: "Ihr pers\u00F6nlicher Bericht wird erstellt", el: 'Δημιουργία εξατομικευμένης αναφοράς σε εξέλιξη', en: 'Generating your personalized report', ru: 'Генерация отчёта', tr: 'Kişiselleştirilmiş rapor oluşturuluyor', bg: 'Генериране на отчет', he: 'מפיק דוח מותאם אישית' }, lang)
+                                    : L({ de: "Geben Sie Ihre Kontaktdaten ein, um die Auswertung zu erhalten", el: 'Συμπληρώστε τα στοιχεία σας για ξεκλείδωμα', en: 'Enter your details below to unlock', ru: 'Введите данные для разблокировки', tr: 'Kilidi açmak için bilgilerinizi girin', bg: 'Въведете данните си за ξεκλείδване', he: 'הזינו פרטים לפתיחה' }, lang)}
                             </motion.p>
 
                             {submitting && (
@@ -778,7 +778,7 @@ function StepReveal({
                 transition={{ delay: 0.4 }}
                 className="text-xs text-[var(--color-neutral-400)] text-center leading-relaxed"
             >
-                {L({ el: 'Αυτή είναι μια προσεγγιστική εκτίμηση βάσει δεδομένων αγοράς.', en: 'This is a rough estimate based on market data.', ru: 'Это приблизительная оценка.', tr: 'Bu piyasa verilerine dayalı tahmini bir değerdir.', bg: 'Това е приблизителна оценка.', he: 'זו הערכה משוערת בלבד.' }, lang)}
+                {L({ de: "Dies ist eine grobe Sch\u00E4tzung auf Grundlage von Marktdaten.", el: 'Αυτή είναι μια προσεγγιστική εκτίμηση βάσει δεδομένων αγοράς.', en: 'This is a rough estimate based on market data.', ru: 'Это приблизительная оценка.', tr: 'Bu piyasa verilerine dayalı tahmini bir değerdir.', bg: 'Това е приблизителна оценка.', he: 'זו הערכה משוערת בלבד.' }, lang)}
             </motion.p>
 
             {/* Lead Capture / Unlocked state */}
@@ -800,7 +800,7 @@ function StepReveal({
                                     type="text"
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
-                                    placeholder={L({ el: 'Το όνομά σας', en: 'Your name', ru: 'Ваше имя', tr: 'Adınız', bg: 'Вашето име', he: 'השם שלכם' }, lang)}
+                                    placeholder={L({ de: "Ihr Name", el: 'Το όνομά σας', en: 'Your name', ru: 'Ваше имя', tr: 'Adınız', bg: 'Вашето име', he: 'השם שלכם' }, lang)}
                                     required
                                     className="w-full pl-11 pr-4 py-3.5 text-sm border border-[var(--color-neutral-200)] rounded-xl focus:outline-none focus:border-[var(--color-accent)] focus:ring-1 focus:ring-[var(--color-accent)]/20 transition-all bg-white placeholder:text-[var(--color-neutral-300)]"
                                 />
@@ -824,7 +824,7 @@ function StepReveal({
                                     type="tel"
                                     value={phone}
                                     onChange={(e) => setPhone(e.target.value)}
-                                    placeholder={L({ el: 'Τηλέφωνο (προαιρετικό)', en: 'Phone (optional)', ru: 'Телефон (опционально)', tr: 'Telefon (isteğe bağlı)', bg: 'Телефон (незадължително)', he: 'טלפון (אופציונלי)' }, lang)}
+                                    placeholder={L({ de: "Telefon (optional)", el: 'Τηλέφωνο (προαιρετικό)', en: 'Phone (optional)', ru: 'Телефон (опционально)', tr: 'Telefon (isteğe bağlı)', bg: 'Телефон (незадължително)', he: 'טלפון (אופציונלי)' }, lang)}
                                     className="w-full pl-11 pr-4 py-3.5 text-sm border border-[var(--color-neutral-200)] rounded-xl focus:outline-none focus:border-[var(--color-accent)] focus:ring-1 focus:ring-[var(--color-accent)]/20 transition-all bg-white placeholder:text-[var(--color-neutral-300)]"
                                 />
                             </div>
@@ -839,13 +839,13 @@ function StepReveal({
                                 className="mt-0.5 w-4 h-4 rounded border-[var(--color-neutral-300)] text-[var(--color-accent)] focus:ring-[var(--color-accent)]/20 cursor-pointer accent-[var(--color-accent)]"
                             />
                             <span className="text-xs text-[var(--color-neutral-500)] leading-relaxed group-hover:text-[var(--color-neutral-600)] transition-colors">
-                                {L({ el: 'Θα ήθελα μια', en: 'I\u0027d like a', ru: 'Хочу', tr: 'Ekibinizden', bg: 'Бих искал/а', he: 'אשמח ל' }, lang)} <strong className="text-[var(--color-text)]">{L({ el: 'δωρεάν ανάλυση', en: 'free detailed analysis', ru: 'бесплатный анализ', tr: 'ücretsiz analiz', bg: 'безплатен анализ', he: 'ניתוח חינם' }, lang)}</strong> {L({ el: 'από την ομάδα σας', en: 'from your team', ru: 'от вашей команды', tr: 'ücretsiz analiz istiyorum', bg: 'от вашия екип', he: 'מהצוות שלכם' }, lang)}
+                                {L({ de: "Ich w\u00FCnsche eine", el: 'Θα ήθελα μια', en: 'I\u0027d like a', ru: 'Хочу', tr: 'Ekibinizden', bg: 'Бих искал/а', he: 'אשמח ל' }, lang)} <strong className="text-[var(--color-text)]">{L({ de: "kostenlose detaillierte Analyse", el: 'δωρεάν ανάλυση', en: 'free detailed analysis', ru: 'бесплатный анализ', tr: 'ücretsiz analiz', bg: 'безплатен анализ', he: 'ניתוח חינם' }, lang)}</strong> {L({ de: "von Ihrem Team", el: 'από την ομάδα σας', en: 'from your team', ru: 'от вашей команды', tr: 'ücretsiz analiz istiyorum', bg: 'от вашия екип', he: 'מהצוות שלכם' }, lang)}
                             </span>
                         </label>
 
                         {submitError && (
                             <p className="text-sm text-red-600 text-center leading-relaxed" role="alert">
-                                {L({
+                                {L({ de: "Ihre Anfrage konnte nicht gesendet werden. Rufen Sie uns an oder schreiben Sie uns eine E-Mail.",
                                     el: 'Η αποστολή απέτυχε. Καλέστε μας ή στείλτε email:',
                                     en: 'We could not send your request. Call or email us:',
                                     ru: 'Не удалось отправить заявку. Позвоните или напишите нам:',
@@ -884,13 +884,13 @@ function StepReveal({
                             ) : (
                                 <>
                                     <Lock size={15} />
-                                    {L({ el: 'Ξεκλειδώστε την Εκτίμηση', en: 'Unlock My Estimate', ru: 'Разблокировать', tr: 'Tahminimi Aç', bg: 'Отключи оценката', he: 'פתח הערכה' }, lang)}
+                                    {L({ de: "Meine Prognose anzeigen", el: 'Ξεκλειδώστε την Εκτίμηση', en: 'Unlock My Estimate', ru: 'Разблокировать', tr: 'Tahminimi Aç', bg: 'Отключи оценката', he: 'פתח הערכה' }, lang)}
                                 </>
                             )}
                         </motion.button>
 
                         <div className="flex items-center justify-center gap-4 md:gap-6 pt-2 flex-wrap">
-                            {[L({ el: 'Χωρίς δέσμευση', en: 'No commitment', ru: 'Без обязательств', tr: 'Taahhüt yok', bg: 'Без ангажимент', he: 'ללא התחייבות' }, lang), L({ el: 'Χωρίς spam', en: 'No spam', ru: 'Без спама', tr: 'Spam yok', bg: 'Без спам', he: 'ללא ספאם' }, lang), L({ el: 'Άμεσο αποτέλεσμα', en: 'Instant result', ru: 'Мгновенный результат', tr: 'Anlık sonuç', bg: 'Мигновен резултат', he: 'תוצאה מיידית' }, lang)].map((signal) => (
+                            {[L({ de: "Unverbindlich", el: 'Χωρίς δέσμευση', en: 'No commitment', ru: 'Без обязательств', tr: 'Taahhüt yok', bg: 'Без ангажимент', he: 'ללא התחייבות' }, lang), L({ de: "Kein Spam", el: 'Χωρίς spam', en: 'No spam', ru: 'Без спама', tr: 'Spam yok', bg: 'Без спам', he: 'ללא ספאם' }, lang), L({ de: "Sofortiges Ergebnis", el: 'Άμεσο αποτέλεσμα', en: 'Instant result', ru: 'Мгновенный результат', tr: 'Anlık sonuç', bg: 'Мигновен резултат', he: 'תוצאה מיידית' }, lang)].map((signal) => (
                                 <span key={signal} className="flex items-center gap-1.5 text-[11px] text-[var(--color-neutral-400)]">
                                     <Check size={11} className="text-emerald-500" /> {signal}
                                 </span>
@@ -914,8 +914,8 @@ function StepReveal({
                         >
                             <Unlock size={20} className="text-white" />
                         </motion.div>
-                        <p className="text-sm font-medium text-[var(--color-text)]">{L({ el: 'Εκτίμηση ξεκλειδώθηκε!', en: 'Estimate unlocked!', ru: 'Оценка разблокирована!', tr: 'Tahmin açıldı!', bg: 'Оценката е отключена!', he: 'ההערכה נפתחה!' }, lang)}</p>
-                        <p className="text-xs text-[var(--color-neutral-500)]">{L({ el: 'Η ομάδα μας θα επικοινωνήσει εντός 24 ωρών.', en: 'Our team will contact you within 24 hours with a detailed analysis.', ru: 'Наша команда свяжется с вами в течение 24 часов.', tr: 'Ekibimiz 24 saat içinde detaylı analiz ile iletişime geçecektir.', bg: 'Нашият екип ще се свърже до 24 часа.', he: 'הצוות שלנו ייצור קשר תוך 24 שעות.' }, lang)}</p>
+                        <p className="text-sm font-medium text-[var(--color-text)]">{L({ de: "Prognose freigeschaltet!", el: 'Εκτίμηση ξεκλειδώθηκε!', en: 'Estimate unlocked!', ru: 'Оценка разблокирована!', tr: 'Tahmin açıldı!', bg: 'Оценката е отключена!', he: 'ההערכה נפתחה!' }, lang)}</p>
+                        <p className="text-xs text-[var(--color-neutral-500)]">{L({ de: "Unser Team meldet sich innerhalb von 24 Stunden mit einer detaillierten Analyse.", el: 'Η ομάδα μας θα επικοινωνήσει εντός 24 ωρών.', en: 'Our team will contact you within 24 hours with a detailed analysis.', ru: 'Наша команда свяжется с вами в течение 24 часов.', tr: 'Ekibimiz 24 saat içinde detaylı analiz ile iletişime geçecektir.', bg: 'Нашият екип ще се свърже до 24 часа.', he: 'הצוות שלנו ייצור קשר תוך 24 שעות.' }, lang)}</p>
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -924,7 +924,7 @@ function StepReveal({
                 onClick={onBack}
                 className="flex items-center gap-2 text-sm text-[var(--color-neutral-400)] hover:text-[var(--color-neutral-600)] transition-colors mx-auto cursor-pointer"
             >
-                <ArrowLeft size={14} /> {L({ el: 'Αλλάξτε τις λεπτομέρειες', en: 'Adjust property details', ru: 'Изменить данные', tr: 'Detayları düzenle', bg: 'Променете детайлите', he: 'שנה פרטים' }, lang)}
+                <ArrowLeft size={14} /> {L({ de: "Angaben zur Immobilie anpassen", el: 'Αλλάξτε τις λεπτομέρειες', en: 'Adjust property details', ru: 'Изменить данные', tr: 'Detayları düzenle', bg: 'Променете детайлите', he: 'שנה פרטים' }, lang)}
             </button>
         </motion.div>
     );
@@ -981,10 +981,10 @@ export default function RevenueCalculator({ lang }: { lang: Locale }) {
                     <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
                         <span className="editorial-rule editorial-rule--accent mb-6 block mx-auto" />
                         <h2 className="text-4xl md:text-6xl font-serif mb-4 tracking-[-0.03em]">
-                            {({ el: 'Πόσα Μπορεί να Κερδίσει το Ακίνητό σας;', en: 'How Much Can Your Property Earn?', ru: 'Сколько может заработать ваша недвижимость?', tr: 'Mülkünüz Ne Kadar Kazanabilir?', bg: 'Колко може да спечели имотът ви?', he: 'כמה הנכס שלכם יכול להרוויח?' }[lang] || 'How Much Can Your Property Earn?')}
+                            {({ de: "Wie viel kann Ihre Immobilie einbringen?", el: 'Πόσα Μπορεί να Κερδίσει το Ακίνητό σας;', en: 'How Much Can Your Property Earn?', ru: 'Сколько может заработать ваша недвижимость?', tr: 'Mülkünüz Ne Kadar Kazanabilir?', bg: 'Колко може да спечели имотът ви?', he: 'כמה הנכס שלכם יכול להרוויח?' }[lang] || 'How Much Can Your Property Earn?')}
                         </h2>
                         <p className="text-base text-[var(--color-neutral-500)] max-w-lg mx-auto">
-                            {({ el: 'Ανακαλύψτε την πραγματική του αξία. Δωρεάν εκτίμηση εσόδων σε μόλις 60 δευτερόλεπτα.', en: 'See what your Greek property could earn — even while you\'re abroad. Free estimate in 60 seconds.', ru: 'Узнайте, сколько может приносить ваша недвижимость в Греции — даже на расстоянии. Бесплатная оценка за 60 секунд.', tr: 'Yunanistan\'daki mülkünüzün ne kadar kazanabileceğini görün — yurt dışındayken bile. 60 saniyede ücretsiz tahmin.', bg: 'Вижте колко може да печели имотът ви в Гърция — дори когато сте в чужбина. Безплатна оценка за 60 секунди.', he: 'גלו כמה הנכס שלכם ביוון יכול להרוויח — גם כשאתם בחו"ל. הערכה חינם תוך 60 שניות.' }[lang] || 'See what your Greek property could earn — even while you\'re abroad. Free estimate in 60 seconds.')}
+                            {({ de: "Erfahren Sie in 60 Sekunden kostenlos, welche Einnahmen Ihre Immobilie in Griechenland erzielen k\u00F6nnte, auch wenn Sie im Ausland wohnen.", el: 'Ανακαλύψτε την πραγματική του αξία. Δωρεάν εκτίμηση εσόδων σε μόλις 60 δευτερόλεπτα.', en: 'See what your Greek property could earn — even while you\'re abroad. Free estimate in 60 seconds.', ru: 'Узнайте, сколько может приносить ваша недвижимость в Греции — даже на расстоянии. Бесплатная оценка за 60 секунд.', tr: 'Yunanistan\'daki mülkünüzün ne kadar kazanabileceğini görün — yurt dışındayken bile. 60 saniyede ücretsiz tahmin.', bg: 'Вижте колко може да печели имотът ви в Гърция — дори когато сте в чужбина. Безплатна оценка за 60 секунди.', he: 'גלו כמה הנכס שלכם ביוון יכול להרוויח — גם כשאתם בחו"ל. הערכה חינם תוך 60 שניות.' }[lang] || 'See what your Greek property could earn — even while you\'re abroad. Free estimate in 60 seconds.')}
                         </p>
                     </div>
 
@@ -1045,3 +1045,4 @@ export default function RevenueCalculator({ lang }: { lang: Locale }) {
         </>
     );
 }
+

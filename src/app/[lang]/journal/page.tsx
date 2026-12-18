@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 const content = {
-    title: { el: 'Journal', en: 'Journal', ru: 'Журнал', tr: 'Dergi', bg: 'Журнал', he: 'יומן' },
-    subtitle: {
+    title: { de: "Journal", el: 'Journal', en: 'Journal', ru: 'Журнал', tr: 'Dergi', bg: 'Журнал', he: 'יומן' },
+    subtitle: { de: "Einblicke, Trends und Geschichten rund um Gastfreundschaft und Ferienvermietung.",
         el: 'Συμβουλές, τάσεις και ιστορίες από τον κόσμο της φιλοξενίας.',
         en: 'Insights, trends, and stories from the world of hospitality.',
         ru: 'Советы, тренды и истории из мира гостеприимства.',
@@ -107,7 +107,7 @@ export default async function JournalPage({ params }: { params: Promise<{ lang: 
                                 </span>
                                 <span className="w-1 h-1 rounded-full bg-[var(--color-neutral-300)]" />
                                 <span className="text-[11px] text-[var(--color-neutral-400)]">
-                                    {new Date(article.date).toLocaleDateString(({ el: 'el-GR', en: 'en-US', ru: 'ru-RU', tr: 'tr-TR', bg: 'bg-BG', he: 'he-IL' }[lang] || 'en-US') as string, { month: 'short', day: 'numeric', year: 'numeric' })}
+                                    {new Date(article.date).toLocaleDateString(({ de: "de-DE", el: 'el-GR', en: 'en-US', ru: 'ru-RU', tr: 'tr-TR', bg: 'bg-BG', he: 'he-IL' }[lang] || 'en-US') as string, { month: 'short', day: 'numeric', year: 'numeric' })}
                                 </span>
                             </div>
                             <h3 className="text-xl font-serif mb-2 tracking-[-0.02em] group-hover:text-[var(--color-accent)] transition-colors">
@@ -117,7 +117,7 @@ export default async function JournalPage({ params }: { params: Promise<{ lang: 
                                 {article.excerpt}
                             </p>
                             <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.15em] text-[var(--color-accent)] font-medium mt-4 group-hover:gap-2.5 transition-all">
-                                {({ el: 'Διαβάστε Περισσότερα', en: 'Read More', ru: 'Читать далее', tr: 'Devamını Oku', bg: 'Прочетете повече', he: 'קרא עוד' }[lang] || 'Read More')}
+                                {({ de: "Weiterlesen", el: 'Διαβάστε Περισσότερα', en: 'Read More', ru: 'Читать далее', tr: 'Devamını Oku', bg: 'Прочетете повече', he: 'קרא עוד' }[lang] || 'Read More')}
                                 <ArrowRight size={12} />
                             </span>
                         </Link>
@@ -125,7 +125,7 @@ export default async function JournalPage({ params }: { params: Promise<{ lang: 
 
                     {articles.length === 0 && (
                         <div className="col-span-full py-20 text-center text-[var(--color-neutral-500)]">
-                            {({ el: 'Δεν υπάρχουν άρθρα.', en: 'No articles currently available.', ru: 'Нет доступных статей.', tr: 'Mevcut makale yok.', bg: 'В момента няма налични статии.', he: 'אין מאמרים זמינים כרגע.' }[lang] || 'No articles currently available.')}
+                            {({ de: "Derzeit sind keine Artikel verf\u00FCgbar.", el: 'Δεν υπάρχουν άρθρα.', en: 'No articles currently available.', ru: 'Нет доступных статей.', tr: 'Mevcut makale yok.', bg: 'В момента няма налични статии.', he: 'אין מאמרים זמינים כרגע.' }[lang] || 'No articles currently available.')}
                         </div>
                     )}
                 </div>
@@ -137,3 +137,4 @@ export default async function JournalPage({ params }: { params: Promise<{ lang: 
         </main>
     );
 }
+
