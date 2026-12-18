@@ -1,3 +1,4 @@
+import { collectionPath, twoBedrooms } from '@/lib/two-bedroom';
 import { SITE_URL } from '@/lib/seo';
 import { MetadataRoute } from 'next';
 import { i18n } from '../i18n-config';
@@ -80,6 +81,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     try {
         const { getListings } = await import('@/lib/hostaway');
         const listings = await getListings('en');
+        if (listings.some(twoBedrooms)) {
+            for (const locale of i18n.locales) {
+                sitemapEntries.push({
+                    url: `${baseUrl}/${locale}${collectionPath}`,
+                    alternates: { languages: absoluteLanguages(getAlternates(collectionPath, locale).languages) },
+                });
+            }
+        }
         for (const listing of listings) {
             for (const locale of i18n.locales) {
                 sitemapEntries.push({

@@ -52,13 +52,8 @@ export default function PropertySearch({
     const [location, setLocation] = useState('');
     const [showCalendar, setShowCalendar] = useState(false);
     const [activeField, setActiveField] = useState<'checkin' | 'checkout'>('checkin');
-    const [isMounted, setIsMounted] = useState(false);
-    
-    const calendarRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        setIsMounted(true);
-    }, []);
+    const calendarRef = useRef<HTMLDivElement>(null);
 
     // Close calendar when clicking outside
     useEffect(() => {
@@ -71,11 +66,9 @@ export default function PropertySearch({
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
-    const today = isMounted ? new Date() : new Date(); // Only calculate actual date post-mount
-
-    if (!isMounted) {
-        return null; // or a skeleton loader matching the height
-    }
+    // The closed search form is deterministic. The date picker only opens
+    // after interaction, so reserve the full form height in the initial HTML.
+    const today = new Date();
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
