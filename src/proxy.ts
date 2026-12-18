@@ -3,11 +3,12 @@ import type { NextRequest } from 'next/server';
 import { i18n } from './i18n-config';
 import { legacyRedirectPath } from './lib/legacy-redirects';
 import { match as matchLocale } from '@formatjs/intl-localematcher';
+import { legacyBookingResponse } from './lib/legacy-booking';
 import Negotiator from 'negotiator';
 
 const ROOT_METADATA = new Set(['/robots.txt', '/sitemap.xml']);
 
-function getLocale(request: NextRequest): string | undefined {
+function getLocale(request: NextRequest): string {
     // Negotiator expects plain object so we need to transform headers
     const negotiatorHeaders: Record<string, string> = {};
     request.headers.forEach((value, key) => (negotiatorHeaders[key] = value));
@@ -31,6 +32,11 @@ export function proxy(request: NextRequest) {
     // them; this is a second guard if a request still reaches the proxy.
     if (ROOT_METADATA.has(pathname)) {
         return NextResponse.next();
+    }
+
+    if (request.method === 'GET' || request.method === 'HEAD') {
+        const response = legacyBookingResponse(request, () => getLocale(request) ?? i18n.defaultLocale);
+        if (response) return response;
     }
 
     // Permanent redirects for retired URLs. These run before the locale

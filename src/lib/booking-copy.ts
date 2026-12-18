@@ -20,6 +20,10 @@ const paths: Record<number, string> = {
     605605: "homevision-ano-poli-sea-view-parking-605605",
 };
 
+export function publishedSlug(id: number): string | undefined {
+    return paths[id];
+}
+
 export function listingSlug(name: string, id: number): string {
     if (paths[id]) return paths[id];
     // New listings have an immutable ID, even when their channel title changes.

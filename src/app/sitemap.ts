@@ -37,7 +37,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         for (const route of routes) {
             sitemapEntries.push({
                 url: `${baseUrl}/${locale}${route}`,
-                lastModified: new Date(),
                 changeFrequency: route === '' || route === '/portfolio' ? 'weekly' : 'monthly',
                 priority: route === '' ? 1 : 0.8,
                 alternates: { languages: absoluteLanguages(getAlternates(route, locale).languages) },
@@ -47,7 +46,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         // Add Journal index page
         sitemapEntries.push({
             url: `${baseUrl}/${locale}/journal`,
-            lastModified: new Date(),
             changeFrequency: 'weekly',
             priority: 0.7,
             alternates: { languages: absoluteLanguages(getAlternates('/journal', locale).languages) },
@@ -68,7 +66,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             for (const locale of locales) {
                 sitemapEntries.push({
                     url: `${baseUrl}/${locale}/journal/${slug}`,
-                    lastModified: new Date(),
                     changeFrequency: 'monthly',
                     priority: 0.6,
                     alternates: { languages },
@@ -87,7 +84,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             for (const locale of i18n.locales) {
                 sitemapEntries.push({
                     url: `${baseUrl}/${locale}/properties/${listing.slug}`,
-                    lastModified: new Date(),
                     changeFrequency: 'weekly',
                     priority: 0.7,
                     alternates: {
@@ -96,8 +92,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                 });
             }
         }
-    } catch {
-        // Hostaway API might be unavailable during build
+    } catch (error) {
+        // A transient API failure must not silently publish an incomplete sitemap.
+        if (process.env.HOSTAWAY_ACCOUNT_ID && process.env.HOSTAWAY_CLIENT_SECRET) throw error;
     }
 
     return sitemapEntries;

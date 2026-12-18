@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
       // 301 (not 308). Must be listed here so they run before the proxy
       // locale-prefixes an unknown path into a 404.
       ...buildLegacyRedirects(),
+      // Previously submitted WordPress sitemap. Never send a crawler through locale negotiation.
+      { source: '/sitemap_index.xml', destination: '/sitemap.xml', permanent: true },
       {
         source: '/listing',
         destination: '/listings',
