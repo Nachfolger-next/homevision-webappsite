@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, X, Grid2x2 } from 'lucide-react';
 import { t, Dictionary } from '@/lib/get-dictionary';
 
 interface ImageGalleryProps {
+    cover?: string;
     images: { url: string; caption: string | null }[];
     propertyName: string;
     dict?: Dictionary;
@@ -15,6 +16,7 @@ interface ImageGalleryProps {
 export default function ImageGallery({
     images,
     propertyName,
+    cover,
     dict,
 }: ImageGalleryProps) {
     const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -39,7 +41,9 @@ export default function ImageGallery({
         );
     };
 
-    const mosaicImages = images.slice(0, 5);
+    // Leave the lightbox on the full-resolution channel originals.
+    const preview = cover ? [{ ...images[0], url: cover }, ...images.slice(1)] : images;
+    const mosaicImages = preview.slice(0, 5);
 
     return (
         <>
@@ -124,7 +128,7 @@ export default function ImageGallery({
             {/* ── Mobile: Swipeable single image with dots ── */}
             <div className="md:hidden">
                 <MobileGallery
-                    images={images}
+                    images={preview}
                     propertyName={propertyName}
                     onImageClick={openLightbox}
                 />

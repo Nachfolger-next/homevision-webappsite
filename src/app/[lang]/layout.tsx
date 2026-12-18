@@ -12,16 +12,19 @@ const manrope = Manrope({
   variable: '--font-manrope',
 });
 const cormorant = Cormorant_Garamond({
+  preload: false,
   subsets: ['latin', 'cyrillic'],
   weight: ['300', '400', '500', '600', '700'],
   variable: '--font-cormorant-garamond',
 });
 const sourceSerif = Source_Serif_4({
+  preload: false,
   subsets: ['latin', 'greek', 'cyrillic'],
   weight: ['200', '300', '400', '500', '600', '700'],
   variable: '--font-source-serif',
 });
 const notoHebrew = Noto_Sans_Hebrew({
+  preload: false,
   subsets: ['hebrew'],
   variable: '--font-hebrew',
 });

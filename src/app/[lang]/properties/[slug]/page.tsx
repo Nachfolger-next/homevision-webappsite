@@ -1,3 +1,4 @@
+import { coverUrl } from '@/lib/stay-cover';
 import { formatHour } from '@/lib/booking-hours';
 import { SITE_URL } from '@/lib/seo';
 import { listingCopy } from '@/lib/booking-copy';
@@ -72,12 +73,15 @@ export default async function PropertyPage({
 
     // Build a simple id → name map for the client component
     const amenityMap: Record<number, string> = {};
+    const used = new Set(property.amenityIds);
     for (const a of amenities) {
+        if (!used.has(a.id)) continue;
         amenityMap[a.id] = a.name;
     }
 
     const englishAmenityMap: Record<number, string> = {};
     for (const a of englishAmenities) {
+        if (!used.has(a.id)) continue;
         englishAmenityMap[a.id] = a.name;
     }
 
@@ -123,6 +127,7 @@ export default async function PropertyPage({
             />
             <PropertyDetailClient
                 property={{ ...property, name: title }}
+                cover={property.images[0] && coverUrl(property.images[0].url)}
                 lang={lang as Locale}
                 amenityMap={amenityMap}
                 englishAmenityMap={englishAmenityMap}

@@ -83,8 +83,9 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
             <section className="relative h-[70vh] md:h-[65vh] flex items-end overflow-hidden grain-overlay">
                 {/* Video Background */}
                 <VideoBackground
-                    src="/Management_hero.mp4"
-                    poster="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?q=80&w=2669&auto=format&fit=crop"
+                    src="/management-wide.mp4"
+                    desktopOnly
+                    poster="/management-poster.webp"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
