@@ -37,7 +37,7 @@ export default function CookieConsent({ lang = 'en' }: { lang?: string }) {
     if (!mounted || consent !== 'pending') return null;
 
     const labels = {
-        message: {
+        message: { de: "Wir verwenden Cookies, um Ihr Nutzungserlebnis zu verbessern und den Website-Traffic zu analysieren.",
             el: 'Χρησιμοποιούμε cookies για να βελτιώσουμε την εμπειρία σας και να αναλύσουμε την επισκεψιμότητα.',
             en: 'We use cookies to improve your experience and analyze site traffic.',
             ru: 'Мы используем файлы cookie для улучшения вашего опыта и анализа трафика.',
@@ -45,13 +45,13 @@ export default function CookieConsent({ lang = 'en' }: { lang?: string }) {
             bg: 'Използваме бисквитки, за да подобрим преживяването ви и да анализираме трафика.',
             he: 'אנו משתמשים בעוגיות כדי לשפר את החוויה שלך ולנתח את תעבורת האתר.',
         },
-        accept: {
+        accept: { de: "Akzeptieren",
             el: 'Αποδοχή', en: 'Accept', ru: 'Принять', tr: 'Kabul Et', bg: 'Приемам', he: 'אישור',
         },
-        reject: {
+        reject: { de: "Ablehnen",
             el: 'Απόρριψη', en: 'Reject', ru: 'Отклонить', tr: 'Reddet', bg: 'Отказвам', he: 'דחייה',
         },
-        learnMore: {
+        learnMore: { de: "Mehr erfahren",
             el: 'Μάθετε περισσότερα', en: 'Learn more', ru: 'Подробнее', tr: 'Daha fazla', bg: 'Научете повече', he: 'למידע נוסף',
         },
     };
@@ -100,3 +100,4 @@ export default function CookieConsent({ lang = 'en' }: { lang?: string }) {
         </AnimatePresence>
     );
 }
+

@@ -30,19 +30,19 @@ export default function Header({ lang, theme = 'light', mode = 'guest' }: { lang
     }, [pathname]);
 
     const navLinks = [
-        { href: `/${lang}/services`, label: { el: 'Υπηρεσίες', en: 'Services', ru: 'Услуги', he: 'שירותים', tr: 'Hizmetler', bg: 'Услуги', mk: 'Услуги' } },
-        { href: `/${lang}/portfolio`, label: { el: 'Portfolio', en: 'Portfolio', ru: 'Портфолио', he: 'תיק עבודות', tr: 'Portföy', bg: 'Портфолио', mk: 'Портфолио' } },
-        { href: `/${lang}/about`, label: { el: 'Η Εταιρεία', en: 'About', ru: 'О нас', he: 'עלינו', tr: 'Hakkımızda', bg: 'За нас', mk: 'За нас' } },
-        { href: `/${lang}/contact`, label: { el: 'Επικοινωνία', en: 'Contact', ru: 'Контакты', he: 'צור קשר', tr: 'İletişim', bg: 'Контакт', mk: 'Контакт' } },
+        { href: `/${lang}/services`, label: { de: "Leistungen", el: 'Υπηρεσίες', en: 'Services', ru: 'Услуги', he: 'שירותים', tr: 'Hizmetler', bg: 'Услуги', mk: 'Услуги' } },
+        { href: `/${lang}/portfolio`, label: { de: "Unsere Immobilien", el: 'Portfolio', en: 'Portfolio', ru: 'Портфолио', he: 'תיק עבודות', tr: 'Portföy', bg: 'Портфолио', mk: 'Портфолио' } },
+        { href: `/${lang}/about`, label: { de: "\u00DCber uns", el: 'Η Εταιρεία', en: 'About', ru: 'О нас', he: 'עלינו', tr: 'Hakkımızda', bg: 'За нас', mk: 'За нас' } },
+        { href: `/${lang}/contact`, label: { de: "Kontakt", el: 'Επικοινωνία', en: 'Contact', ru: 'Контакты', he: 'צור קשר', tr: 'İletişim', bg: 'Контакт', mk: 'Контакт' } },
     ];
 
     const ctaConfig = {
         guest: {
-            label: { el: 'Κράτηση', en: 'Book Now', ru: 'Забронировать', tr: 'Rezervasyon', bg: 'Резервация', he: 'הזמינו עכשיו' },
+            label: { de: "Jetzt buchen", el: 'Κράτηση', en: 'Book Now', ru: 'Забронировать', tr: 'Rezervasyon', bg: 'Резервация', he: 'הזמינו עכשיו' },
             href: `/${lang}/properties`
         },
         owner: {
-            label: { el: 'Υπολογισμός Εσόδων', en: 'Calculate Revenue', ru: 'Рассчитать доход', tr: 'Gelir Hesapla', bg: 'Калкулатор', he: 'חשבו הכנסות' },
+            label: { de: "Ertrag berechnen", el: 'Υπολογισμός Εσόδων', en: 'Calculate Revenue', ru: 'Рассчитать доход', tr: 'Gelir Hesapla', bg: 'Калкулатор', he: 'חשבו הכנסות' },
             href: '#calculator'
         }
     };
@@ -50,7 +50,7 @@ export default function Header({ lang, theme = 'light', mode = 'guest' }: { lang
     // Owner enquiry path, shown on every page in every language.
     const ownerCta = {
         href: `/${lang}/services#calculator`,
-        label: { el: 'Δωρεάν Εκτίμηση', en: 'List Your Property', ru: 'Оценить доход', tr: 'Ücretsiz Değerleme', bg: 'Безплатна оценка', he: 'הערכה חינם' } as Record<string, string>,
+        label: { de: "Immobilie anbieten", el: 'Δωρεάν Εκτίμηση', en: 'List Your Property', ru: 'Оценить доход', tr: 'Ücretsiz Değerleme', bg: 'Безплатна оценка', he: 'הערכה חינם' } as Record<string, string>,
     };
     const ownerLabel = ownerCta.label[lang] || ownerCta.label['en'];
 
@@ -182,3 +182,4 @@ export default function Header({ lang, theme = 'light', mode = 'guest' }: { lang
         </>
     );
 }
+

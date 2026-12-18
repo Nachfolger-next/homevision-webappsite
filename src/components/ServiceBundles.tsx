@@ -17,13 +17,13 @@ const getLocalized = (obj: Record<string, string>, lang: string): string => {
 export default function ServiceBundles({ lang }: { lang: Locale }) {
     const [activeTab, setActiveTab] = useState<ServiceType>('full');
 
-    const sectionTitle: Record<string, string> = { el: 'Δύο Μοντέλα, Ένας Στόχος — Μέγιστο Κέρδος', en: 'Two Ways to Earn — Choose What Suits Your Lifestyle', ru: 'Два пути к доходу — выберите подходящий вам', tr: 'İki Kazanç Yolu — Yaşam Tarzınıza Uygunı Seçin', bg: 'Два начина да печелите — изберете подходящия за вас', he: 'שתי דרכים להרוויח — בחרו את המתאימה לאורח החיים שלכם' };
-    const sectionSubtitle: Record<string, string> = { el: 'Επιλέξτε την απόλυτη εμπειρία χωρίς κόπο ή τη στρατηγική μας καθοδήγηση. Όποιο μοντέλο κι αν διαλέξετε, τα έσοδά σας μεγιστοποιούνται.', en: 'Hands-off from anywhere in the world, or stay involved with expert guidance. Either way, your property earns more.', ru: 'Полностью без забот из любой точки мира, или участвуйте с экспертной поддержкой. В любом случае ваш доход растёт.', tr: 'Dünyanın her yerinden tamıyla eli boyadamadan, ya da uzman desteğiyle sürece dahil olarak. Her iki şekilde de mülkünüz daha fazla kazanır.', bg: 'Без грижи откъдето и да сте по света, или участвайте с експертна подкрепа. И в двата случая имотът ви печели повече.', he: 'בלי דאגות מכל מקום בעולם, או הישארו מעורבים עם הדרכה מקצועית. כך או כך, הנכס שלכם מרוויח יותר.' };
+    const sectionTitle: Record<string, string> = { de: "Zwei Modelle f\u00FCr Ihre Vermietung", el: 'Δύο Μοντέλα, Ένας Στόχος — Μέγιστο Κέρδος', en: 'Two Ways to Earn — Choose What Suits Your Lifestyle', ru: 'Два пути к доходу — выберите подходящий вам', tr: 'İki Kazanç Yolu — Yaşam Tarzınıza Uygunı Seçin', bg: 'Два начина да печелите — изберете подходящия за вас', he: 'שתי דרכים להרוויח — בחרו את המתאימה לאורח החיים שלכם' };
+    const sectionSubtitle: Record<string, string> = { de: "Geben Sie die Betreuung vollst\u00E4ndig ab oder bleiben Sie mit fachlicher Unterst\u00FCtzung selbst aktiv. W\u00E4hlen Sie, was zu Ihnen passt.", el: 'Επιλέξτε την απόλυτη εμπειρία χωρίς κόπο ή τη στρατηγική μας καθοδήγηση. Όποιο μοντέλο κι αν διαλέξετε, τα έσοδά σας μεγιστοποιούνται.', en: 'Hands-off from anywhere in the world, or stay involved with expert guidance. Either way, your property earns more.', ru: 'Полностью без забот из любой точки мира, или участвуйте с экспертной поддержкой. В любом случае ваш доход растёт.', tr: 'Dünyanın her yerinden tamıyla eli boyadamadan, ya da uzman desteğiyle sürece dahil olarak. Her iki şekilde de mülkünüz daha fazla kazanır.', bg: 'Без грижи откъдето и да сте по света, или участвайте с експертна подкрепа. И в двата случая имотът ви печели повече.', he: 'בלי דאגות מכל מקום בעולם, או הישארו מעורבים עם הדרכה מקצועית. כך או כך, הנכס שלכם מרוויח יותר.' };
 
     const content = {
         full: {
-            title: { el: 'Πλήρης Διαχείριση', en: 'Full Management', ru: 'Полное управление', he: 'ניהול מלא', tr: 'Tam Yönetim', bg: 'Пълно управление' },
-            description: {
+            title: { de: "Komplettverwaltung", el: 'Πλήρης Διαχείριση', en: 'Full Management', ru: 'Полное управление', he: 'ניהול מלא', tr: 'Tam Yönetim', bg: 'Пълно управление' },
+            description: { de: "Wir \u00FCbernehmen Anreise, Reinigung, Wartung und Notf\u00E4lle vor Ort. Sie verfolgen die Ergebnisse auf Ihrem Smartphone, wo immer Sie sind.",
                 el: 'Αφήστε τα κλειδιά σε εμάς — εσείς απλά βλέπετε τα έσοδα. Αναλαμβάνουμε κάθε λεπτομέρεια.',
                 en: 'We take care of everything on-site — guest check-ins, cleaning, maintenance, emergencies. You monitor results from your phone, wherever you are.',
                 ru: 'Мы заботимся обо всём на месте — заселение, уборка, обслуживание. Вы отслеживаете результаты с телефона, где бы вы ни были.',
@@ -32,20 +32,20 @@ export default function ServiceBundles({ lang }: { lang: Locale }) {
                 he: 'אנחנו מטפלים בהכל בשטח — קבלת אורחים, ניקיון, תחזוקה, מקרי חירום. אתם עוקבים אחר התוצאות מהטלפון, בכל מקום.',
             },
             features: [
-                { el: 'Διαχείριση Κρατήσεων & Επικοινωνία', en: 'Booking Management & Communication', ru: 'Управление бронированиями', tr: 'Rezervasyon Yönetimi & İletişim', bg: 'Управление на резервации', he: 'ניהול הזמנות ותקשורת' },
-                { el: 'Επαγγελματικός Καθαρισμός & Ιματισμός', en: 'Professional Cleaning & Linen', ru: 'Профессиональная уборка', tr: 'Profesyonel Temizlik & Çamaşır', bg: 'Професионално почистване', he: 'ניקיון מקצועי ומצעים' },
-                { el: 'Συντήρηση & Τεχνική Υποστήριξη', en: 'Maintenance & Technical Support', ru: 'Техническое обслуживание', tr: 'Bakım & Teknik Destek', bg: 'Поддръжка и техническа подкрепа', he: 'תחזוקה ותמיכה טכנית' },
-                { el: 'Υποδοχή & Check-in', en: 'In-person Welcome & Check-in', ru: 'Личная встреча и заселение', tr: 'Karşılama & Check-in', bg: 'Посрещане и настаняване', he: 'קבלת פנים וצ\'ק-אין' },
-                { el: 'Νομική & Φορολογική Συμβουλευτική', en: 'Legal & Tax Consultation', ru: 'Юридическая и налоговая поддержка', tr: 'Hukuki & Vergi Danışmanlığı', bg: 'Правна и данъчна консултация', he: 'ייעוץ משפטי ומס' },
-                { el: 'Ιστοσελίδα Απευθείας Κρατήσεων (0% Προμήθεια)', en: 'Direct Booking Website (0% Commission)', ru: 'Сайт прямого бронирования', tr: 'Doğrudan Rezervasyon Sitesi', bg: 'Уебсайт за директни резервации', he: 'אתר הזמנות ישירות' },
+                { de: "Buchungsverwaltung und Kommunikation", el: 'Διαχείριση Κρατήσεων & Επικοινωνία', en: 'Booking Management & Communication', ru: 'Управление бронированиями', tr: 'Rezervasyon Yönetimi & İletişim', bg: 'Управление на резервации', he: 'ניהול הזמנות ותקשורת' },
+                { de: "Professionelle Reinigung und W\u00E4scheservice", el: 'Επαγγελματικός Καθαρισμός & Ιματισμός', en: 'Professional Cleaning & Linen', ru: 'Профессиональная уборка', tr: 'Profesyonel Temizlik & Çamaşır', bg: 'Професионално почистване', he: 'ניקיון מקצועי ומצעים' },
+                { de: "Wartung und technischer Support", el: 'Συντήρηση & Τεχνική Υποστήριξη', en: 'Maintenance & Technical Support', ru: 'Техническое обслуживание', tr: 'Bakım & Teknik Destek', bg: 'Поддръжка и техническа подкрепа', he: 'תחזוקה ותמיכה טכנית' },
+                { de: "Pers\u00F6nliche Begr\u00FC\u00DFung und Check-in", el: 'Υποδοχή & Check-in', en: 'In-person Welcome & Check-in', ru: 'Личная встреча и заселение', tr: 'Karşılama & Check-in', bg: 'Посрещане и настаняване', he: 'קבלת פנים וצ\'ק-אין' },
+                { de: "Rechtliche und steuerliche Beratung", el: 'Νομική & Φορολογική Συμβουλευτική', en: 'Legal & Tax Consultation', ru: 'Юридическая и налоговая поддержка', tr: 'Hukuki & Vergi Danışmanlığı', bg: 'Правна и данъчна консултация', he: 'ייעוץ משפטי ומס' },
+                { de: "Website f\u00FCr Direktbuchungen (0 % Provision)", el: 'Ιστοσελίδα Απευθείας Κρατήσεων (0% Προμήθεια)', en: 'Direct Booking Website (0% Commission)', ru: 'Сайт прямого бронирования', tr: 'Doğrudan Rezervasyon Sitesi', bg: 'Уебсайт за директни резервации', he: 'אתר הזמנות ישירות' },
             ],
-            cta: { el: 'Μάθετε περισσότερα', en: 'Learn More', ru: 'Подробнее', tr: 'Daha Fazla', bg: 'Научете повече', he: 'למידע נוסף' },
+            cta: { de: "Mehr erfahren", el: 'Μάθετε περισσότερα', en: 'Learn More', ru: 'Подробнее', tr: 'Daha Fazla', bg: 'Научете повече', he: 'למידע נוסף' },
             href: `/${lang}/management`,
             image: '/full_mgmt.webp',
         },
         digital: {
-            title: { el: 'Digital Διαχείριση', en: 'Digital Management', ru: 'Цифровое управление', he: 'ניהול דיגיטלי', tr: 'Dijital Yönetim', bg: 'Дигитално управление' },
-            description: {
+            title: { de: "Digitale Verwaltung", el: 'Digital Διαχείριση', en: 'Digital Management', ru: 'Цифровое управление', he: 'ניהול דיגיטלי', tr: 'Dijital Yönetim', bg: 'Дигитално управление' },
+            description: { de: "F\u00FCr Eigent\u00FCmer in ganz Griechenland. Optimieren Sie Ihre Einnahmen mit unserer digitalen Strategie.",
                 el: 'Η στρατηγική μας, στα χέρια σας. Ιδανικό για ιδιοκτήτες σε όλη την Ελλάδα που θέλουν να αυξήσουν τις κρατήσεις τους.',
                 en: 'For owners across Greece. Maximize your revenue with our expert digital strategy.',
                 ru: 'Для владельцев по всей Греции. Максимизируйте доход с нашей экспертной стратегией.',
@@ -54,14 +54,14 @@ export default function ServiceBundles({ lang }: { lang: Locale }) {
                 he: 'לבעלי נכסים בכל יוון. מקסימו הכנסות עם האסטרטגיה הדיגיטלית שלנו.',
             },
             features: [
-                { el: 'Δημιουργία & Βελτιστοποίηση Αγγελίας', en: 'Listing Creation & Optimization', ru: 'Создание и оптимизация объявлений', tr: 'İlan Oluşturma & Optimizasyon', bg: 'Създаване и оптимизация на обяви', he: 'יצירת מודעה ואופטימיזציה' },
-                { el: 'Δυναμική Τιμολόγηση', en: 'Dynamic Pricing Strategy', ru: 'Динамическое ценообразование', tr: 'Dinamik Fiyatlandırma', bg: 'Динамично ценообразуване', he: 'תמחור דינמי' },
-                { el: '24/7 Επικοινωνία Επισκεπτών', en: '24/7 Guest Communication', ru: 'Общение с гостями 24/7', tr: '7/24 Misafir İletişimi', bg: '24/7 Комуникация с гости', he: 'תקשורת 24/7 עם אורחים' },
-                { el: 'Συγχρονισμός Ημερολογίων', en: 'Calendar Synchronization', ru: 'Синхронизация календарей', tr: 'Takvim Senkronizasyonu', bg: 'Синхронизация на календара', he: 'סנכרון יומנים' },
-                { el: 'Αναφορές Απόδοσης', en: 'Monthly Performance Reports', ru: 'Ежемесячные отчёты', tr: 'Aylık Performans Raporları', bg: 'Месечни отчети', he: 'דוחות ביצועים חודשיים' },
-                { el: 'Ιστοσελίδα Απευθείας Κρατήσεων (0% Προμήθεια)', en: 'Direct Booking Website (0% Commission)', ru: 'Сайт прямого бронирования', tr: 'Doğrudan Rezervasyon Sitesi', bg: 'Уебсайт за директни резервации', he: 'אתר הזמנות ישירות' },
+                { de: "Erstellung und Optimierung von Inseraten", el: 'Δημιουργία & Βελτιστοποίηση Αγγελίας', en: 'Listing Creation & Optimization', ru: 'Создание и оптимизация объявлений', tr: 'İlan Oluşturma & Optimizasyon', bg: 'Създаване и оптимизация на обяви', he: 'יצירת מודעה ואופטימיזציה' },
+                { de: "Dynamische Preisstrategie", el: 'Δυναμική Τιμολόγηση', en: 'Dynamic Pricing Strategy', ru: 'Динамическое ценообразование', tr: 'Dinamik Fiyatlandırma', bg: 'Динамично ценообразуване', he: 'תמחור דינמי' },
+                { de: "G\u00E4stekommunikation rund um die Uhr", el: '24/7 Επικοινωνία Επισκεπτών', en: '24/7 Guest Communication', ru: 'Общение с гостями 24/7', tr: '7/24 Misafir İletişimi', bg: '24/7 Комуникация с гости', he: 'תקשורת 24/7 עם אורחים' },
+                { de: "Kalendersynchronisierung", el: 'Συγχρονισμός Ημερολογίων', en: 'Calendar Synchronization', ru: 'Синхронизация календарей', tr: 'Takvim Senkronizasyonu', bg: 'Синхронизация на календара', he: 'סנכרון יומנים' },
+                { de: "Monatliche Leistungsberichte", el: 'Αναφορές Απόδοσης', en: 'Monthly Performance Reports', ru: 'Ежемесячные отчёты', tr: 'Aylık Performans Raporları', bg: 'Месечни отчети', he: 'דוחות ביצועים חודשיים' },
+                { de: "Website f\u00FCr Direktbuchungen (0 % Provision)", el: 'Ιστοσελίδα Απευθείας Κρατήσεων (0% Προμήθεια)', en: 'Direct Booking Website (0% Commission)', ru: 'Сайт прямого бронирования', tr: 'Doğrudan Rezervasyon Sitesi', bg: 'Уебсайт за директни резервации', he: 'אתר הזמנות ישירות' },
             ],
-            cta: { el: 'Ξεκινήστε Digital', en: 'Start Digital', ru: 'Начать Digital', tr: 'Dijital Başlayın', bg: 'Стартирайте Digital', he: 'התחילו דיגיטלי' },
+            cta: { de: "Digital starten", el: 'Ξεκινήστε Digital', en: 'Start Digital', ru: 'Начать Digital', tr: 'Dijital Başlayın', bg: 'Стартирайте Digital', he: 'התחילו דיגיטלי' },
             href: `/${lang}/digital`,
             image: '/Digital_mgmt.webp',
         }
@@ -167,3 +167,4 @@ export default function ServiceBundles({ lang }: { lang: Locale }) {
         </section>
     );
 }
+

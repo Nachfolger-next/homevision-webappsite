@@ -12,15 +12,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 const labels = {
-    title: { el: 'Όροι Χρήσης', en: 'Terms of Service', ru: 'Условия использования', tr: 'Kullanım Koşulları', bg: 'Условия за ползване', he: 'תנאי שימוש' },
-    lastUpdated: { el: 'Τελευταία ενημέρωση: Φεβρουάριος 2026', en: 'Last updated: February 2026', ru: 'Последнее обновление: Февраль 2026', tr: 'Son güncelleme: Şubat 2026', bg: 'Последна актуализация: Февруари 2026', he: 'עדכון אחרון: פברואר 2026' },
+    title: { de: "Nutzungsbedingungen", el: 'Όροι Χρήσης', en: 'Terms of Service', ru: 'Условия использования', tr: 'Kullanım Koşulları', bg: 'Условия за ползване', he: 'תנאי שימוש' },
+    lastUpdated: { de: "Zuletzt aktualisiert im Februar 2026", el: 'Τελευταία ενημέρωση: Φεβρουάριος 2026', en: 'Last updated: February 2026', ru: 'Последнее обновление: Февраль 2026', tr: 'Son güncelleme: Şubat 2026', bg: 'Последна актуализация: Февруари 2026', he: 'עדכון אחרון: פברואר 2026' },
 };
 
 export default async function TermsPage({ params }: { params: Promise<{ lang: Locale }> }) {
     const { lang } = await params;
     const isGreek = lang === 'el';
 
-    const content = isGreek ? (
+    const content = lang === 'de' ? (<><section className="mb-10"><h2 className="text-2xl font-serif mb-4">1. Annahme der Bedingungen</h2><p className="mb-4">Mit dem Zugriff auf unsere Website und deren Nutzung oder der Beauftragung von Homevision mit der Verwaltung Ihrer Immobilie akzeptieren Sie diese Nutzungsbedingungen.</p></section><section className="mb-10"><h2 className="text-2xl font-serif mb-4">2. Unsere Leistungen</h2><p className="mb-4">Homevision bietet Dienstleistungen zur Verwaltung von Kurzzeitvermietungen, insbesondere Online-Vermarktung, Gästekommunikation, Wartung und Reinigung. Die genauen Leistungen und Vergütungen werden im privaten Vertrag zwischen dem Unternehmen und dem Eigentümer festgelegt.</p></section><section className="mb-10"><h2 className="text-2xl font-serif mb-4">3. Pflichten des Eigentümers</h2><p className="mb-4">Als Eigentümer gewährleisten Sie die folgenden Punkte.</p><ul className="list-disc pl-5 space-y-2 mb-4"><li>Sie sind rechtlich zur Vermietung der Immobilie berechtigt.</li><li>Die Immobilie erfüllt alle erforderlichen Sicherheitsvorschriften.</li><li>Sie sind für die Haftpflicht- und Sachschadenversicherung der Immobilie verantwortlich.</li></ul></section><section className="mb-10"><h2 className="text-2xl font-serif mb-4">4. Haftungsbeschränkung</h2><p className="mb-4">Homevision handelt als Immobilienverwalter. Für Verletzungen von Gästen oder Schäden durch Dritte oder Naturkatastrophen haften wir über den vertraglich vereinbarten Umfang hinaus nicht.</p></section></>) : isGreek ? (
         <>
             <section className="mb-10">
                 <h2 className="text-2xl font-serif mb-4">1. Αποδοχή Όρων</h2>
@@ -114,3 +114,4 @@ export default async function TermsPage({ params }: { params: Promise<{ lang: Lo
         </main>
     );
 }
+

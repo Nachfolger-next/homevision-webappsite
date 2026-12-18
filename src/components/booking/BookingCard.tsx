@@ -236,7 +236,7 @@ export default function BookingCard({
                                     )}
                                     {pricingData.lengthDiscount > 0 && (
                                         <div className="flex justify-between text-sm text-green-600">
-                                            <span>{pricingData.lengthDiscountLabel || t(dict, 'booking.discount')}</span>
+                                            <span>{(lang === 'de' ? t(dict, 'booking.discount') : pricingData.lengthDiscountLabel) || t(dict, 'booking.discount')}</span>
                                             <span>−{currency}{pricingData.lengthDiscount.toFixed(0)}</span>
                                         </div>
                                     )}
@@ -312,3 +312,4 @@ export default function BookingCard({
         </>
     );
 }
+

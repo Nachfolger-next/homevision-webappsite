@@ -6,21 +6,21 @@ import { Calendar, Users, Search, MapPin, X } from 'lucide-react';
 import type { Locale } from '@/i18n-config';
 import { CustomDatePicker } from '@/components/ui/CustomDatePicker';
 import { format } from 'date-fns';
-import { el, enUS, ru, tr, bg, he } from 'date-fns/locale';
+import { el, enUS, ru, tr, bg, he, de } from 'date-fns/locale';
 import type { DateRange } from 'react-day-picker';
 
 const t: Record<string, Record<Locale, string>> = {
-    checkIn: { el: 'Άφιξη', en: 'Check-in', ru: 'Заезд', tr: 'Giriş', bg: 'Настаняване', he: 'צ׳ק-אין' },
-    checkOut: { el: 'Αναχώρηση', en: 'Check-out', ru: 'Выезд', tr: 'Çıkış', bg: 'Напускане', he: 'צ׳ק-אאוט' },
-    selectDate: { el: 'Επιλέξτε', en: 'Select', ru: 'Выберите', tr: 'Seçin', bg: 'Изберете', he: 'בחר' },
-    guests: { el: 'Επισκέπτες', en: 'Guests', ru: 'Гости', tr: 'Misafirler', bg: 'Гости', he: 'אורחים' },
-    guest: { el: 'επισκέπτης', en: 'guest', ru: 'гость', tr: 'misafir', bg: 'гост', he: 'אורח' },
-    guestsLc: { el: 'επισκέπτες', en: 'guests', ru: 'гостей', tr: 'misafir', bg: 'гости', he: 'אורחים' },
-    search: { el: 'Αναζήτηση', en: 'Search', ru: 'Поиск', tr: 'Ara', bg: 'Търсене', he: 'חיפוש' },
-    allAreas: { el: 'Όλες οι Περιοχές', en: 'All Areas', ru: 'Все районы', tr: 'Tüm Bölgeler', bg: 'Всички райони', he: 'כל האזורים' },
+    checkIn: { de: "Anreise", el: 'Άφιξη', en: 'Check-in', ru: 'Заезд', tr: 'Giriş', bg: 'Настаняване', he: 'צ׳ק-אין' },
+    checkOut: { de: "Abreise", el: 'Αναχώρηση', en: 'Check-out', ru: 'Выезд', tr: 'Çıkış', bg: 'Напускане', he: 'צ׳ק-אאוט' },
+    selectDate: { de: "Ausw\u00E4hlen", el: 'Επιλέξτε', en: 'Select', ru: 'Выберите', tr: 'Seçin', bg: 'Изберете', he: 'בחר' },
+    guests: { de: "G\u00E4ste", el: 'Επισκέπτες', en: 'Guests', ru: 'Гости', tr: 'Misafirler', bg: 'Гости', he: 'אורחים' },
+    guest: { de: "Gast", el: 'επισκέπτης', en: 'guest', ru: 'гость', tr: 'misafir', bg: 'гост', he: 'אורח' },
+    guestsLc: { de: "G\u00E4ste", el: 'επισκέπτες', en: 'guests', ru: 'гостей', tr: 'misafir', bg: 'гости', he: 'אורחים' },
+    search: { de: "Suchen", el: 'Αναζήτηση', en: 'Search', ru: 'Поиск', tr: 'Ara', bg: 'Търсене', he: 'חיפוש' },
+    allAreas: { de: "Alle Stadtteile", el: 'Όλες οι Περιοχές', en: 'All Areas', ru: 'Все районы', tr: 'Tüm Bölgeler', bg: 'Всички райони', he: 'כל האזורים' },
 };
 
-const localeMap: Record<string, any> = {
+const localeMap: Record<string, any> = { de: de,
   el: el,
   en: enUS,
   ru: ru,
@@ -282,3 +282,4 @@ export default function PropertySearch({
         </motion.form>
     );
 }
+

@@ -49,61 +49,61 @@ function AnimatedCounter({ target, suffix = '' }: { target: number; suffix?: str
 const categories = [
     {
         icon: ChefHat,
-        title: { el: 'Κουζίνα', en: 'Kitchen', ru: 'Кухня', tr: 'Mutfak', bg: 'Кухня', he: 'מטבח' },
+        title: { de: "K\u00FCche", el: 'Κουζίνα', en: 'Kitchen', ru: 'Кухня', tr: 'Mutfak', bg: 'Кухня', he: 'מטבח' },
         points: [
-            { el: 'Λειτουργικότητα συσκευών', en: 'Appliance functionality', ru: 'Функциональность бытовой техники', tr: 'Cihaz işlevselliği', bg: 'Функционалност на уредите', he: 'פונקציונליות מכשירי חשמל' },
-            { el: 'Βαθύς καθαρισμός επιφανειών', en: 'Surface deep-clean', ru: 'Глубокая очистка поверхностей', tr: 'Yüzey derin temizlik', bg: 'Дълбоко почистване', he: 'ניקוי עמוק' },
-            { el: 'Απογραφή σκευών', en: 'Utensil inventory', ru: 'Инвентаризация посуды', tr: 'Mutfak eşyası sayımı', bg: 'Инвентаризация на приборите', he: 'מלאי כלים' },
-            { el: 'Ανεφοδιασμός προμηθειών', en: 'Supply restocking', ru: 'Пополнение запасов', tr: 'Malzeme yenileme', bg: 'Доставка на консумативи', he: 'חידוש מלאי אספקה' }
+            { de: "Funktion der Ger\u00E4te", el: 'Λειτουργικότητα συσκευών', en: 'Appliance functionality', ru: 'Функциональность бытовой техники', tr: 'Cihaz işlevselliği', bg: 'Функционалност на уредите', he: 'פונקציונליות מכשירי חשמל' },
+            { de: "Gr\u00FCndliche Reinigung der Oberfl\u00E4chen", el: 'Βαθύς καθαρισμός επιφανειών', en: 'Surface deep-clean', ru: 'Глубокая очистка поверхностей', tr: 'Yüzey derin temizlik', bg: 'Дълбоко почистване', he: 'ניקוי עמוק' },
+            { de: "Bestand an K\u00FCchenutensilien", el: 'Απογραφή σκευών', en: 'Utensil inventory', ru: 'Инвентаризация посуды', tr: 'Mutfak eşyası sayımı', bg: 'Инвентаризация на приборите', he: 'מלאי כלים' },
+            { de: "Vorr\u00E4te auff\u00FCllen", el: 'Ανεφοδιασμός προμηθειών', en: 'Supply restocking', ru: 'Пополнение запасов', tr: 'Malzeme yenileme', bg: 'Доставка на консумативи', he: 'חידוש מלאי אספקה' }
         ],
     },
     {
         icon: Bath,
-        title: { el: 'Μπάνιο', en: 'Bathroom', ru: 'Ванная комната', tr: 'Banyo', bg: 'Баня', he: 'חדר אמבטיה' },
+        title: { de: "Badezimmer", el: 'Μπάνιο', en: 'Bathroom', ru: 'Ванная комната', tr: 'Banyo', bg: 'Баня', he: 'חדר אמבטיה' },
         points: [
-            { el: 'Πρωτόκολλο απολύμανσης', en: 'Sanitization protocol', ru: 'Протокол дезинфекции', tr: 'Sanitasyon protokolü', bg: 'Протокол за дезинфекция', he: 'פרוטוקול חיטוי' },
-            { el: 'Τοποθέτηση ειδών περιποίησης', en: 'Amenity placement', ru: 'Размещение удобств', tr: 'Buklet malzemesi yerleşimi', bg: 'Поставяне на удобства', he: 'הצבת מוצרי טיפוח' },
-            { el: 'Επιθεώρηση εξαρτημάτων', en: 'Fixture inspection', ru: 'Осмотр сантехники', tr: 'Armatür denetimi', bg: 'Инспекция на арматурата', he: 'בדיקת אביזרים' },
-            { el: 'Σετ πετσετών & λευκών ειδών', en: 'Towel & linen set', ru: 'Набор полотенец и белья', tr: 'Havlu ve nevresim takımı', bg: 'Комплект кърпи и спално бельо', he: 'סט מגבות ומצעים' }
+            { de: "Desinfektionsablauf", el: 'Πρωτόκολλο απολύμανσης', en: 'Sanitization protocol', ru: 'Протокол дезинфекции', tr: 'Sanitasyon protokolü', bg: 'Протокол за дезинфекция', he: 'פרוטוקול חיטוי' },
+            { de: "Pflegeprodukte bereitstellen", el: 'Τοποθέτηση ειδών περιποίησης', en: 'Amenity placement', ru: 'Размещение удобств', tr: 'Buklet malzemesi yerleşimi', bg: 'Поставяне на удобства', he: 'הצבת מוצרי טיפוח' },
+            { de: "Armaturen pr\u00FCfen", el: 'Επιθεώρηση εξαρτημάτων', en: 'Fixture inspection', ru: 'Осмотр сантехники', tr: 'Armatür denetimi', bg: 'Инспекция на арматурата', he: 'בדיקת אביזרים' },
+            { de: "Handt\u00FCcher und Bettw\u00E4sche", el: 'Σετ πετσετών & λευκών ειδών', en: 'Towel & linen set', ru: 'Набор полотенец и белья', tr: 'Havlu ve nevresim takımı', bg: 'Комплект кърпи и спално бельо', he: 'סט מגבות ומצעים' }
         ],
     },
     {
         icon: Sofa,
-        title: { el: 'Σαλόνι', en: 'Living Space', ru: 'Жилое пространство', tr: 'Yaşam Alanı', bg: 'Всекидневна', he: 'מרחב מגורים' },
+        title: { de: "Wohnbereich", el: 'Σαλόνι', en: 'Living Space', ru: 'Жилое пространство', tr: 'Yaşam Alanı', bg: 'Всекидневна', he: 'מרחב מגורים' },
         points: [
-            { el: 'Κατάσταση επίπλων', en: 'Furniture condition', ru: 'Состояние мебели', tr: 'Mobilya durumu', bg: 'Състояние на мебелите', he: 'מצב ריהוט' },
-            { el: 'Έλεγχος κλιματισμού', en: 'Climate control test', ru: 'Тест климат-контроля', tr: 'İklim kontrol testi', bg: 'Тест за контрол на климата', he: 'בדיקת בקרת אקלים' },
-            { el: 'Ατμόσφαιρα φωτισμού', en: 'Lighting ambiance', ru: 'Освещение и атмосфера', tr: 'Aydınlatma ambiyansı', bg: 'Осветление и атмосфера', he: 'אווירת תאורה' },
-            { el: 'Έλεγχος θορύβου & άνεσης', en: 'Noise & comfort check', ru: 'Проверка шума и комфорта', tr: 'Gürültü ve konfor kontrolü', bg: 'Проверка за шум и комфорт', he: 'בדיקת רעש ונוחות' }
+            { de: "Zustand der M\u00F6bel", el: 'Κατάσταση επίπλων', en: 'Furniture condition', ru: 'Состояние мебели', tr: 'Mobilya durumu', bg: 'Състояние на мебелите', he: 'מצב ריהוט' },
+            { de: "Klimaanlage und Heizung pr\u00FCfen", el: 'Έλεγχος κλιματισμού', en: 'Climate control test', ru: 'Тест климат-контроля', tr: 'İklim kontrol testi', bg: 'Тест за контрол на климата', he: 'בדיקת בקרת אקלים' },
+            { de: "Beleuchtung pr\u00FCfen", el: 'Ατμόσφαιρα φωτισμού', en: 'Lighting ambiance', ru: 'Освещение и атмосфера', tr: 'Aydınlatma ambiyansı', bg: 'Осветление и атмосфера', he: 'אווירת תאורה' },
+            { de: "Ger\u00E4uschpegel und Komfort pr\u00FCfen", el: 'Έλεγχος θορύβου & άνεσης', en: 'Noise & comfort check', ru: 'Проверка шума и комфорта', tr: 'Gürültü ve konfor kontrolü', bg: 'Проверка за шум и комфорт', he: 'בדיקת רעש ונוחות' }
         ],
     },
     {
         icon: TreePalm,
-        title: { el: 'Εξωτερικός Χώρος', en: 'Exterior', ru: 'Экстерьер', tr: 'Dış Mekan', bg: 'Екстериор', he: 'חוץ' },
+        title: { de: "Au\u00DFenbereich", el: 'Εξωτερικός Χώρος', en: 'Exterior', ru: 'Экстерьер', tr: 'Dış Mekan', bg: 'Екстериор', he: 'חוץ' },
         points: [
-            { el: 'Παρουσίαση εισόδου', en: 'Entrance presentation', ru: 'Презентация входа', tr: 'Giriş sunumu', bg: 'Презентация на входа', he: 'הצגת כניסה' },
-            { el: 'Σκούπισμα εξωτερικού χώρου', en: 'Outdoor area sweep', ru: 'Уборка открытой территории', tr: 'Dış alan süpürme', bg: 'Почиствање на външни зони', he: 'טאטוא שטח חיצוני' },
-            { el: 'Φωτισμός ασφαλείας', en: 'Safety lighting', ru: 'Аварийное освещение', tr: 'Güvenlik aydınlatması', bg: 'Защитно осветление', he: 'תאורת ביטחון' },
-            { el: 'Έλεγχος κήπου', en: 'Landscaping check', ru: 'Проверка ландшафта', tr: 'Peyzaj kontrolü', bg: 'Проверка на озеленяването', he: 'בדיקת גינון' }
+            { de: "Eingangsbereich vorbereiten", el: 'Παρουσίαση εισόδου', en: 'Entrance presentation', ru: 'Презентация входа', tr: 'Giriş sunumu', bg: 'Презентация на входа', he: 'הצגת כניסה' },
+            { de: "Au\u00DFenfl\u00E4chen reinigen", el: 'Σκούπισμα εξωτερικού χώρου', en: 'Outdoor area sweep', ru: 'Уборка открытой территории', tr: 'Dış alan süpürme', bg: 'Почиствање на външни зони', he: 'טאטוא שטח חיצוני' },
+            { de: "Sicherheitsbeleuchtung", el: 'Φωτισμός ασφαλείας', en: 'Safety lighting', ru: 'Аварийное освещение', tr: 'Güvenlik aydınlatması', bg: 'Защитно осветление', he: 'תאורת ביטחון' },
+            { de: "Gr\u00FCnanlagen pr\u00FCfen", el: 'Έλεγχος κήπου', en: 'Landscaping check', ru: 'Проверка ландшафта', tr: 'Peyzaj kontrolü', bg: 'Проверка на озеленяването', he: 'בדיקת גינון' }
         ],
     },
     {
         icon: Wifi,
-        title: { el: 'Ψηφιακά', en: 'Digital', ru: 'Цифровые сервисы', tr: 'Dijital', bg: 'Дигитални', he: 'דיגיטלי' },
+        title: { de: "Digital", el: 'Ψηφιακά', en: 'Digital', ru: 'Цифровые сервисы', tr: 'Dijital', bg: 'Дигитални', he: 'דיגיטלי' },
         points: [
-            { el: 'Τεστ ταχύτητας Wi-Fi', en: 'Wi-Fi speed test', ru: 'Тест скорости Wi-Fi', tr: 'Wi-Fi hız testi', bg: 'Тест за скорост на Wi-Fi', he: 'בדיקת מהירות Wi-Fi' },
-            { el: 'Επαλήθευση έξυπνης κλειδαριάς', en: 'Smart lock verification', ru: 'Проверка умного замка', tr: 'Akıllı kilit doğrulaması', bg: 'Проверка на интелигентна ключалка', he: 'אימות מנעול חכם' },
-            { el: 'Πρόσβαση σε streaming', en: 'Streaming access', ru: 'Доступ к стримингу', tr: 'Yayın erişimi', bg: 'Достъп до стрийминг', he: 'גישה לסטרימינג' },
-            { el: 'Ετοιμότητα εφαρμογής επισκεπτών', en: 'Guest app readiness', ru: 'Готовность гостевого приложения', tr: 'Misafir uygulaması hazırlığı', bg: 'Готовност на приложението за гости', he: 'מוכנות אפליקציית אורחים' }
+            { de: "WLAN-Geschwindigkeit testen", el: 'Τεστ ταχύτητας Wi-Fi', en: 'Wi-Fi speed test', ru: 'Тест скорости Wi-Fi', tr: 'Wi-Fi hız testi', bg: 'Тест за скорост на Wi-Fi', he: 'בדיקת מהירות Wi-Fi' },
+            { de: "Smartlock pr\u00FCfen", el: 'Επαλήθευση έξυπνης κλειδαριάς', en: 'Smart lock verification', ru: 'Проверка умного замка', tr: 'Akıllı kilit doğrulaması', bg: 'Проверка на интелигентна ключалка', he: 'אימות מנעול חכם' },
+            { de: "Streaming-Zugang", el: 'Πρόσβαση σε streaming', en: 'Streaming access', ru: 'Доступ к стримингу', tr: 'Yayın erişimi', bg: 'Достъп до стрийминг', he: 'גישה לסטרימינג' },
+            { de: "G\u00E4ste-App pr\u00FCfen", el: 'Ετοιμότητα εφαρμογής επισκεπτών', en: 'Guest app readiness', ru: 'Готовность гостевого приложения', tr: 'Misafir uygulaması hazırlığı', bg: 'Готовност на приложението за гости', he: 'מוכנות אפליקציית אורחים' }
         ],
     },
 ];
 
 const stats = [
-    { icon: CheckCircle2, value: 50, suffix: '+', label: { el: 'Σημεία Ελέγχου', en: 'Checkpoints', ru: 'Контрольные точки', tr: 'Kontrol Noktaları', bg: 'Контролни точки', he: 'נקודות ביקורת' } },
-    { icon: Clock, value: 24, suffix: '/7', label: { el: 'Υποστήριξη', en: 'Support', ru: 'Поддержка', tr: 'Destek', bg: 'Поддръжка', he: 'תמיכה' } },
-    { icon: Shield, value: 100, suffix: '%', label: { el: 'Επαληθευμένο', en: 'Verified', ru: 'Проверено', tr: 'Onaylı', bg: 'Проверено', he: 'מאומת' } },
-    { icon: Star, value: 5, suffix: '★', label: { el: 'Πρότυπο', en: 'Standard', ru: 'Стандарт', tr: 'Standart', bg: 'Стандарт', he: 'תקן' } },
+    { icon: CheckCircle2, value: 50, suffix: '+', label: { de: "Pr\u00FCfpunkte", el: 'Σημεία Ελέγχου', en: 'Checkpoints', ru: 'Контрольные точки', tr: 'Kontrol Noktaları', bg: 'Контролни точки', he: 'נקודות ביקורת' } },
+    { icon: Clock, value: 24, suffix: '/7', label: { de: "Unterst\u00FCtzung", el: 'Υποστήριξη', en: 'Support', ru: 'Поддержка', tr: 'Destek', bg: 'Поддръжка', he: 'תמיכה' } },
+    { icon: Shield, value: 100, suffix: '%', label: { de: "Gepr\u00FCft", el: 'Επαληθευμένο', en: 'Verified', ru: 'Проверено', tr: 'Onaylı', bg: 'Проверено', he: 'מאומת' } },
+    { icon: Star, value: 5, suffix: '★', label: { de: "Standard", el: 'Πρότυπο', en: 'Standard', ru: 'Стандарт', tr: 'Standart', bg: 'Стандарт', he: 'תקן' } },
 ];
 
 /* ── Stagger animation variants ── */
@@ -166,7 +166,7 @@ export default function QualityInspection({ lang = 'en' }: { lang?: Locale }) {
                             transition={{ duration: 0.6 }}
                             className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-medium block mb-8"
                         >
-                            {({ el: 'Η Εμμονή Μας στη Λεπτομέρεια', en: 'The Homevision Standard', ru: 'Стандарт Homevision', tr: 'Homevision Standardı', bg: 'Стандартът на Homevision', he: 'התקן של Homevision' }[lang as 'en' | 'el'] || 'The Homevision Standard')}
+                            {({ de: "Der Homevision-Standard", el: 'Η Εμμονή Μας στη Λεπτομέρεια', en: 'The Homevision Standard', ru: 'Стандарт Homevision', tr: 'Homevision Standardı', bg: 'Стандартът на Homevision', he: 'התקן של Homevision' }[lang as 'en' | 'el'] || 'The Homevision Standard')}
                         </motion.span>
 
                         {/* Giant Animated Counter */}
@@ -188,10 +188,10 @@ export default function QualityInspection({ lang = 'en' }: { lang?: Locale }) {
                             transition={{ duration: 0.6, delay: 0.5 }}
                         >
                             <span className="text-2xl md:text-3xl font-serif text-white/80 font-light tracking-[-0.01em]">
-                                {({ el: 'Σημείων Πρωτόκολλο Ελέγχου', en: 'Point Quality Inspection', ru: 'пунктов контроль качества', tr: 'Noktalı Kalite Kontrolü', bg: 'точков контрол на качеството', he: 'נקודות בדיקת איכות' }[lang as 'en' | 'el'] || 'Point Quality Inspection')}
+                                {({ de: "Pr\u00FCfpunkte f\u00FCr Qualit\u00E4t", el: 'Σημείων Πρωτόκολλο Ελέγχου', en: 'Point Quality Inspection', ru: 'пунктов контроль качества', tr: 'Noktalı Kalite Kontrolü', bg: 'точков контрол на качеството', he: 'נקודות בדיקת איכות' }[lang as 'en' | 'el'] || 'Point Quality Inspection')}
                             </span>
                             <p className="mt-6 text-white/40 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
-                                {({ el: 'Κάθε ακίνητο υποβάλλεται στο αυστηρό πρωτόκολλο επιθεώρησής μας πριν από κάθε άφιξη επισκέπτη. Καμία λεπτομέρεια δεν είναι πολύ μικρή, κανένα πρότυπο πολύ υψηλό. Διασφαλίζουμε κριτικές 5 αστέρων, προλαμβάνοντας τα προβλήματα πριν καν εμφανιστούν.', en: 'Every property undergoes our rigorous inspection protocol before each guest arrival. No detail is too small. No standard too high.', ru: 'Каждый объект проходит наш строгий протокол проверки перед каждым приездом гостя. Нет слишком мелких деталей. Нет слишком высоких стандартов.', tr: 'Her mülk, her misafir gelişinden önce sıkı denetim protokolümüzden geçer. Hiçbir detay çok küçük değildir. Hiçbir standart çok yüksek değildir.', bg: 'Всеки имот преминава през нашия строг протокол за инспекция преди всяко пристигане на гост. Нито един детайл не е твърде малък. Нито един стандарт не е твърде висок.', he: 'כל נכס עובר את פרוטוקול הבדיקה הקפדני שלנו לפני כל הגעת אורח. שום פרט אינו קטן מדי. שום תקן אינו גבוה מדי.' }[lang as 'en' | 'el'] || 'Every property undergoes our rigorous inspection protocol before each guest arrival. No detail is too small. No standard too high.')}
+                                {({ de: "Vor jeder Anreise pr\u00FCfen wir jede Unterkunft nach einem festen Ablauf und achten dabei auf jedes Detail.", el: 'Κάθε ακίνητο υποβάλλεται στο αυστηρό πρωτόκολλο επιθεώρησής μας πριν από κάθε άφιξη επισκέπτη. Καμία λεπτομέρεια δεν είναι πολύ μικρή, κανένα πρότυπο πολύ υψηλό. Διασφαλίζουμε κριτικές 5 αστέρων, προλαμβάνοντας τα προβλήματα πριν καν εμφανιστούν.', en: 'Every property undergoes our rigorous inspection protocol before each guest arrival. No detail is too small. No standard too high.', ru: 'Каждый объект проходит наш строгий протокол проверки перед каждым приездом гостя. Нет слишком мелких деталей. Нет слишком высоких стандартов.', tr: 'Her mülk, her misafir gelişinden önce sıkı denetim protokolümüzden geçer. Hiçbir detay çok küçük değildir. Hiçbir standart çok yüksek değildir.', bg: 'Всеки имот преминава през нашия строг протокол за инспекция преди всяко пристигане на гост. Нито един детайл не е твърде малък. Нито един стандарт не е твърде висок.', he: 'כל נכס עובר את פרוטוקול הבדיקה הקפדני שלנו לפני כל הגעת אורח. שום פרט אינו קטן מדי. שום תקן אינו גבוה מדי.' }[lang as 'en' | 'el'] || 'Every property undergoes our rigorous inspection protocol before each guest arrival. No detail is too small. No standard too high.')}
                             </p>
                         </motion.div>
 
@@ -286,3 +286,4 @@ export default function QualityInspection({ lang = 'en' }: { lang?: Locale }) {
         </>
     );
 }
+

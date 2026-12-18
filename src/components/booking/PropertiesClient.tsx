@@ -168,7 +168,7 @@ export default function PropertiesClient({ lang, initialListings, dict, comparis
         return result;
     }, [listings, availableIds, hasSearched, filters]);
 
-    const headlineText: Record<Locale, string> = {
+    const headlineText: Record<Locale, string> = { de: "Ferienwohnungen in Thessaloniki",
         el: 'Διαμερίσματα στη Θεσσαλονίκη',
         en: 'Thessaloniki apartments',
         ru: 'Апартаменты в Салониках',
@@ -177,7 +177,7 @@ export default function PropertiesClient({ lang, initialListings, dict, comparis
         he: 'דירות בסלוניקי',
     };
 
-    const subtitleText: Record<Locale, string> = {
+    const subtitleText: Record<Locale, string> = { de: "W\u00E4hlen Sie Ihre Reisedaten, um verf\u00FCgbare Unterk\u00FCnfte zu sehen",
         el: 'Επιλέξτε ημερομηνίες για να δείτε τα διαθέσιμα ακίνητα',
         en: 'Select your dates to see available properties',
         ru: 'Выберите даты, чтобы увидеть доступные объекты',
@@ -186,7 +186,7 @@ export default function PropertiesClient({ lang, initialListings, dict, comparis
         he: 'בחרו תאריכים כדי לראות נכסים זמינים',
     };
 
-    const propertiesAvailable: Record<Locale, (n: number) => string> = {
+    const propertiesAvailable: Record<Locale, (n: number) => string> = { de: (n) => `${n} ${n === 1 ? "Unterkunft verfügbar" : "Unterkünfte verfügbar"}`,
         el: (n) => `${n} ${n === 1 ? 'ακίνητο διαθέσιμο' : 'ακίνητα διαθέσιμα'}`,
         en: (n) => `${n} propert${n === 1 ? 'y' : 'ies'} available`,
         ru: (n) => `${n} ${n === 1 ? 'объект доступен' : 'объектов доступно'}`,
@@ -195,7 +195,7 @@ export default function PropertiesClient({ lang, initialListings, dict, comparis
         he: (n) => `${n} ${n === 1 ? 'נכס זמין' : 'נכסים זמינים'}`,
     };
 
-    const propertiesCount: Record<Locale, (n: number) => string> = {
+    const propertiesCount: Record<Locale, (n: number) => string> = { de: (n) => `${n} ${n === 1 ? "Unterkunft" : "Unterkünfte"}`,
         el: (n) => `${n} ακίνητα`,
         en: (n) => `${n} properties`,
         ru: (n) => `${n} объектов`,
@@ -204,7 +204,7 @@ export default function PropertiesClient({ lang, initialListings, dict, comparis
         he: (n) => `${n} נכσים`,
     };
 
-    const noPropertiesTitle: Record<Locale, string> = {
+    const noPropertiesTitle: Record<Locale, string> = { de: "Keine Unterk\u00FCnfte verf\u00FCgbar",
         el: 'Δεν υπάρχουν διαθέσιμα ακίνητα',
         en: 'No properties available',
         ru: 'Нет доступных объектов',
@@ -213,7 +213,7 @@ export default function PropertiesClient({ lang, initialListings, dict, comparis
         he: 'אין נכסים זמינים',
     };
 
-    const noPropertiesSubtitle: Record<Locale, string> = {
+    const noPropertiesSubtitle: Record<Locale, string> = { de: "Versuchen Sie andere Reisedaten oder passen Sie Ihre Filter an.",
         el: 'Δοκιμάστε διαφορετικές ημερομηνίες ή αλλάξτε τα φίλτρα σας.',
         en: 'Try different dates or adjust your filters to see more results.',
         ru: 'Попробуйте другие даты или измените фильтры.',
@@ -222,7 +222,7 @@ export default function PropertiesClient({ lang, initialListings, dict, comparis
         he: 'נסו תאריכים אחרים או שנו את המסננים.',
     };
 
-    const mapToggleText: Record<Locale, { showMap: string; showList: string; map: string; list: string }> = {
+    const mapToggleText: Record<Locale, { showMap: string; showList: string; map: string; list: string }> = { de: { showMap: "Karte anzeigen", showList: "Liste anzeigen", map: "Karte", list: "Liste" },
         el: { showMap: 'Χάρτης', showList: 'Λίστα', map: 'Χάρτης', list: 'Λίστα' },
         en: { showMap: 'Show map', showList: 'Show list', map: 'Map', list: 'List' },
         ru: { showMap: 'Карта', showList: 'Список', map: 'Карта', list: 'Список' },
@@ -502,3 +502,4 @@ export default function PropertiesClient({ lang, initialListings, dict, comparis
         </>
     );
 }
+

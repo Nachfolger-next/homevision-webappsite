@@ -28,10 +28,10 @@ function getBedIcon(name: string) {
 // Hostaway lists beds, not room assignments. A sofa bed does not imply
 // another bedroom. Keep names for unrecognised inventory intact.
 const labels: Record<string, Record<Locale, string>> = {
-    'queen bed': { el: 'Κρεβάτι queen size', en: 'Queen bed', ru: 'Кровать queen-size', tr: 'Queen boy yatak', bg: 'Легло queen size', he: 'מיטת קווין' },
-    'double bed': { el: 'Διπλό κρεβάτι', en: 'Double bed', ru: 'Двуспальная кровать', tr: 'Çift kişilik yatak', bg: 'Двойно легло', he: 'מיטה זוגית' },
-    'single bed': { el: 'Μονό κρεβάτι', en: 'Single bed', ru: 'Односпальная кровать', tr: 'Tek kişilik yatak', bg: 'Единично легло', he: 'מיטת יחיד' },
-    'full sofa bed': { el: 'Καναπές κρεβάτι (full size)', en: 'Full sofa bed', ru: 'Раскладной диван (full size)', tr: 'Çekyat (full size)', bg: 'Разтегателен диван (full size)', he: 'ספה נפתחת בגודל מלא' },
+    'queen bed': { de: "Queensize-Bett", el: 'Κρεβάτι queen size', en: 'Queen bed', ru: 'Кровать queen-size', tr: 'Queen boy yatak', bg: 'Легло queen size', he: 'מיטת קווין' },
+    'double bed': { de: "Doppelbett", el: 'Διπλό κρεβάτι', en: 'Double bed', ru: 'Двуспальная кровать', tr: 'Çift kişilik yatak', bg: 'Двойно легло', he: 'מיטה זוגית' },
+    'single bed': { de: "Einzelbett", el: 'Μονό κρεβάτι', en: 'Single bed', ru: 'Односпальная кровать', tr: 'Tek kişilik yatak', bg: 'Единично легло', he: 'מיטת יחיד' },
+    'full sofa bed': { de: "Schlafsofa f\u00FCr zwei Personen", el: 'Καναπές κρεβάτι (full size)', en: 'Full sofa bed', ru: 'Раскладной диван (full size)', tr: 'Çekyat (full size)', bg: 'Разтегателен диван (full size)', he: 'ספה נפתחת בגודל מלא' },
 };
 
 export default function BedConfiguration({ bedTypes, dict, lang }: BedConfigurationProps) {
@@ -62,3 +62,4 @@ export default function BedConfiguration({ bedTypes, dict, lang }: BedConfigurat
         </section>
     );
 }
+

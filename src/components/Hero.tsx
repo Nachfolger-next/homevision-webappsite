@@ -8,8 +8,8 @@ import { Locale } from '@/i18n-config';
 import MagneticButton from '@/components/ui/MagneticButton';
 
 const content = {
-    headline: { el: 'Premium Φιλοξενία.\nΑνέμελη Ιδιοκτησία.', en: 'Your Property in Greece.\nManaged Like You\'re Next Door.', ru: 'Ваша Недвижимость в Греции.\nПод Управлением Как Будто Вы Рядом.', tr: 'Yunanistan\'daki Mülkünüz.\nYanınızdaymışız Gibi Yönetiliyor.', bg: 'Вашият Имот в Гърция.\nУправляван Сякаш Сте До Нас.', he: 'הנכס שלכם ביוון.\nמנוהל כאילו אתם ממש כאן.' },
-    subtitle: {
+    headline: { de: "Ihre Immobilie in Griechenland.\nBetreut, als w\u00E4ren Sie vor Ort.", el: 'Premium Φιλοξενία.\nΑνέμελη Ιδιοκτησία.', en: 'Your Property in Greece.\nManaged Like You\'re Next Door.', ru: 'Ваша Недвижимость в Греции.\nПод Управлением Как Будто Вы Рядом.', tr: 'Yunanistan\'daki Mülkünüz.\nYanınızdaymışız Gibi Yönetiliyor.', bg: 'Вашият Имот в Гърция.\nУправляван Сякаш Сте До Нас.', he: 'הנכס שלכם ביוון.\nמנוהל כאילו אתם ממש כאן.' },
+    subtitle: { de: "Ob Sie in London, Dubai oder New York wohnen, Sie erhalten die Einnahmen und wir k\u00FCmmern uns um alles vor Ort.",
         el: 'Εσείς απολαμβάνετε τα έσοδα, εμείς αναλαμβάνουμε όλα τα υπόλοιπα.',
         en: 'Whether you\'re in London, Dubai or New York — you earn the revenue, we handle everything on the ground.',
         ru: 'Где бы вы ни были — в Лондоне, Дубае или Нью-Йорке — вы получаете доход, мы берём всё на себя на месте.',
@@ -17,13 +17,13 @@ const content = {
         bg: 'Където и да сте — Лондон, Дубай или Ню Йорк — вие печелите, ние се грижим за всичко на място.',
         he: 'בין אם אתם בלונדון, דובאי או ניו יורק — אתם מרוויחים, אנחנו מטפלים בהכל בשטח.',
     },
-    cta: { el: 'Δωρεάν Εκτίμηση', en: 'Get a Free Assessment', ru: 'Бесплатная оценка', tr: 'Ücretsiz Değerlendirme', bg: 'Безплатна оценка', he: 'הערכה חינם' },
-    discover: { el: 'Δωρεάν Εκτίμηση', en: 'Free Revenue Estimate', ru: 'Бесплатная оценка дохода', tr: 'Ücretsiz Gelir Tahmini', bg: 'Безплатна оценка на приходите', he: 'הערכת הכנסות חינם' },
+    cta: { de: "Kostenlose Bewertung anfordern", el: 'Δωρεάν Εκτίμηση', en: 'Get a Free Assessment', ru: 'Бесплатная оценка', tr: 'Ücretsiz Değerlendirme', bg: 'Безплатна оценка', he: 'הערכה חינם' },
+    discover: { de: "Kostenlose Ertragsprognose", el: 'Δωρεάν Εκτίμηση', en: 'Free Revenue Estimate', ru: 'Бесплатная оценка дохода', tr: 'Ücretsiz Gelir Tahmini', bg: 'Безплатна оценка на приходите', he: 'הערכת הכנסות חינם' },
     locations: [
-        { label: { el: 'Θεσσαλονίκη', en: 'Thessaloniki', ru: 'Салоники', tr: 'Selanik', bg: 'Солун', he: 'סלוניקי' }, x: '12%', y: '25%', delay: 1.8 },
-        { label: { el: 'Χαλκιδική', en: 'Chalkidiki', ru: 'Халкидики', tr: 'Halkidiki', bg: 'Халкидики', he: 'חלקידיקי' }, x: '78%', y: '35%', delay: 2.1 },
-        { label: { el: 'Αθήνα', en: 'Athens', ru: 'Афины', tr: 'Atina', bg: 'Атина', he: 'אתונה' }, x: '20%', y: '72%', delay: 2.4 },
-        { label: { el: 'Νησιά', en: 'Islands', ru: 'Острова', tr: 'Adalar', bg: 'Острови', he: 'איים' }, x: '82%', y: '68%', delay: 2.7 },
+        { label: { de: "Thessaloniki", el: 'Θεσσαλονίκη', en: 'Thessaloniki', ru: 'Салоники', tr: 'Selanik', bg: 'Солун', he: 'סלוניקי' }, x: '12%', y: '25%', delay: 1.8 },
+        { label: { de: "Chalkidiki", el: 'Χαλκιδική', en: 'Chalkidiki', ru: 'Халкидики', tr: 'Halkidiki', bg: 'Халкидики', he: 'חלקידיקי' }, x: '78%', y: '35%', delay: 2.1 },
+        { label: { de: "Athen", el: 'Αθήνα', en: 'Athens', ru: 'Афины', tr: 'Atina', bg: 'Атина', he: 'אתונה' }, x: '20%', y: '72%', delay: 2.4 },
+        { label: { de: "Inseln", el: 'Νησιά', en: 'Islands', ru: 'Острова', tr: 'Adalar', bg: 'Острови', he: 'איים' }, x: '82%', y: '68%', delay: 2.7 },
     ],
 };
 
@@ -233,3 +233,4 @@ export default function Hero({ lang = 'en' }: { lang?: Locale }) {
         </section>
     );
 }
+

@@ -10,8 +10,8 @@ import Image from 'next/image';
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';
 
 const sectionLabels = {
-    title: { el: 'Επιλεγμένα Ακίνητα', en: 'Curated Portfolio', ru: 'Портфолио', tr: 'Seçilmiş Portföy', bg: 'Избрано портфолио', he: 'תיק עבודות נבחר' },
-    viewAll: { el: 'Δείτε όλα', en: 'View All', ru: 'Смотреть все', tr: 'Tümünü Görün', bg: 'Вижте всички', he: 'צפו בהכל' },
+    title: { de: "Ausgew\u00E4hlte Immobilien", el: 'Επιλεγμένα Ακίνητα', en: 'Curated Portfolio', ru: 'Портфолио', tr: 'Seçilmiş Portföy', bg: 'Избрано портфолио', he: 'תיק עבודות נבחר' },
+    viewAll: { de: "Alle ansehen", el: 'Δείτε όλα', en: 'View All', ru: 'Смотреть все', tr: 'Tümünü Görün', bg: 'Вижте всички', he: 'צפו בהכל' },
 };
 
 const PROPERTIES = [
@@ -118,3 +118,4 @@ export default function PortfolioHighlight({ lang }: { lang: Locale }) {
         </>
     );
 }
+
