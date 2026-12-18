@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { collection, collectionPath, twoBedrooms } from '@/lib/two-bedroom';
 import { listingCopy } from '@/lib/booking-copy';
 import { coverUrl } from '@/lib/stay-cover';
 import { pageMetadata } from '@/lib/seo';
@@ -37,5 +39,11 @@ export default async function PropertiesPage({
             i === 0 ? { ...photo, url: coverUrl(photo.url) } : photo),
     }));
 
-    return <PropertiesClient lang={lang as Locale} initialListings={cards} dict={dict} />;
+    const comparison = listings.some(twoBedrooms) ? (
+        <Link href={`/${lang}${collectionPath}`} prefetch={false}
+            className="text-sm underline underline-offset-4 text-[var(--color-accent-dark)]">
+            {collection[lang as Locale].link}
+        </Link>
+    ) : null;
+    return <PropertiesClient lang={lang as Locale} initialListings={cards} dict={dict} comparison={comparison} />;
 }

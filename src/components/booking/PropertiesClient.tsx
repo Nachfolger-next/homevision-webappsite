@@ -38,10 +38,11 @@ const PropertyMap = dynamic(() => import('@/components/booking/PropertyMap'), {
 interface PropertiesClientProps {
     lang: Locale;
     initialListings: PropertyListing[];
+    comparison?: React.ReactNode;
     dict: Dictionary;
 }
 
-export default function PropertiesClient({ lang, initialListings, dict }: PropertiesClientProps) {
+export default function PropertiesClient({ lang, initialListings, dict, comparison }: PropertiesClientProps) {
     const listings = initialListings;
     const [availableIds, setAvailableIds] = useState<number[] | null>(null);
     const [loading, setLoading] = useState(false);
@@ -417,6 +418,7 @@ export default function PropertiesClient({ lang, initialListings, dict }: Proper
 
                     {/* Results Count */}
                     <div className="container pt-4">
+                        {!hasSearched && comparison && <div className="mb-3">{comparison}</div>}
                         {hasSearched && !loading && (
                             <motion.p
                                 initial={{ opacity: 0 }}

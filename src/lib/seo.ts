@@ -88,12 +88,12 @@ const COPY: Record<PageKey, Record<Locale, Copy>> = {
         he: { title: 'ניהול נכסים דיגיטלי', description: 'ניהול מרחוק עם תמחור דינמי, תקשורת עם אורחים 24/7, ניהול הזמנות ודוחות ביצועים, בתשלום קבוע של €149 לנכס לחודש.' },
     },
     management: {
-        el: { title: 'Πλήρης Διαχείριση Ακινήτου', description: 'Ολοκληρωμένη διαχείριση βραχυχρόνιας μίσθωσης: καθαρισμός, επικοινωνία με επισκέπτες, δυναμική τιμολόγηση, συντήρηση και βελτιστοποίηση εσόδων. Εμείς αναλαμβάνουμε τα πάντα.' },
-        en: { title: 'Full Property Management in Greece', description: 'End-to-end short-term rental management: cleaning, guest communication, dynamic pricing, maintenance and revenue optimization. We handle everything.' },
-        ru: { title: 'Полное управление недвижимостью', description: 'Комплексное управление посуточной арендой: уборка, общение с гостями, динамические цены, обслуживание и рост доходов. Мы берём всё на себя.' },
-        tr: { title: 'Tam Mülk Yönetimi', description: 'Uçtan uca kısa dönem kiralama yönetimi: temizlik, misafir iletişimi, dinamik fiyatlandırma, bakım ve gelir optimizasyonu. Her şeyi biz hallederiz.' },
-        bg: { title: 'Пълно управление на имоти', description: 'Цялостно управление на краткосрочни наеми: почистване, комуникация с гости, динамични цени, поддръжка и повишаване на приходите.' },
-        he: { title: 'ניהול נכסים מלא', description: 'ניהול מקצה לקצה של השכרה לטווח קצר: ניקיון, תקשורת עם אורחים, תמחור דינמי, תחזוקה ושיפור הכנסות. אנחנו מטפלים בהכול.' },
+        el: { title: 'Διαχείριση Airbnb στη Θεσσαλονίκη', description: 'Αναλαμβάνουμε τις τιμές, τις κρατήσεις, την επικοινωνία με τους επισκέπτες και τον καθαρισμό του διαμερίσματός σας στη Θεσσαλονίκη.' },
+        en: { title: 'Airbnb management in Thessaloniki', description: 'We manage nightly rates, bookings, guest messages and cleaning for your short-term rental in Thessaloniki.' },
+        ru: { title: 'Управление арендой в Салониках', description: 'Мы управляем ценами и бронированиями, общаемся с гостями и организуем уборку вашей квартиры в Салониках.' },
+        tr: { title: 'Selanik’te Airbnb yönetimi', description: 'Selanik’te kısa dönem kiraladığınız dairenin fiyatlarını, rezervasyonlarını, misafir iletişimini ve temizliğini yönetiyoruz.' },
+        bg: { title: 'Управление на имоти в Солун', description: 'Поемаме цените, резервациите, общуването с гостите и почистването на вашия апартамент за краткосрочно отдаване в Солун.' },
+        he: { title: 'ניהול דירות נופש בסלוניקי', description: 'אנחנו מטפלים בתמחור הלילות, בהזמנות, בתקשורת עם האורחים ובניקיון הדירה שלכם להשכרה קצרת טווח בסלוניקי.' },
     },
     portfolio: {
         el: { title: 'Επιλεγμένα Ακίνητα', description: 'Δείτε τα ακίνητα βραχυχρόνιας μίσθωσης που διαχειρίζεται η Homevision στη Θεσσαλονίκη.' },
