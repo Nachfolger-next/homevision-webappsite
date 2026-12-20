@@ -75,16 +75,12 @@
   "revcalc.location.islands": "Yunan Adaları",
   "revcalc.location.coastal": "Kıyı Tatil Yöresi",
   "revcalc.location.unknown": "Yunanistan",
-  "servicebundles.title": "Bizimle Çalışmanın İki Yolu",
-  "servicebundles.subtitle": "Hedeflerinize uygun destek seviyesini seçin — tam yönetimden uzaktan gelir optimizasyonuna.",
+  "servicebundles.title": "Tam Yönetim",
+  "servicebundles.subtitle": "Selanik’te uçtan uca mülk yönetimi — misafir girişinden bakıma kadar.",
   "servicebundles.full.tab": "Tam Yönetim",
   "servicebundles.full.title": "Tam Yönetim",
   "servicebundles.full.desc": "Uçtan uca mülk yönetimi. Misafir girişinden bakıma kadar her şeyi biz hallediyoruz.",
   "servicebundles.full.cta": "Daha Fazla",
-  "servicebundles.digital.tab": "Dijital Yönetim",
-  "servicebundles.digital.title": "Dijital Yönetim",
-  "servicebundles.digital.desc": "Uzaktan gelir optimizasyonu. Fiyatlandırma, ilanlar ve misafir iletişimi bizde — mülk sizde.",
-  "servicebundles.digital.cta": "Daha Fazla",
   "transparency.label": "Sahip Paneli",
   "transparency.title": "Tam Şeffaflık",
   "transparency.subtitle": "Hostaway sahip portalımız ile varlığınız üzerinde tam kontrol sahibi olun.",
@@ -120,7 +116,6 @@
   "footer.services": "Hizmetler",
   "footer.owners": "Sahipler",
   "footer.fullManagement": "Tam Yönetim",
-  "footer.digitalManagement": "Dijital Yönetim",
   "footer.revenueCalculator": "Gelir Hesaplayıcı",
   "footer.contact": "İletişim",
   "footer.address": "Selanik, Yunanistan",
@@ -198,16 +193,6 @@
   "management.title": "Tam Yönetim",
   "management.subtitle": "Misafir iletişiminden temizliğe kadar her şeyi biz hallediyoruz — mülkünüz daha fazla kazanırken siz daha az yapın.",
   "management.cta": "Ücretsiz Değerlendirme",
-  "digital.title": "Dijital Yönetim. Yunanistan'ın Her Yerinde.",
-  "digital.subtitle": "Mülkünüz için profesyonel gelir yönetimi ve 7/24 iletişim.",
-  "digital.cta": "Gelirinizi Hesaplayın",
-  "digital.whyDigital": "Neden Dijital?",
-  "digital.readyToStart": "Başlamaya hazır mısınız?",
-  "digital.contactDesc": "Ücretsiz mülk değerlendirmesi için bugün bize ulaşın.",
-  "digital.contactUs": "Bize Ulaşın",
-  "digital.tag1": "Airbnb Superhost Skills",
-  "digital.tag2": "Booking.com Experts",
-  "digital.tag3": "VRBO Premier",
   "about.title": "Hikayemiz",
   "about.subtitle": "Konukseverliği sanata yükseltiyoruz",
   "about.philosophy": "Felsefe",
@@ -239,7 +224,7 @@
   "about.timeline.founded": "Kuruluş",
   "about.timeline.foundedDesc": "Selanik'in tarihi merkezinde tek bir mülkle başladık.",
   "about.timeline.growth": "Büyüme",
-  "about.timeline.growthDesc": "30+ mülke hızlı büyüme. Sahip portalı ve Dijital Yönetim hizmeti başlatıldı.",
+  "about.timeline.growthDesc": "30+ mülke hızlı büyüme. Sahip portalı başlatıldı.",
   "about.timeline.today": "Bugün",
   "about.timeline.todayDesc": "50+ yönetilen mülk, Selanik ve Yunan Adaları'nda faaliyet, 3.000+ misafir girişi.",
   "about.stat.properties": "Mülk",
@@ -360,7 +345,7 @@
   "booking.step4Confirmed": "Rezervasyon onaylandı — her şey hazır!",
   "services": {
     "title": "Hizmetlerimiz",
-    "subtitle": "Üç çalışma modeli, tek hedef: mülkünüzden en yüksek getiri.",
+    "subtitle": "Tam yönetim, tek hedef: mülkünüzden en yüksek getiri.",
     "steps": [
       {
         "num": "01",
@@ -395,46 +380,12 @@
           "Sahip Portalı Erişimi",
           "Doğrudan Rezervasyon Sitesi"
         ]
-      },
-      "digital": {
-        "label": "Dijital Yönetim",
-        "desc": "Misafir mesajlarından ve opersyonel stresten kurtulmak isteyen mülk sahipleri için.",
-        "features": [
-          "Rezervasyon Yönetimi",
-          "Dinamik Fiyatlandırma",
-          "7/24 Misafir İletişimi",
-          "İlan Oluşturma & SEO",
-          "Takvim Senkronizasyonu",
-          "Performans Raporları",
-          "Sahip Portalı Erişimi",
-          "Doğrudan Rezervasyon Sitesi"
-        ]
-      },
-      "compliance": {
-        "label": "Yalnızca Uyumluluk",
-        "desc": "Airbnb ve Booking.com ilanlarınızı kendiniz yönetirsiniz. Vergi dairesi işlerini biz hallederiz.",
-        "features": [
-          "Kısa Süreli Kiralama Siciline (AMA) kayıt",
-          "Her rezervasyon için AADE kısa süreli konaklama beyanı",
-          "İklim Krizi Dayanıklılık Ücreti (ΤΑΚΚ) hesaplama",
-          "myDATA üzerinden yasal makbuz ve faturalar",
-          "Misafir bilgilerinin toplanması",
-          "Kendi Airbnb ve Booking.com hesaplarınızla çalışır"
-        ]
       }
     },
     "faqs": [
       {
         "q": "Hizmetlerinizin ücreti nedir?",
-        "a": "Tam Yönetim gelirin %15'inden başlar; nihai oran mülkünüzün ücretsiz değerlendirmesinden sonra belirlenir. Dijital Yönetim, mülk başına aylık sabit €149'dur. Uyumluluk, Dijital Yönetim'e €19 eklenti olarak ya da tek başına mülk başına aylık €49 ve €49 tek seferlik kurulumla sunulur. Fiyatlara KDV dahil değildir."
-      },
-      {
-        "q": "Uyumluluk hizmeti neleri kapsar?",
-        "a": "Mülkünüzü Kısa Süreli Kiralama Siciline (AMA) kaydeder, her rezervasyon için AADE beyanını gönderir, İklim Krizi Dayanıklılık Ücretini (ΤΑΚΚ) hesaplar ve yasal makbuzları myDATA üzerinden düzenleriz. Airbnb ve Booking.com hesaplarınızı kendiniz yönetseniz bile çalışır. Vergi danışmanlığı yapmıyor, gelir vergisi veya KDV beyannamesi vermiyoruz; bunlar muhasebecinizde kalır."
-      },
-      {
-        "q": "Planlar arasında geçiş yapabilir miyim?",
-        "a": "Elbette. İstediğiniz zaman yükseltme veya düşürme yapabilirsiniz."
+        "a": "Tam Yönetim gelirin %15'inden başlar; nihai oran mülkünüzün ücretsiz değerlendirmesinden sonra belirlenir. Fiyatlara KDV dahil değildir."
       },
       {
         "q": "Ne kadar hızlı başlayabilirim?",
@@ -494,15 +445,8 @@
     "pricing": {
       "from": "başlangıç",
       "ofRevenue": "gelir üzerinden",
-      "perListing": "/ mülk / ay",
       "plusVat": "+ KDV",
-      "fullNote": "Nihai oran, ücretsiz mülk değerlendirmesinden sonra belirlenir.",
-      "digitalNote": "Sabit ücret. Gelir artışının tamamı sizde kalır.",
-      "complianceNote": "+ €49 tek seferlik kurulum (AMA kaydı ve bağlantı).",
-      "addonTitle": "Uyumluluk eklentisi",
-      "addonPrice": "+ €19 / mülk / ay",
-      "addonDesc": "AMA, AADE kısa süreli konaklama beyanları, İklim Krizi Dayanıklılık Ücreti (ΤΑΚΚ) ve makbuzları sizin için yönetiriz. Dijital Yönetim ile kullanılabilir.",
-      "recommendedAddon": "Önerilir"
+      "fullNote": "Nihai oran, ücretsiz mülk değerlendirmesinden sonra belirlenir."
     }
   },
   "property.whereYouWillSleep": "Nerede uyuyacaksınız",

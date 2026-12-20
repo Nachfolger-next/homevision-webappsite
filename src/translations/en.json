@@ -75,16 +75,12 @@
   "revcalc.location.islands": "Greek Islands",
   "revcalc.location.coastal": "Coastal Resort",
   "revcalc.location.unknown": "Greece",
-  "servicebundles.title": "Two Ways to Work With Us",
-  "servicebundles.subtitle": "Choose the level of support that fits your goals — from full-service management to remote revenue optimization.",
+  "servicebundles.title": "Full Management",
+  "servicebundles.subtitle": "End-to-end property management in Thessaloniki — from guest check-in to maintenance.",
   "servicebundles.full.tab": "Full Management",
   "servicebundles.full.title": "Full Management",
   "servicebundles.full.desc": "End-to-end property management. We handle everything — from guest check-in to maintenance.",
   "servicebundles.full.cta": "Learn More",
-  "servicebundles.digital.tab": "Digital Management",
-  "servicebundles.digital.title": "Digital Management",
-  "servicebundles.digital.desc": "Remote revenue optimization. We handle pricing, listings, and guest communication — you handle the property.",
-  "servicebundles.digital.cta": "Learn More",
   "transparency.label": "Owner Dashboard",
   "transparency.title": "Complete Transparency",
   "transparency.subtitle": "With our Hostaway owner portal, you maintain full control of your asset.",
@@ -120,7 +116,6 @@
   "footer.services": "Services",
   "footer.owners": "Owners",
   "footer.fullManagement": "Full Management",
-  "footer.digitalManagement": "Digital Management",
   "footer.revenueCalculator": "Revenue Calculator",
   "footer.contact": "Contact",
   "footer.address": "Thessaloniki, Greece",
@@ -198,16 +193,6 @@
   "management.title": "Full Management",
   "management.subtitle": "We take care of everything — from guest communication to housekeeping — so your property earns more while you do less.",
   "management.cta": "Get a Free Assessment",
-  "digital.title": "Digital Management. Anywhere in Greece.",
-  "digital.subtitle": "Professional revenue management and 24/7 communication for your property.",
-  "digital.cta": "Calculate Your Revenue",
-  "digital.whyDigital": "Why Digital?",
-  "digital.readyToStart": "Ready to start?",
-  "digital.contactDesc": "Contact us today for a free property assessment.",
-  "digital.contactUs": "Contact Us",
-  "digital.tag1": "Airbnb Superhost Skills",
-  "digital.tag2": "Booking.com Experts",
-  "digital.tag3": "VRBO Premier",
   "about.title": "Our Story",
   "about.subtitle": "Elevating hospitality to an art form",
   "about.philosophy": "Philosophy",
@@ -239,7 +224,7 @@
   "about.timeline.founded": "Founded",
   "about.timeline.foundedDesc": "Started with a single property in Thessaloniki's historic center, driven by a passion for premium hospitality.",
   "about.timeline.growth": "Growth",
-  "about.timeline.growthDesc": "Rapid growth to 30+ properties. Launched the owner portal and Digital Management service for remote property owners.",
+  "about.timeline.growthDesc": "Rapid growth to 30+ properties. Launched the owner portal.",
   "about.timeline.today": "Today",
   "about.timeline.todayDesc": "50+ properties managed, operating across Thessaloniki & the Greek Islands, with 3,000+ guest check-ins.",
   "about.stat.properties": "Properties",
@@ -362,7 +347,7 @@
   "booking.step4Confirmed": "Booking confirmed — you're all set!",
   "services": {
     "title": "Our Services",
-    "subtitle": "Three ways to work with us, one goal: maximizing your property's potential.",
+    "subtitle": "Full-service management, one goal: maximizing your property's potential.",
     "steps": [
       {
         "num": "01",
@@ -397,46 +382,12 @@
           "Owner Portal Access",
           "Direct Booking Website (0% commission)"
         ]
-      },
-      "digital": {
-        "label": "Digital Management",
-        "desc": "For owners who want to save time on guest messaging and stress-free operations.",
-        "features": [
-          "Booking Management",
-          "Dynamic Pricing",
-          "24/7 Guest Communication",
-          "Listing Creation & SEO",
-          "Calendar Sync",
-          "Performance Reports",
-          "Owner Portal Access",
-          "Direct Booking Website (0% commission)"
-        ]
-      },
-      "compliance": {
-        "label": "Compliance Only",
-        "desc": "You manage your own Airbnb and Booking.com listings. We handle the tax office.",
-        "features": [
-          "Registration in the Short-Term Rental Registry (AMA)",
-          "AADE short-term stay declaration for every booking",
-          "Climate Resilience Fee (ΤΑΚΚ) calculation",
-          "Legal receipts & invoices via myDATA",
-          "Guest data collection",
-          "Works with your own Airbnb & Booking.com accounts"
-        ]
       }
     },
     "faqs": [
       {
         "q": "How much do your services cost?",
-        "a": "Full Management starts at 15% of revenue; the final rate is set after a free assessment of your property. Digital Management is a flat €149 per listing per month. Compliance is a €19 add-on to Digital, or €49 per listing per month on its own plus a €49 one-time setup. All prices exclude VAT."
-      },
-      {
-        "q": "What does the compliance service include?",
-        "a": "We register your property in the Short-Term Rental Registry (AMA), submit the short-term stay declaration to AADE for every booking, calculate the Climate Resilience Fee (ΤΑΚΚ) and issue the legal receipts through myDATA. It works even if you manage your own Airbnb and Booking.com accounts. We do not provide tax advice or file your income tax or VAT returns; your accountant still handles those."
-      },
-      {
-        "q": "Can I switch between plans?",
-        "a": "Absolutely. You can upgrade or downgrade at any time with no penalties. We'll handle the transition seamlessly."
+        "a": "Full Management starts at 15% of revenue; the final rate is set after a free assessment of your property. All prices exclude VAT."
       },
       {
         "q": "How quickly can I get started?",
@@ -496,15 +447,8 @@
     "pricing": {
       "from": "from",
       "ofRevenue": "of revenue",
-      "perListing": "/ listing / month",
       "plusVat": "+ VAT",
-      "fullNote": "Final rate set after a free property assessment.",
-      "digitalNote": "Flat fee. You keep 100% of the upside.",
-      "complianceNote": "+ €49 one-time setup (AMA registration & connection).",
-      "addonTitle": "Compliance add-on",
-      "addonPrice": "+ €19 / listing / month",
-      "addonDesc": "We handle AMA, AADE short-term stay declarations, the Climate Resilience Fee (ΤΑΚΚ) and receipts for you. Available with Digital Management.",
-      "recommendedAddon": "Recommended"
+      "fullNote": "Final rate set after a free property assessment."
     }
   }
 }

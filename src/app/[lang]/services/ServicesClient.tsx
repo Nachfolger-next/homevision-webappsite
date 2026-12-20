@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CallToAction from '@/components/CallToAction';
 import RevenueCalculator from '@/components/RevenueCalculator';
+import RemotehostlyNote from '@/components/RemotehostlyNote';
 import Image from 'next/image';
 import { Locale } from '@/i18n-config';
 import { Dictionary } from '@/lib/get-dictionary';
@@ -190,37 +191,15 @@ export default function ServicesClient({ lang, dict }: { lang: Locale, dict: Dic
     const plansRaw = dict.services?.plans || {};
     const pr = (key: string, fallback: string) => t(dict, `services.pricing.${key}`, fallback);
     const vat = pr('plusVat', '+ VAT');
-    const services = {
-        full: {
-            label: plansRaw.full?.label || 'Full Management',
-            desc: plansRaw.full?.desc || 'The complete solution.',
-            from: pr('from', 'from'),
-            price: '15%',
-            unit: `${pr('ofRevenue', 'of revenue')} ${vat}`,
-            note: pr('fullNote', 'Final rate set after a free property assessment.'),
-            features: plansRaw.full?.features || [],
-            recommended: true,
-        },
-        digital: {
-            label: plansRaw.digital?.label || 'Digital Management',
-            desc: plansRaw.digital?.desc || 'For owners who want to save time.',
-            from: '',
-            price: '€149',
-            unit: `${pr('perListing', '/ listing / month')} ${vat}`,
-            note: pr('digitalNote', 'Flat fee. You keep 100% of the upside.'),
-            features: plansRaw.digital?.features || [],
-            recommended: false,
-        },
-        compliance: {
-            label: plansRaw.compliance?.label || 'Compliance Only',
-            desc: plansRaw.compliance?.desc || 'You manage your own listings. We handle the tax office.',
-            from: '',
-            price: '€49',
-            unit: `${pr('perListing', '/ listing / month')} ${vat}`,
-            note: pr('complianceNote', '+ €49 one-time setup.'),
-            features: plansRaw.compliance?.features || [],
-            recommended: false,
-        },
+    const fullPlan = {
+        label: plansRaw.full?.label || 'Full Management',
+        desc: plansRaw.full?.desc || 'The complete solution.',
+        from: pr('from', 'from'),
+        price: '15%',
+        unit: `${pr('ofRevenue', 'of revenue')} ${vat}`,
+        note: pr('fullNote', 'Final rate set after a free property assessment.'),
+        features: plansRaw.full?.features || [],
+        recommended: true,
     };
 
     const faqs = dict.services?.faqs || [];
@@ -322,33 +301,11 @@ export default function ServicesClient({ lang, dict }: { lang: Locale, dict: Dic
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                        {Object.entries(services).map(([key, plan]) => (
-                            <PricingCard key={key} plan={plan} recommended={plan.recommended} lang={lang} dict={dict} />
-                        ))}
+                    <div className="max-w-md mx-auto">
+                        <PricingCard plan={fullPlan} recommended={fullPlan.recommended} lang={lang} dict={dict} />
                     </div>
 
-                    {/* Compliance add-on for Digital Management */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="max-w-6xl mx-auto mt-6 bg-white rounded-2xl border border-[var(--color-neutral-200)] p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-4 md:gap-8"
-                    >
-                        <div className="flex-1">
-                            <div className="flex items-center gap-3 mb-2">
-                                <h3 className="text-xl font-serif tracking-[-0.02em]">{pr('addonTitle', 'Compliance add-on')}</h3>
-                                <span className="bg-[var(--color-accent)]/10 text-[var(--color-accent)] text-[9px] uppercase tracking-[0.2em] font-bold px-3 py-1 rounded-full">
-                                    {pr('recommendedAddon', 'Recommended')}
-                                </span>
-                            </div>
-                            <p className="text-sm text-[var(--color-neutral-600)] leading-relaxed">{pr('addonDesc', '')}</p>
-                        </div>
-                        <div className="md:text-right whitespace-nowrap">
-                            <span className="text-2xl font-serif text-[var(--color-accent)]">{pr('addonPrice', '+ €19 / listing / month')}</span>
-                            <span className="block text-xs text-[var(--color-neutral-500)]">{vat}</span>
-                        </div>
-                    </motion.div>
+                    <RemotehostlyNote lang={lang} className="max-w-2xl mx-auto mt-10 text-center" />
                     
                     {/* RISK REVERSAL BADGE */}
                     <motion.div 
