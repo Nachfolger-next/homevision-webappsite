@@ -61,7 +61,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
         {
             name: 'Andreas Patsis',
             role: { el: 'Ιδρυτής & CEO', en: 'Founder & CEO', ru: 'Основатель и CEO', tr: 'Kurucu & CEO', bg: 'Основател и CEO', he: 'מייסד ומנכ"ל' },
-            bio: { el: 'Πάνω από 10 χρόνια εμπειρίας στον κλάδο. Χαράσσει τη στρατηγική για να μετατρέψει το ακίνητό σας σε κορυφαία επιλογή.', en: 'Over a decade in Greek hospitality. He builds the strategy that turns your property into a market leader — and keeps you informed every step of the way.', ru: 'Более 10 лет в индустрии. Разрабатывает стратегию, превращающую вашу недвижимость в лидера рынка.', tr: '10 yılı aşkın sektör deneyimi. Mülkünüzü en iyi performans gösteren varlığa dönüştürmek için stratejiyi belirler.', bg: 'Над 10 години в индустрията. Изгражда стратегията, която превръща имота ви в топ избор.', he: 'למעלה מעשור בתעשייה. הוא בונה את האסטרטגיה שהופכת את הנכס שלכם לנכס מוביל.' },
+            bio: { el: 'Χαράσσει τη στρατηγική για να μετατρέψει το ακίνητό σας σε κορυφαία επιλογή.', en: 'He builds the strategy that turns your property into a market leader — and keeps you informed every step of the way.', ru: 'Разрабатывает стратегию, превращающую вашу недвижимость в лидера рынка.', tr: 'Mülkünüzü en iyi performans gösteren varlığa dönüştürmek için stratejiyi belirler.', bg: 'Изгражда стратегията, която превръща имота ви в топ избор.', he: 'הוא בונה את האסטרטגיה שהופכת את הנכס שלכם לנכס מוביל.' },
             img: '/Andreas_Patsis.webp',
         },
         {
@@ -81,11 +81,11 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
     const timeline = [
         { year: '2023', title: { el: 'Ίδρυση', en: 'Founded', ru: 'Основание', tr: 'Kuruluş', bg: 'Основаване', he: 'הקמה' }, desc: { el: 'Ξεκινήσαμε με ένα ακίνητο στο ιστορικό κέντρο της Θεσσαλονίκης.', en: "Started with a single property in Thessaloniki's historic center, driven by a passion for premium hospitality.", ru: 'Начали с одного объекта в историческом центре Салоников.', tr: 'Selanik\'in tarihi merkezinde tek bir mülkle başladık.', bg: 'Започнахме с един имот в историческия център на Солун.', he: 'התחלנו עם נכס אחד במרכז ההיסטורי של סלוניקי.' } },
         { year: '2024', title: { el: 'Ανάπτυξη', en: 'Growth', ru: 'Рост', tr: 'Büyüme', bg: 'Растеж', he: 'צמיחה' }, desc: { el: 'Ταχεία ανάπτυξη σε 30+ ακίνητα. Εκκίνηση πλατφόρμας ιδιοκτήτη.', en: 'Rapid growth to 30+ properties. Launched the owner portal.', ru: 'Быстрый рост до 30+ объектов. Запуск портала владельца.', tr: '30+ mülke hızlı büyüme. Sahip portalı başlatıldı.', bg: 'Бърз растеж до 30+ имота. Стартиране на портал за собственици.', he: 'צמיחה מהירה ל-30+ נכסים. השקת פורטל בעלים.' } },
-        { year: '2026', title: { el: 'Σήμερα', en: 'Today', ru: 'Сегодня', tr: 'Bugün', bg: 'Днес', he: 'היום' }, desc: { el: '50+ ακίνητα, Θεσσαλονίκη & Ελληνικά Νησιά, 3.000+ check-ins.', en: '50+ properties managed, operating across Thessaloniki & the Greek Islands, with 3,000+ guest check-ins.', ru: '50+ объектов в управлении, Салоники и Греческие острова, 3000+ заселений.', tr: '50+ yönetilen mülk, Selanik ve Yunan Adaları\'nda faaliyet, 3.000+ misafir girişi.', bg: '50+ управлявани имота, Солун и гръцките острови, 3 000+ настанявания.', he: '50+ נכסים מנוהלים, סלוניקי והאיים היווניים, 3,000+ כניסות אורחים.' } },
+        { year: '2026', title: { el: 'Σήμερα', en: 'Today', ru: 'Сегодня', tr: 'Bugün', bg: 'Днес', he: 'היום' }, desc: { el: '50+ ακίνητα σε διαχείριση από το 2023, Θεσσαλονίκη & Ελληνικά Νησιά, 3.000+ check-ins.', en: '50+ properties managed since 2023, operating across Thessaloniki & the Greek Islands, with 3,000+ guest check-ins.', ru: '50+ объектов в управлении с 2023 года, Салоники и Греческие острова, 3000+ заселений.', tr: '2023’ten beri 50+ mülk yönetimi, Selanik ve Yunan Adaları\'nda faaliyet, 3.000+ misafir girişi.', bg: '50+ имота в управление от 2023, Солун и гръцките острови, 3 000+ настанявания.', he: '50+ נכסים בניהול מאז 2023, סלוניקי והאיים היווניים, 3,000+ כניסות אורחים.' } },
     ];
 
     const statsLabels = {
-        properties: { el: 'Ακίνητα', en: 'Properties', ru: 'Объектов', tr: 'Mülk', bg: 'Имоти', he: 'נכסים' },
+        properties: { el: 'Ακίνητα από το 2023', en: 'Managed since 2023', ru: 'Объектов с 2023', tr: '2023’ten beri mülk', bg: 'Имоти от 2023', he: 'נכסים מאז 2023' },
         rating: { el: 'Βαθμολογία', en: 'Guest Rating', ru: 'Рейтинг', tr: 'Puan', bg: 'Рейтинг', he: 'דירוג' },
         checkins: { el: 'Check-ins', en: 'Check-ins', ru: 'Заселений', tr: 'Giriş', bg: 'Настанявания', he: 'כניסות' },
         support: { el: 'Υποστήριξη', en: 'Support', ru: 'Поддержка', tr: 'Destek', bg: 'Поддръжка', he: 'תמיכה' },
@@ -306,7 +306,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                         {[
                             { value: '50+', label: getLocalized(statsLabels.properties, lang) },
-                            { value: '4.9★', label: getLocalized(statsLabels.rating, lang) },
+                            { value: '4.8★', label: getLocalized(statsLabels.rating, lang) },
                             { value: '3,000+', label: getLocalized(statsLabels.checkins, lang) },
                             { value: '24/7', label: getLocalized(statsLabels.support, lang) },
                         ].map((stat, idx) => (

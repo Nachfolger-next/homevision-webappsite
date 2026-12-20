@@ -40,9 +40,9 @@ export default function JsonLd() {
         priceRange: '€€',
         aggregateRating: {
             '@type': 'AggregateRating',
-            ratingValue: '4.9',
+            ratingValue: '4.78',
             bestRating: '5',
-            ratingCount: '150',
+            ratingCount: '680',
         },
     };
 
