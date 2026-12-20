@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import CallToAction from '@/components/CallToAction';
 import RevenueCalculator from '@/components/RevenueCalculator';
 import RemotehostlyNote from '@/components/RemotehostlyNote';
+import RemotehostlyCard from '@/components/RemotehostlyCard';
 import Image from 'next/image';
 import { Locale } from '@/i18n-config';
 import { Dictionary } from '@/lib/get-dictionary';
@@ -301,11 +302,12 @@ export default function ServicesClient({ lang, dict }: { lang: Locale, dict: Dic
                         </p>
                     </div>
 
-                    <div className="max-w-md mx-auto">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto items-stretch">
                         <PricingCard plan={fullPlan} recommended={fullPlan.recommended} lang={lang} dict={dict} />
+                        <RemotehostlyCard lang={lang} />
                     </div>
 
-                    <RemotehostlyNote lang={lang} className="max-w-2xl mx-auto mt-10 text-center" />
+                    <RemotehostlyNote lang={lang} className="max-w-3xl mx-auto mt-10" />
                     
                     {/* RISK REVERSAL BADGE */}
                     <motion.div 

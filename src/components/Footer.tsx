@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Locale } from '@/i18n-config';
+import { remotehostlyHref } from '@/components/RemotehostlyNote';
 
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';
 
@@ -61,6 +62,7 @@ export default function Footer({ lang = 'en' as Locale }: { lang?: Locale }) {
                         <span className="text-[10px] uppercase tracking-[0.2em] text-white/25 font-medium mb-4 block">{getLocalized(labels.owners, lang)}</span>
                         <ul className="space-y-3">
                             <li><Link href={`/${lang}/management`} className="text-sm hover:text-white transition-colors">{getLocalized(labels.fullManagement, lang)}</Link></li>
+                            <li><a href={remotehostlyHref(lang)} className="text-sm hover:text-white transition-colors">Remotehostly</a></li>
                             <li><Link href={`/${lang}#calculator`} className="text-sm hover:text-white transition-colors">{getLocalized(labels.revenueCalculator, lang)}</Link></li>
                         </ul>
                     </div>

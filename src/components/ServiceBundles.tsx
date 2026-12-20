@@ -106,7 +106,7 @@ export default function ServiceBundles({ lang }: { lang: Locale }) {
                     </motion.div>
                 </div>
 
-                <RemotehostlyNote lang={lang} className="mt-12 max-w-2xl" />
+                <RemotehostlyNote lang={lang} className="mt-12 max-w-3xl" />
             </div>
         </section>
     );
