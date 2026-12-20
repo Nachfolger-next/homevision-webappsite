@@ -146,7 +146,7 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
                     <div className="mt-8 flex justify-center flex-wrap gap-6 text-[var(--color-accent-dark)] underline underline-offset-4">
                         <Link href={`/${lang}/services`}>{content.intro.fees[lang]}</Link>
                     </div>
-                    <RemotehostlyNote lang={lang} className="mt-6" />
+                    <RemotehostlyNote lang={lang} className="mt-6 text-left" />
                 </div>
             </section>
 
