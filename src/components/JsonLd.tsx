@@ -38,12 +38,6 @@ export default function JsonLd() {
             closes: '18:00',
         },
         priceRange: '€€',
-        aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.78',
-            bestRating: '5',
-            ratingCount: '680',
-        },
     };
 
     return (
