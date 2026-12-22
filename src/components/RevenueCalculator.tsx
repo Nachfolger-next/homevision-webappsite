@@ -572,7 +572,8 @@ function StepReveal({
                 return;
             }
 
-            trackEvent('lead_submit', 'Calculator', 'Revenue Estimate Unlocked', revenue.min);
+            trackEvent('lead_submit', 'Calculator', 'Revenue Estimate Unlocked');
+            if (wantsAnalysis) trackEvent('owner_lead_submit', 'owner', 'revenue_calculator');
         } catch (err) {
             console.error('Failed to send lead:', err);
             setSubmitError(true);

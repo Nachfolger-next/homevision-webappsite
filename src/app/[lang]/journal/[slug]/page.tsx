@@ -10,6 +10,7 @@ import { ArrowLeft } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import Mermaid from '@/components/Mermaid';
+import RentalComparison from '@/components/RentalComparison';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale; slug: string }> }): Promise<Metadata> {
     const { lang, slug } = await params;
@@ -171,6 +172,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
                             {article.content}
                         </ReactMarkdown>
                     </div>
+                    {lang === 'el' && slug === 'short-term-vs-long-term-rentals' && <RentalComparison />}
                 </div>
             </article>
 

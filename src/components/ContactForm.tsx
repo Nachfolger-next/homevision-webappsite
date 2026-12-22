@@ -18,25 +18,27 @@ const labels = {
     placeholderMsg: { de: "Erz\u00E4hlen Sie uns von Ihrer Immobilie \u2026", el: 'Πείτε μας για το ακίνητό σας...', en: 'Tell us about your property...', ru: 'Расскажите о вашем объекте...', tr: 'Mülkünüz hakkında bilgi verin...', bg: 'Разкажете за имота си...', he: 'ספרו לנו על הנכס שלכם...' },
 };
 
-export default function ContactForm({ lang }: { lang: string }) {
+export default function ContactForm({ lang, intent = 'general' }: { lang: string; intent?: 'general' | 'owner' }) {
+    const isOwner = intent === 'owner';
     const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
     const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!formData.name || !formData.email) return;
+        if (!formData.name.trim() || !formData.email.trim() || status === 'sending') return;
 
         setStatus('sending');
         try {
             const res = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData),
+                body: JSON.stringify({ ...formData, intent }),
             });
 
             const payload = await res.json().catch(() => null) as { success?: boolean } | null;
             if (res.ok && payload?.success === true) {
-                trackEvent('contact_submit', 'Form', 'Contact Page Form');
+                trackEvent('contact_submit', 'Form', isOwner ? 'Owner Assessment Form' : 'Contact Page Form');
+                if (isOwner) trackEvent('owner_lead_submit', 'owner', 'management_form');
                 setStatus('sent');
                 setFormData({ name: '', email: '', phone: '', message: '' });
             } else {
@@ -123,7 +125,7 @@ export default function ContactForm({ lang }: { lang: string }) {
                         value={formData.message}
                         onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
                         className="w-full border-b border-[var(--color-neutral-200)] py-3 text-base focus:border-[var(--color-accent)] outline-none transition-colors resize-none bg-transparent"
-                        placeholder={getLocalized(labels.placeholderMsg, lang)}
+                        placeholder={isOwner && lang === 'el' ? 'Περιοχή, τ.μ., υπνοδωμάτια και αν φιλοξενείτε ήδη επισκέπτες…' : getLocalized(labels.placeholderMsg, lang)}
                     ></textarea>
                 </div>
                 <button
@@ -134,7 +136,7 @@ export default function ContactForm({ lang }: { lang: string }) {
                 >
                     {status === 'sending'
                         ? getLocalized(labels.sending, lang)
-                        : getLocalized(labels.send, lang)}
+                        : isOwner && lang === 'el' ? 'Ζητήστε δωρεάν αξιολόγηση' : getLocalized(labels.send, lang)}
                 </button>
                 {status === 'error' && (
                     <div className="text-sm text-red-600 text-center space-y-2" role="alert">
