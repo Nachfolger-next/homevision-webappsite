@@ -8,6 +8,7 @@ const contactSchema = z.object({
     email: z.string().email('Invalid email address'),
     phone: z.string().max(50).optional(),
     message: z.string().max(2000).optional(),
+    intent: z.enum(['general', 'owner']).default('general'),
 });
 
 
@@ -38,7 +39,8 @@ export async function POST(request: Request) {
 
         // Validate input
         const validatedData = contactSchema.parse(body);
-        const { name, email, phone, message } = validatedData;
+        const { name, email, phone, message, intent } = validatedData;
+        const isOwner = intent === 'owner';
 
         const notificationEmail = process.env.LEAD_NOTIFICATION_EMAIL || 'info@homevision.gr';
 
@@ -51,7 +53,7 @@ export async function POST(request: Request) {
         const html = `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto;">
                 <div style="background: #447d9c; color: white; padding: 24px 32px; border-radius: 12px 12px 0 0;">
-                    <h1 style="margin: 0; font-size: 20px; font-weight: 600;">📬 New Contact Form Submission</h1>
+                    <h1 style="margin: 0; font-size: 20px; font-weight: 600;">${isOwner ? 'New Property Owner Assessment Request' : 'New Contact Form Submission'}</h1>
                 </div>
                 <div style="background: #f9f9f9; padding: 32px; border-radius: 0 0 12px 12px;">
                     <table style="width: 100%; border-collapse: collapse;">
@@ -85,7 +87,7 @@ export async function POST(request: Request) {
         const { error } = await resend.emails.send({
             from: 'Homevision Contact <leads@send.homevision.gr>',
             to: notificationEmail,
-            subject: `Contact Form: ${safeName}`,
+            subject: `${isOwner ? 'Owner Assessment' : 'Contact Form'}: ${safeName}`,
             html,
             replyTo: safeEmail,
         });

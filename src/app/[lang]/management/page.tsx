@@ -10,6 +10,7 @@ import { ArrowRight } from 'lucide-react';
 import VideoBackground from '@/components/VideoBackground';
 import QualityInspection from '@/components/QualityInspection';
 import RemotehostlyNote from '@/components/RemotehostlyNote';
+import ContactForm from '@/components/ContactForm';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
@@ -122,7 +123,7 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
                     </p>
                     {/* Editorial text-link CTA — preserves cinematic mood */}
                     <Link
-                        href={`/${lang}/contact`}
+                        href={lang === 'el' ? '#owner-assessment' : `/${lang}/contact`}
                         className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/80 font-medium border-b border-white/30 pb-1 hover:text-white hover:border-white transition-all duration-300"
                     >
                         {({ de: "Kostenlose Bewertung anfordern", el: 'Δωρεάν Αξιολόγηση', en: 'Get a Free Assessment', ru: 'Бесплатная оценка', tr: 'Ücretsiz Değerlendirme', bg: 'Безплатна оценка', he: 'הערכה חינם' }[lang] || 'Get a Free Assessment')}
@@ -144,7 +145,7 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
                         {getLocalized(content.intro.text, lang)}
                     </p>
                     <div className="mt-8 flex justify-center flex-wrap gap-6 text-[var(--color-accent-dark)] underline underline-offset-4">
-                        <Link href={`/${lang}/services`}>{content.intro.fees[lang]}</Link>
+                        <Link href={`/${lang}/services`}>{lang === 'el' ? 'Κόστος διαχείρισης και προμήθεια Airbnb' : content.intro.fees[lang]}</Link>
                     </div>
                     <RemotehostlyNote lang={lang} className="mt-6 text-left" />
                 </div>
@@ -185,6 +186,56 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
                     </div>
                 </div>
             </section>
+
+            {lang === 'el' && (
+                <>
+                    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Service',
+                        '@id': 'https://www.homevision.gr/el/management#service',
+                        name: 'Διαχείριση Airbnb και βραχυχρόνιας μίσθωσης στη Θεσσαλονίκη',
+                        serviceType: 'Διαχείριση ακινήτων βραχυχρόνιας μίσθωσης',
+                        url: 'https://www.homevision.gr/el/management',
+                        provider: { '@id': 'https://www.homevision.gr' },
+                        areaServed: { '@type': 'City', name: 'Θεσσαλονίκη' },
+                        description: 'Διαχείριση κρατήσεων, δυναμική τιμολόγηση, επικοινωνία επισκεπτών και συντονισμός καθαρισμού και ιματισμού.',
+                    }) }} />
+                    <section className="container py-16 md:py-24">
+                        <div className="max-w-3xl mb-10">
+                            <h2 className="font-serif text-3xl md:text-5xl mb-5">Έχετε ακίνητο στη Θεσσαλονίκη;</h2>
+                            <p className="text-[var(--color-neutral-600)] leading-relaxed">Η Homevision αναλαμβάνει τη διαχείριση διαμερισμάτων βραχυχρόνιας μίσθωσης στη Θεσσαλονίκη. Είτε ξεκινάτε τώρα είτε έχετε ήδη αγγελία στο Airbnb ή στην Booking.com, αξιολογούμε το ακίνητο και τις ανάγκες του πριν προτείνουμε συνεργασία.</p>
+                        </div>
+                        <div className="grid gap-6 md:grid-cols-3">
+                            {[
+                                { title: 'Ακίνητο που δεν έχει φιλοξενήσει ακόμη', text: 'Εξετάζουμε περιοχή, κατάσταση, υπνοδωμάτια, παροχές και δυνατότητα πρόσβασης. Συζητάμε τις προετοιμασίες που απαιτούνται πριν μπει στην αγορά.' },
+                                { title: 'Airbnb που λειτουργεί ήδη', text: 'Συγκρίνουμε την υπάρχουσα απόδοση, τις τιμές και τα λειτουργικά έξοδα. Στόχος είναι να αποφασίσουμε αν μια αλλαγή διαχείρισης συμφέρει πραγματικά.' },
+                                { title: 'Ιδιοκτήτης που μένει μακριά', text: 'Συντονίζουμε κρατήσεις, επισκέπτες και την καθημερινή λειτουργία του ακινήτου. Συμφωνούμε εκ των προτέρων πώς εγκρίνονται έξοδα και πώς ενημερώνεστε.' },
+                            ].map(item => (
+                                <div key={item.title} className="rounded-2xl border border-[var(--color-neutral-200)] bg-white p-6">
+                                    <h3 className="font-serif text-2xl mb-3">{item.title}</h3>
+                                    <p className="text-sm leading-relaxed text-[var(--color-neutral-600)]">{item.text}</p>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="mt-8 space-y-3">
+                            <p><Link className="text-[var(--color-accent-dark)] underline underline-offset-4" href="/el/services">Τι περιλαμβάνει η διαχείριση Airbnb και πώς υπολογίζεται η προμήθεια;</Link></p>
+                            <p><Link className="text-[var(--color-accent-dark)] underline underline-offset-4" href="/el/journal/short-term-vs-long-term-rentals">Airbnb ή μακροχρόνια μίσθωση; Συγκρίνετε τα έσοδα και τα έξοδα.</Link></p>
+                            <p><Link className="text-[var(--color-accent-dark)] underline underline-offset-4" href="/el/portfolio">Δείτε ακίνητα που διαχειριζόμαστε.</Link></p>
+                        </div>
+                    </section>
+                    <section id="owner-assessment" className="scroll-mt-24 bg-[var(--color-neutral-100)] py-16 md:py-24">
+                        <div className="container grid gap-10 md:grid-cols-2 items-start">
+                            <div>
+                                <h2 className="font-serif text-3xl md:text-5xl mb-5">Δωρεάν αξιολόγηση για το ακίνητό σας</h2>
+                                <p className="leading-relaxed text-[var(--color-neutral-600)] mb-5">Πείτε μας σε ποια περιοχή βρίσκεται, τι παροχές έχει και αν διαθέτει ήδη αγγελία. Θα συζητήσουμε τις επιλογές διαχείρισης, τα πιθανά έσοδα και τα έξοδα, χωρίς δέσμευση.</p>
+                                <p className="text-sm text-[var(--color-neutral-500)]">Δεν υποσχόμαστε συγκεκριμένη πληρότητα ή εισόδημα. Η εκτίμηση εξαρτάται από τα χαρακτηριστικά του ακινήτου, την αγορά και τη συμφωνία συνεργασίας.</p>
+                                <p className="mt-6"><Link href="/el#calculator" className="text-[var(--color-accent-dark)] underline underline-offset-4">Υπολογίστε πρώτα ενδεικτικά τα έσοδά σας</Link></p>
+                            </div>
+                            <ContactForm lang="el" intent="owner" />
+                        </div>
+                    </section>
+                </>
+            )}
 
             {/* The Homevision Standard — Cinematic 50-Point Inspection */}
             <QualityInspection lang={lang} />

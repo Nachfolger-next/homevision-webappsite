@@ -10,6 +10,7 @@ import RevenueCalculator from '@/components/RevenueCalculator';
 import RemotehostlyNote from '@/components/RemotehostlyNote';
 import RemotehostlyCard from '@/components/RemotehostlyCard';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Locale } from '@/i18n-config';
 import { Dictionary } from '@/lib/get-dictionary';
 
@@ -226,7 +227,7 @@ export default function ServicesClient({ lang, dict }: { lang: Locale, dict: Dic
                             transition={{ duration: 0.8 }}
                             className="text-5xl md:text-8xl font-serif mb-6 tracking-[-0.03em] leading-[1.1] md:leading-[0.95]"
                         >
-                            {t(dict, 'services.title', 'Our Services')}
+                            {lang === 'el' ? 'Κόστος και υπηρεσίες διαχείρισης Airbnb' : t(dict, 'services.title', 'Our Services')}
                         </motion.h1>
                         <motion.p 
                             initial={{ opacity: 0, y: 20 }}
@@ -308,6 +309,24 @@ export default function ServicesClient({ lang, dict }: { lang: Locale, dict: Dic
                     </div>
 
                     <RemotehostlyNote lang={lang} className="max-w-3xl mx-auto mt-10" />
+                    {lang === 'el' && (
+                        <section className="max-w-3xl mx-auto mt-12 rounded-2xl border border-[var(--color-neutral-200)] bg-white p-6 md:p-8">
+                            <h2 className="font-serif text-2xl md:text-3xl mb-4">Πώς υπολογίζεται το κόστος διαχείρισης Airbnb;</h2>
+                            <p className="leading-relaxed text-[var(--color-neutral-600)] mb-4">Η αμοιβή πλήρους διαχείρισης υπολογίζεται ως ποσοστό επί της συμφωνημένης βάσης εσόδων. Το τελικό ποσοστό και η βάση υπολογισμού καθορίζονται μετά την αξιολόγηση του ακινήτου. Ο ΦΠΑ της αμοιβής δεν περιλαμβάνεται στο αναγραφόμενο ποσοστό.</p>
+                            <h3 className="font-serif text-xl mb-2">Τι να συνυπολογίσετε</h3>
+                            <ul className="list-disc pl-5 text-sm md:text-base space-y-2 text-[var(--color-neutral-600)]">
+                                <li>Προμήθειες πλατφορμών και τυχόν χρεώσεις πληρωμών.</li>
+                                <li>Καθαρισμός και ιματισμός, με σαφή διάκριση όσων χρεώνονται στον επισκέπτη.</li>
+                                <li>Λογαριασμοί, αναλώσιμα, ασφάλιση, συντήρηση και έκτακτες επισκευές.</li>
+                                <li>Η αμοιβή διαχείρισης μαζί με τον αναλογούντα ΦΠΑ, όπως ορίζει η προσφορά.</li>
+                            </ul>
+                            <p className="mt-5 text-[var(--color-neutral-600)] leading-relaxed">Ζητήστε γραπτή προσφορά και συγκρίνετε το ποσό που μένει σε εσάς, όχι μόνο το ποσοστό προμήθειας.</p>
+                            <div className="mt-5 space-y-3">
+                                <p><Link href="/el/management#owner-assessment" className="text-[var(--color-accent-dark)] font-medium underline underline-offset-4">Ζητήστε εξατομικευμένη προσφορά διαχείρισης</Link></p>
+                                <p><Link href="/el/journal/short-term-vs-long-term-rentals" className="text-[var(--color-accent-dark)] underline underline-offset-4">Υπολογίστε αν σας συμφέρει βραχυχρόνια ή μακροχρόνια μίσθωση</Link></p>
+                            </div>
+                        </section>
+                    )}
                     
                     {/* RISK REVERSAL BADGE */}
                     <motion.div 

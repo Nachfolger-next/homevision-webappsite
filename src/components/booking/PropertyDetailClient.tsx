@@ -290,8 +290,9 @@ export default function PropertyDetailClient({
             });
             const data = await res.json();
 
-            if (data.success) {
+            if (res.ok && data.success === true) {
                 trackEvent('generate_lead', 'booking', String(property.id));
+                trackEvent('booking_request_submit', 'booking', String(property.id));
                 setBookingSuccess(true);
                 setConfirmationId(data.data.reservationId);
             }

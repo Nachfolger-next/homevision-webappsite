@@ -89,11 +89,18 @@ export default function GoogleAnalytics() {
 // Helper to track custom events
 export function trackEvent(action: string, category: string, label?: string, value?: number) {
     if (typeof window === 'undefined') return;
-    const gtag = (window as Window & { gtag?: Gtag }).gtag;
-    if (!gtag) return;
-    gtag('event', action, {
-        event_category: category,
-        event_label: label,
-        value: value,
-    });
+    // Analytics must not interfere with the success of a business action.
+    // Re-check the saved consent for every event, not only on page load.
+    try {
+        if (!consentSnapshot()) return;
+        const gtag = (window as Window & { gtag?: Gtag }).gtag;
+        if (!gtag) return;
+        gtag('event', action, {
+            event_category: category,
+            event_label: label,
+            ...(value !== undefined ? { value } : {}),
+        });
+    } catch {
+        // A blocked analytics script/storage must never break the form.
+    }
 }
