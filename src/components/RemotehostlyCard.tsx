@@ -11,6 +11,20 @@ const copy: Record<string, {
     features: string[];
     cta: string;
 }> = {
+    de: {
+        badge: 'Partnermarke',
+        title: 'Digitale Verwaltung durch Remotehostly',
+        from: 'ab',
+        price: '€129',
+        unit: '/ Unterkunft / Monat inkl. MwSt.',
+        features: [
+            'Gästekommunikation',
+            'Preise und Kalender',
+            'Buchungen und Bewertungen',
+            'Sie organisieren die Reinigung vor Ort, überall in Griechenland',
+        ],
+        cta: 'Zu Remotehostly',
+    },
     el: {
         badge: 'Συνεργαζόμενο brand',
         title: 'Ψηφιακή διαχείριση από Remotehostly',

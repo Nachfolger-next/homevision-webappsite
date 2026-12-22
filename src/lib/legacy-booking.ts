@@ -5,7 +5,7 @@ import { publishedSlug } from './booking-copy';
 // Only URLs verified as "Property Not Found" and missing from the catalog on 2026-12-18.
 // Leave unrecognized IDs to the normal Hostaway resolver. Remove an ID if reactivated.
 const retired = new Set([435161, 257825, 349175, 328211, 226995, 454982, 359720, 378435, 359722, 359724]);
-const messages: Record<Locale, [string, string]> = {
+const messages: Record<Locale, [string, string]> = { de: ["Diese Unterkunft ist nicht mehr verf\u00FCgbar.", "Verf\u00FCgbare Unterk\u00FCnfte ansehen"],
     el: ['Το κατάλυμα δεν είναι πλέον διαθέσιμο.', 'Δείτε τα διαθέσιμα καταλύματα'],
     en: ['This property is no longer available.', 'Browse available stays'],
     ru: ['Этот объект больше недоступен.', 'Посмотреть варианты размещения'],
@@ -54,3 +54,4 @@ export function legacyBookingResponse(request: NextRequest, defaultLocale: () =>
     if (!prefix) response.headers.set('Vary', 'Accept-Language');
     return response;
 }
+

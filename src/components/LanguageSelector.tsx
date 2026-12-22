@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Globe } from 'lucide-react';
 import { type Locale, i18n } from '@/i18n-config';
 
-const localeConfig: Record<string, { flag: string; label: string }> = {
+const localeConfig: Record<string, { flag: string; label: string }> = { de: { flag: "\uD83C\uDDE9\uD83C\uDDEA", label: "Deutsch" },
     el: { flag: '🇬🇷', label: 'Ελληνικά' },
     en: { flag: '🇬🇧', label: 'English' },
     ru: { flag: '🇷🇺', label: 'Русский' },
@@ -36,7 +36,7 @@ export default function LanguageSelector({ lang }: { lang: Locale }) {
         // Replace current locale prefix with new one
         const segments = pathname.split('/');
         segments[1] = newLocale;
-        router.push(segments.join('/'));
+        router.push(segments.join('/') + window.location.search);
         setOpen(false);
     };
 
@@ -47,7 +47,7 @@ export default function LanguageSelector({ lang }: { lang: Locale }) {
             <button
                 onClick={() => setOpen(!open)}
                 className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors hover:bg-white/10 cursor-pointer"
-                aria-label="Select language"
+                aria-label={lang === 'de' ? 'Sprache wählen' : 'Select language'}
                 aria-expanded={open}
                 aria-haspopup="true"
             >
@@ -91,3 +91,4 @@ export default function LanguageSelector({ lang }: { lang: Locale }) {
         </div>
     );
 }
+

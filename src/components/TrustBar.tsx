@@ -8,15 +8,15 @@ import { Locale } from '@/i18n-config';
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';
 
 const statsContent = [
-    { value: 50, suffix: '+', label: { el: 'Ακίνητα από το 2023', en: 'Managed since 2023', ru: 'Объектов с 2023', tr: '2023’ten beri mülk', bg: 'Имоти от 2023', he: 'נכסים מאז 2023' } },
-    { value: 4.8, suffix: '★', label: { el: 'Βαθμολογία', en: 'Guest Rating', ru: 'Рейтинг', tr: 'Misafir Puanı', bg: 'Рейтинг', he: 'דירוג אורחים' }, isDecimal: true, highlight: true },
-    { value: 3000, suffix: '+', label: { el: 'Check-ins', en: 'Guest Check-ins', ru: 'Заездов', tr: 'Check-in', bg: 'Настанявания', he: 'צ\'ק-אין' }, highlight: true },
-    { value: 95, suffix: '%', label: { el: 'Πληρότητα', en: 'Occupancy Rate', ru: 'Заполняемость', tr: 'Doluluk Oranı', bg: 'Заетост', he: 'שיעור תפוסה' } },
+    { value: 50, suffix: '+', label: { de: "Betreut seit 2023", el: 'Ακίνητα από το 2023', en: 'Managed since 2023', ru: 'Объектов с 2023', tr: '2023’ten beri mülk', bg: 'Имоти от 2023', he: 'נכסים מאז 2023' } },
+    { value: 4.8, suffix: '★', label: { de: "G\u00E4stebewertung", el: 'Βαθμολογία', en: 'Guest Rating', ru: 'Рейтинг', tr: 'Misafir Puanı', bg: 'Рейтинг', he: 'דירוג אורחים' }, isDecimal: true, highlight: true },
+    { value: 3000, suffix: '+', label: { de: "G\u00E4steank\u00FCnfte", el: 'Check-ins', en: 'Guest Check-ins', ru: 'Заездов', tr: 'Check-in', bg: 'Настанявания', he: 'צ\'ק-אין' }, highlight: true },
+    { value: 95, suffix: '%', label: { de: "Auslastung", el: 'Πληρότητα', en: 'Occupancy Rate', ru: 'Заполняемость', tr: 'Doluluk Oranı', bg: 'Заетост', he: 'שיעור תפוסה' } },
 ];
 
 const sectionLabels = {
-    poweredBy: { el: 'Τεχνολογία', en: 'Powered by', ru: 'Технологии', tr: 'Destekleyen', bg: 'Технология', he: 'מופעל על ידי' },
-    listedOn: { el: 'Καταχωρημένοι σε', en: 'Listed on', ru: 'Размещены на', tr: 'Listelenen', bg: 'Регистрирани в', he: 'רשום ב' },
+    poweredBy: { de: "Technologie von", el: 'Τεχνολογία', en: 'Powered by', ru: 'Технологии', tr: 'Destekleyen', bg: 'Технология', he: 'מופעל על ידי' },
+    listedOn: { de: "Inseriert auf", el: 'Καταχωρημένοι σε', en: 'Listed on', ru: 'Размещены на', tr: 'Listelenen', bg: 'Регистрирани в', he: 'רשום ב' },
 };
 
 // --- Logo Components ---
@@ -191,3 +191,4 @@ export default function TrustBar({ lang = 'en' }: { lang?: Locale }) {
         </section>
     );
 }
+

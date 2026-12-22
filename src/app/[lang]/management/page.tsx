@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 const content = {
     hero: {
-        title: {
+        title: { de: "Airbnb-Verwaltung in Thessaloniki",
             "el": "Διαχείριση Airbnb στη Θεσσαλονίκη",
             "en": "Airbnb management in Thessaloniki",
             "ru": "Управление арендой в Салониках",
@@ -26,7 +26,7 @@ const content = {
             "bg": "Управление на имоти в Солун",
             "he": "ניהול דירות נופש בסלוניקי"
         },
-        subtitle: {
+        subtitle: { de: "Wir \u00FCbernehmen Preise, Buchungen, G\u00E4stekommunikation und Reinigung f\u00FCr Ihre Ferienwohnung in Thessaloniki.",
             "el": "Αναλαμβάνουμε τις τιμές, τις κρατήσεις, την επικοινωνία με τους επισκέπτες και τον καθαρισμό του διαμερίσματός σας στη Θεσσαλονίκη.",
             "en": "We manage nightly rates, bookings, guest messages and cleaning for your short-term rental in Thessaloniki.",
             "ru": "Мы управляем ценами и бронированиями, общаемся с гостями и организуем уборку вашей квартиры в Салониках.",
@@ -36,7 +36,7 @@ const content = {
         },
     },
     intro: {
-        heading: {
+        heading: { de: "Komplettverwaltung in Thessaloniki",
             "el": "Πλήρης διαχείριση στη Θεσσαλονίκη",
             "en": "Full management in Thessaloniki",
             "ru": "Полное управление в Салониках",
@@ -44,7 +44,7 @@ const content = {
             "bg": "Пълно управление в Солун",
             "he": "ניהול מלא בסלוניקי"
         },
-        text: {
+        text: { de: "Die Komplettverwaltung umfasst Reinigung, Wäscheservice und Wartung zwischen den Aufenthalten sowie Preise, Kalender und Gästekommunikation.",
             "el": "Η πλήρης διαχείριση περιλαμβάνει τον συντονισμό της καθαριότητας, του ιματισμού και της συντήρησης ανάμεσα στις κρατήσεις, μαζί με τις τιμές, το ημερολόγιο και τα μηνύματα των επισκεπτών.",
             "en": "Full management covers cleaning, linen and maintenance between bookings, together with pricing, calendars and guest messages.",
             "ru": "Полное управление включает уборку, смену белья и обслуживание между заездами, а также цены, календарь и переписку с гостями.",
@@ -52,7 +52,7 @@ const content = {
             "bg": "Пълното управление включва почистване, смяна на бельо и поддръжка между резервациите, както и цени, календар и съобщения от гости.",
             "he": "ניהול מלא כולל ניקיון, החלפת מצעים ותחזוקה בין ההזמנות, יחד עם תמחור, לוח הזמנות ותקשורת עם האורחים."
         },
-        fees: {
+        fees: { de: "Leistungen und Geb\u00FChren",
             "el": "Υπηρεσίες και χρεώσεις",
             "en": "Services and fees",
             "ru": "Услуги и цены",
@@ -66,31 +66,31 @@ const content = {
 const getLocalized = (obj: any, lang: string) => obj[lang] || obj['en'] || '';
 
 const services = {
-    title1: { el: "Λειτουργίες & Logistics", en: "Operations & Logistics", ru: "Операции и логистика", tr: "Operasyonlar ve Lojistik", bg: "Операции и логистика", he: "תפעול ולוגיסטיקה" },
+    title1: { de: "Betrieb und Logistik", el: "Λειτουργίες & Logistics", en: "Operations & Logistics", ru: "Операции и логистика", tr: "Operasyonlar ve Lojistik", bg: "Операции и логистика", he: "תפעול ולוגיסטיקה" },
     items1: [
-        { el: "Καθαρισμός Ξενοδοχειακού Επιπέδου (5 Αστέρων)", en: "Hotel-grade Cleaning", ru: "Уборка гостиничного уровня", tr: "Otel Standartlarında Temizlik", bg: "Почистване на хотелско ниво", he: "ניקיון ברמת מלון" },
-        { el: "Διαχείριση Premium Λευκών Ειδών & Ιματισμού", en: "Premium Linen Management", ru: "Управление постельным бельем премиум-класса", tr: "Premium Nevresim Yönetimi", bg: "Управление на премиум спално бельо", he: "ניהול מצעי פרימיום" },
-        { el: "Τακτική & Προληπτική Συντήρηση", en: "Routine Maintenance", ru: "Регулярное техническое обслуживание", tr: "Rutin Bakım", bg: "Рутинна поддръжка", he: "תחזוקה שוטפת" },
-        { el: "Άμεση Αποκατάσταση & Επιθεωρήσεις Ζημιών", en: "Damage Inspections", ru: "Проверки на наличие повреждений", tr: "Hasar Denetimleri", bg: "Инспекции за щети", he: "בדיקות נזקים" }
+        { de: "Reinigung nach Hotelstandard", el: "Καθαρισμός Ξενοδοχειακού Επιπέδου (5 Αστέρων)", en: "Hotel-grade Cleaning", ru: "Уборка гостиничного уровня", tr: "Otel Standartlarında Temizlik", bg: "Почистване на хотелско ниво", he: "ניקיון ברמת מלון" },
+        { de: "Hochwertiger W\u00E4scheservice", el: "Διαχείριση Premium Λευκών Ειδών & Ιματισμού", en: "Premium Linen Management", ru: "Управление постельным бельем премиум-класса", tr: "Premium Nevresim Yönetimi", bg: "Управление на премиум спално бельо", he: "ניהול מצעי פרימיום" },
+        { de: "Regelm\u00E4\u00DFige Wartung", el: "Τακτική & Προληπτική Συντήρηση", en: "Routine Maintenance", ru: "Регулярное техническое обслуживание", tr: "Rutin Bakım", bg: "Рутинна поддръжка", he: "תחזוקה שוטפת" },
+        { de: "Schadenskontrollen", el: "Άμεση Αποκατάσταση & Επιθεωρήσεις Ζημιών", en: "Damage Inspections", ru: "Проверки на наличие повреждений", tr: "Hasar Denetimleri", bg: "Инспекции за щети", he: "בדיקות נזקים" }
     ],
     img1: "/mgmt-operations.webp",
 
-    title2: { el: "Εμπειρία Επισκεπτών", en: "Guest Experience", ru: "Впечатления гостей", tr: "Misafir Deneyimi", bg: "Изживяване за гостите", he: "חווית אורח" },
+    title2: { de: "Betreuung der G\u00E4ste", el: "Εμπειρία Επισκεπτών", en: "Guest Experience", ru: "Впечатления гостей", tr: "Misafir Deneyimi", bg: "Изживяване за гостите", he: "חווית אורח" },
     items2: [
-        { el: "24/7 Υποστήριξη & Επικοινωνία (Άμεση Απόκριση)", en: "24/7 Concierge Support", ru: "Круглосуточная поддержка консьержа", tr: "7/24 Concierge Desteği", bg: "24/7 поддръжка от консиерж", he: "תמיכת קונסיירז' 24/7" },
-        { el: "VIP Υποδοχή & Προσωπικό Check-in", en: "In-person Check-in (Premium)", ru: "Личная регистрация (премиум)", tr: "Yüz Yüze Giriş (Premium)", bg: "Лично настаняване (премиум)", he: "צ'ק אין אישי (פרימיום)" },
-        { el: "Επιλεγμένοι Τοπικοί Οδηγοί & Προτάσεις", en: "Curated Local Guides", ru: "Кураторские местные путеводители", tr: "Özenle Hazırlanmış Yerel Rehberler", bg: "Подбрани местни гидове", he: "מדריכים מקומיים מותאמים" },
-        { el: "Premium Welcome Basket (Δώρο Καλωσορίσματος)", en: "Welcome Gifts", ru: "Приветственные подарки", tr: "Hoşgeldin Hediyeleri", bg: "Подаръци за добре дошли", he: "מתנות קבלת פנים" }
+        { de: "Concierge-Unterst\u00FCtzung rund um die Uhr", el: "24/7 Υποστήριξη & Επικοινωνία (Άμεση Απόκριση)", en: "24/7 Concierge Support", ru: "Круглосуточная поддержка консьержа", tr: "7/24 Concierge Desteği", bg: "24/7 поддръжка от консиерж", he: "תמיכת קונסיירז' 24/7" },
+        { de: "Pers\u00F6nlicher Check-in (Premium)", el: "VIP Υποδοχή & Προσωπικό Check-in", en: "In-person Check-in (Premium)", ru: "Личная регистрация (премиум)", tr: "Yüz Yüze Giriş (Premium)", bg: "Лично настаняване (премиум)", he: "צ'ק אין אישי (פרימיום)" },
+        { de: "Ausgew\u00E4hlte lokale Empfehlungen", el: "Επιλεγμένοι Τοπικοί Οδηγοί & Προτάσεις", en: "Curated Local Guides", ru: "Кураторские местные путеводители", tr: "Özenle Hazırlanmış Yerel Rehberler", bg: "Подбрани местни гидове", he: "מדריכים מקומיים מותאמים" },
+        { de: "Willkommensgeschenke", el: "Premium Welcome Basket (Δώρο Καλωσορίσματος)", en: "Welcome Gifts", ru: "Приветственные подарки", tr: "Hoşgeldin Hediyeleri", bg: "Подаръци за добре дошли", he: "מתנות קבלת פנים" }
     ],
     img2: "/mgmt-experience.webp",
 
-    title3: { el: "Βελτιστοποίηση Εσόδων", en: "Revenue Optimization", ru: "Оптимизация доходов", tr: "Gelir Optimizasyonu", bg: "Оптимизация на приходите", he: "ייעול הכנסות" },
+    title3: { de: "Ertragsoptimierung", el: "Βελτιστοποίηση Εσόδων", en: "Revenue Optimization", ru: "Оптимизация доходов", tr: "Gelir Optimizasyonu", bg: "Оптимизация на приходите", he: "ייעול הכנסות" },
     items3: [
-        { el: "Αλγόριθμοι Δυναμικής Τιμολόγησης ανά Ημέρα", en: "Dynamic Pricing Algorithms", ru: "Алгоритмы динамического ценообразования", tr: "Dinamik Fiyatlandırma Algoritmaları", bg: "Алгоритми за динамично ценообразуване", he: "אלגוריתמי תמחור דינמי" },
-        { el: "Πολυκαναλική Διανομή (Airbnb, Booking, VRBO)", en: "Multi-channel Distribution", ru: "Многоканальное распространение", tr: "Çok Kanallı Dağıtım", bg: "Многоканално разпространение", he: "הפצה רב־ערוצית" },
-        { el: "Ιστοσελίδα Απευθείας Κρατήσεων (0% Προμήθεια)", en: "Direct Booking Website (0% Commission)", ru: "Сайт прямого бронирования", tr: "Doğrudan Rezervasyon Sitesi", bg: "Уебсайт за директни резервации", he: "אתר הזמנות ישירות" },
-        { el: "Νομική & Φορολογική Καθοδήγηση", en: "Legal Compliance & Taxes", ru: "Законодательство и налоги", tr: "Yasal Uyum ve Vergiler", bg: "Законово съответствие и данъци", he: "ציות לחוק ומיסים" },
-        { el: "Διαφανείς Μηνιαίες Αναφορές Απόδοσης", en: "Monthly Performance Reports", ru: "Ежемесячные отчеты о производительности", tr: "Aylık Performans Raporları", bg: "Месечни отчети за изпълнение", he: "דוחות ביצועים חודשיים" }
+        { de: "Algorithmen f\u00FCr dynamische Preise", el: "Αλγόριθμοι Δυναμικής Τιμολόγησης ανά Ημέρα", en: "Dynamic Pricing Algorithms", ru: "Алгоритмы динамического ценообразования", tr: "Dinamik Fiyatlandırma Algoritmaları", bg: "Алгоритми за динамично ценообразуване", he: "אלגוריתמי תמחור דינמי" },
+        { de: "Vertrieb \u00FCber mehrere Plattformen", el: "Πολυκαναλική Διανομή (Airbnb, Booking, VRBO)", en: "Multi-channel Distribution", ru: "Многоканальное распространение", tr: "Çok Kanallı Dağıtım", bg: "Многоканално разпространение", he: "הפצה רב־ערוצית" },
+        { de: "Website f\u00FCr Direktbuchungen (0 % Provision)", el: "Ιστοσελίδα Απευθείας Κρατήσεων (0% Προμήθεια)", en: "Direct Booking Website (0% Commission)", ru: "Сайт прямого бронирования", tr: "Doğrudan Rezervasyon Sitesi", bg: "Уебсайт за директни резервации", he: "אתר הזמנות ישירות" },
+        { de: "Meldepflichten und Steuern", el: "Νομική & Φορολογική Καθοδήγηση", en: "Legal Compliance & Taxes", ru: "Законодательство и налоги", tr: "Yasal Uyum ve Vergiler", bg: "Законово съответствие и данъци", he: "ציות לחוק ומיסים" },
+        { de: "Monatliche Leistungsberichte", el: "Διαφανείς Μηνιαίες Αναφορές Απόδοσης", en: "Monthly Performance Reports", ru: "Ежемесячные отчеты о производительности", tr: "Aylık Performans Raporları", bg: "Месечни отчети за изпълнение", he: "דוחות ביצועים חודשיים" }
     ],
     img3: "/mgmt-revenue.webp"
 };
@@ -125,7 +125,7 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
                         href={`/${lang}/contact`}
                         className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/80 font-medium border-b border-white/30 pb-1 hover:text-white hover:border-white transition-all duration-300"
                     >
-                        {({ el: 'Δωρεάν Αξιολόγηση', en: 'Get a Free Assessment', ru: 'Бесплатная оценка', tr: 'Ücretsiz Değerlendirme', bg: 'Безплатна оценка', he: 'הערכה חינם' }[lang] || 'Get a Free Assessment')}
+                        {({ de: "Kostenlose Bewertung anfordern", el: 'Δωρεάν Αξιολόγηση', en: 'Get a Free Assessment', ru: 'Бесплатная оценка', tr: 'Ücretsiz Değerlendirme', bg: 'Безплатна оценка', he: 'הערכה חינם' }[lang] || 'Get a Free Assessment')}
                         <ArrowRight size={12} />
                     </Link>
                 </div>
@@ -135,7 +135,7 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
             <section className="!py-16 md:!py-32 container">
                 <div className="max-w-4xl mx-auto text-center">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-accent)] font-medium mb-4 md:mb-6 block">
-                        {({ el: 'Πλήρης Διαχείριση', en: 'Full Service Management', ru: 'Полный комплекс услуг по управлению', tr: 'Tam Mülk Yönetimi', bg: 'Пълно обслужване при управление', he: 'ניהול שירות מלא' }[lang] || 'Full Service Management')}
+                        {({ de: "Umfassende Immobilienbetreuung", el: 'Πλήρης Διαχείριση', en: 'Full Service Management', ru: 'Полный комплекс услуг по управлению', tr: 'Tam Mülk Yönetimi', bg: 'Пълно обслужване при управление', he: 'ניהול שירות מלא' }[lang] || 'Full Service Management')}
                     </span>
                     <h2 className="text-3xl md:text-6xl font-serif mb-6 md:mb-8 text-[var(--color-text)] leading-[1.15] md:leading-[1]">
                         {getLocalized(content.intro.heading, lang)}
@@ -194,3 +194,4 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
         </main>
     );
 }
+

@@ -12,12 +12,12 @@ const getLocalized = (obj: Record<string, string>, lang: string): string => {
 };
 
 export default function ServiceBundles({ lang }: { lang: Locale }) {
-    const sectionTitle: Record<string, string> = { el: 'Πλήρης Διαχείριση', en: 'Full Management', ru: 'Полное управление', tr: 'Tam Yönetim', bg: 'Пълно управление', he: 'ניהול מלא' };
-    const sectionSubtitle: Record<string, string> = { el: 'Αναλαμβάνουμε τα πάντα στο ακίνητο. Εσείς παρακολουθείτε τα αποτελέσματα από το κινητό σας, όπου κι αν βρίσκεστε.', en: 'We handle everything on the ground. You monitor results from your phone, wherever you are.', ru: 'Мы берём на себя всё на месте. Вы следите за результатами с телефона, где бы вы ни были.', tr: 'Sahada her şeyi biz üstleniyoruz. Sonuçları telefonunuzdan takip edersiniz, nerede olursanız olun.', bg: 'Ние поемаме всичко на място. Вие следите резултатите от телефона си, където и да сте.', he: 'אנחנו מטפלים בהכל בשטח. אתם עוקבים אחר התוצאות מהטלפון, בכל מקום.' };
+    const sectionTitle: Record<string, string> = { de: "Komplettverwaltung", el: 'Πλήρης Διαχείριση', en: 'Full Management', ru: 'Полное управление', tr: 'Tam Yönetim', bg: 'Пълно управление', he: 'ניהול מלא' };
+    const sectionSubtitle: Record<string, string> = { de: "Wir kümmern uns um alles vor Ort. Sie verfolgen die Ergebnisse auf Ihrem Smartphone, wo immer Sie sind.", el: 'Αναλαμβάνουμε τα πάντα στο ακίνητο. Εσείς παρακολουθείτε τα αποτελέσματα από το κινητό σας, όπου κι αν βρίσκεστε.', en: 'We handle everything on the ground. You monitor results from your phone, wherever you are.', ru: 'Мы берём на себя всё на месте. Вы следите за результатами с телефона, где бы вы ни были.', tr: 'Sahada her şeyi biz üstleniyoruz. Sonuçları telefonunuzdan takip edersiniz, nerede olursanız olun.', bg: 'Ние поемаме всичко на място. Вие следите резултатите от телефона си, където и да сте.', he: 'אנחנו מטפלים בהכל בשטח. אתם עוקבים אחר התוצאות מהטלפון, בכל מקום.' };
 
     const content = {
-        title: { el: 'Πλήρης Διαχείριση', en: 'Full Management', ru: 'Полное управление', he: 'ניהול מלא', tr: 'Tam Yönetim', bg: 'Пълно управление' },
-        description: {
+        title: { de: "Komplettverwaltung", el: 'Πλήρης Διαχείριση', en: 'Full Management', ru: 'Полное управление', he: 'ניהול מלא', tr: 'Tam Yönetim', bg: 'Пълно управление' },
+        description: { de: "Wir \u00FCbernehmen Anreise, Reinigung, Wartung und Notf\u00E4lle vor Ort. Sie verfolgen die Ergebnisse auf Ihrem Smartphone, wo immer Sie sind.",
             el: 'Αφήστε τα κλειδιά σε εμάς — εσείς απλά βλέπετε τα έσοδα. Αναλαμβάνουμε κάθε λεπτομέρεια.',
             en: 'We take care of everything on-site — guest check-ins, cleaning, maintenance, emergencies. You monitor results from your phone, wherever you are.',
             ru: 'Мы заботимся обо всём на месте — заселение, уборка, обслуживание. Вы отслеживаете результаты с телефона, где бы вы ни были.',
@@ -26,14 +26,14 @@ export default function ServiceBundles({ lang }: { lang: Locale }) {
             he: 'אנחנו מטפלים בהכל בשטח — קבלת אורחים, ניקיון, תחזוקה, מקרי חירום. אתם עוקבים אחר התוצאות מהטלפון, בכל מקום.',
         },
         features: [
-            { el: 'Διαχείριση Κρατήσεων & Επικοινωνία', en: 'Booking Management & Communication', ru: 'Управление бронированиями', tr: 'Rezervasyon Yönetimi & İletişim', bg: 'Управление на резервации', he: 'ניהול הזמנות ותקשורת' },
-            { el: 'Επαγγελματικός Καθαρισμός & Ιματισμός', en: 'Professional Cleaning & Linen', ru: 'Профессиональная уборка', tr: 'Profesyonel Temizlik & Çamaşır', bg: 'Професионално почистване', he: 'ניקיון מקצועי ומצעים' },
-            { el: 'Συντήρηση & Τεχνική Υποστήριξη', en: 'Maintenance & Technical Support', ru: 'Техническое обслуживание', tr: 'Bakım & Teknik Destek', bg: 'Поддръжка и техническа подкрепа', he: 'תחזוקה ותמיכה טכנית' },
-            { el: 'Υποδοχή & Check-in', en: 'In-person Welcome & Check-in', ru: 'Личная встреча и заселение', tr: 'Karşılama & Check-in', bg: 'Посрещане и настаняване', he: 'קבלת פנים וצ\'ק-אין' },
-            { el: 'Νομική & Φορολογική Συμβουλευτική', en: 'Legal & Tax Consultation', ru: 'Юридическая и налоговая поддержка', tr: 'Hukuki & Vergi Danışmanlığı', bg: 'Правна и данъчна консултация', he: 'ייעוץ משפטי ומס' },
-            { el: 'Ιστοσελίδα Απευθείας Κρατήσεων (0% Προμήθεια)', en: 'Direct Booking Website (0% Commission)', ru: 'Сайт прямого бронирования', tr: 'Doğrudan Rezervasyon Sitesi', bg: 'Уебсайт за директни резервации', he: 'אתר הזמנות ישירות' },
+            { de: "Buchungsverwaltung und Kommunikation", el: 'Διαχείριση Κρατήσεων & Επικοινωνία', en: 'Booking Management & Communication', ru: 'Управление бронированиями', tr: 'Rezervasyon Yönetimi & İletişim', bg: 'Управление на резервации', he: 'ניהול הזמנות ותקשורת' },
+            { de: "Professionelle Reinigung und W\u00E4scheservice", el: 'Επαγγελματικός Καθαρισμός & Ιματισμός', en: 'Professional Cleaning & Linen', ru: 'Профессиональная уборка', tr: 'Profesyonel Temizlik & Çamaşır', bg: 'Професионално почистване', he: 'ניקיון מקצועי ומצעים' },
+            { de: "Wartung und technischer Support", el: 'Συντήρηση & Τεχνική Υποστήριξη', en: 'Maintenance & Technical Support', ru: 'Техническое обслуживание', tr: 'Bakım & Teknik Destek', bg: 'Поддръжка и техническа подкрепа', he: 'תחזוקה ותמיכה טכנית' },
+            { de: "Pers\u00F6nliche Begr\u00FC\u00DFung und Check-in", el: 'Υποδοχή & Check-in', en: 'In-person Welcome & Check-in', ru: 'Личная встреча и заселение', tr: 'Karşılama & Check-in', bg: 'Посрещане и настаняване', he: 'קבלת פנים וצ\'ק-אין' },
+            { de: "Rechtliche und steuerliche Beratung", el: 'Νομική & Φορολογική Συμβουλευτική', en: 'Legal & Tax Consultation', ru: 'Юридическая и налоговая поддержка', tr: 'Hukuki & Vergi Danışmanlığı', bg: 'Правна и данъчна консултация', he: 'ייעוץ משפטי ומס' },
+            { de: "Website f\u00FCr Direktbuchungen (0 % Provision)", el: 'Ιστοσελίδα Απευθείας Κρατήσεων (0% Προμήθεια)', en: 'Direct Booking Website (0% Commission)', ru: 'Сайт прямого бронирования', tr: 'Doğrudan Rezervasyon Sitesi', bg: 'Уебсайт за директни резервации', he: 'אתר הזמנות ישירות' },
         ],
-        cta: { el: 'Μάθετε περισσότερα', en: 'Learn More', ru: 'Подробнее', tr: 'Daha Fazla', bg: 'Научете повече', he: 'למידע נוסף' },
+        cta: { de: "Mehr erfahren", el: 'Μάθετε περισσότερα', en: 'Learn More', ru: 'Подробнее', tr: 'Daha Fazla', bg: 'Научете повече', he: 'למידע נוסף' },
         href: `/${lang}/management`,
         image: '/full_mgmt.webp',
     };
@@ -111,3 +111,4 @@ export default function ServiceBundles({ lang }: { lang: Locale }) {
         </section>
     );
 }
+

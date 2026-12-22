@@ -1,6 +1,6 @@
 import { Locale } from '@/i18n-config';
 
-const dictionaries: Record<string, () => Promise<Record<string, any>>> = {
+const dictionaries: Record<string, () => Promise<Record<string, any>>> = { de: () => import('@/translations/de.json').then(m => m.default),
     el: () => import('@/translations/el.json').then(m => m.default),
     en: () => import('@/translations/en.json').then(m => m.default),
     ru: () => import('@/translations/ru.json').then(m => m.default),
@@ -20,3 +20,4 @@ export const getDictionary = async (locale: Locale): Promise<Dictionary> => {
 export const t = (dict: Dictionary, key: string, fallback?: string): string => {
     return dict[key] || fallback || key;
 };
+

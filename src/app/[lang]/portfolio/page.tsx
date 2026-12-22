@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';
 
 const content = {
-    title: { el: 'Επιλεγμένα Ακίνητα', en: 'Curated Portfolio', ru: 'Портфолио', tr: 'Seçilmiş Portföy', bg: 'Избрано портфолио', he: 'תיק עבודות נבחר' },
-    subtitle: {
+    title: { de: "Ausgew\u00E4hlte Immobilien", el: 'Επιλεγμένα Ακίνητα', en: 'Curated Portfolio', ru: 'Портфолио', tr: 'Seçilmiş Portföy', bg: 'Избрано портфолио', he: 'תיק עבודות נבחר' },
+    subtitle: { de: "Eine Auswahl besonderer Unterk\u00FCnfte, die wir betreuen.",
         el: 'Μια συλλογή από μοναδικές κατοικίες που διαχειριζόμαστε.',
         en: 'A collection of unique residences we manage.',
         ru: 'Коллекция уникальных резиденций под нашим управлением.',
@@ -26,18 +26,18 @@ const content = {
         bg: 'Колекция от уникални жилища, които управляваме.',
         he: 'אוסף של מגורים ייחודיים שאנו מנהלים.',
     },
-    statProperties: { el: 'Ακίνητα από το 2023', en: 'Managed since 2023', ru: 'Объектов с 2023', tr: '2023’ten beri mülk', bg: 'Имоти от 2023', he: 'נכסים מאז 2023' },
-    statCheckins: { el: 'Check-ins', en: 'Guest Check-ins', ru: 'Заселений', tr: 'Misafir Girişi', bg: 'Настанявания', he: 'כניסות אורחים' },
-    statLocations: { el: 'Τοποθεσίες', en: 'Locations', ru: 'Локации', tr: 'Lokasyon', bg: 'Локации', he: 'מיקומים' },
-    statRating: { el: 'Μέση Βαθμολογία', en: 'Average Guest Rating', ru: 'Средний рейтинг', tr: 'Ort. Misafir Puanı', bg: 'Среден рейтинг', he: 'דירוג ממוצע' },
-    staging: { el: 'Staging & Φωτογράφιση', en: 'Staging & Photography', ru: 'Стайлинг и фотография', tr: 'Sahne Düzenleme & Fotoğraf', bg: 'Подготовка и фотография', he: 'עיצוב וצילום' },
-    stagingDesc: { el: 'Αναδεικνύουμε τα δυνατά σημεία του ακινήτου σας, δημιουργώντας χώρους που οι επισκέπτες θέλουν να κλείσουν αμέσως.', en: 'We showcase your property\'s strongest features, creating spaces that guests want to book instantly.', ru: 'Мы подчёркиваем лучшие стороны вашего объекта, создавая пространства, которые гости хотят забронировать немедленно.', tr: 'Mülkünüzün en güçlü özelliklerini sergiliyoruz, misafirlerin anında rezervasyon yapmak isteyeceği mekanlar yaratıyoruz.', bg: 'Представяме най-силните характеристики на имота ви.', he: 'אנחנו מציגים את התכונות החזקות ביותר של הנכס.' },
-    hotelStandards: { el: 'Πρότυπα Ξενοδοχείου', en: 'Hotel Standards', ru: 'Стандарты отеля', tr: 'Otel Standartları', bg: 'Хотелски стандарти', he: 'סטנדרטים של מלון' },
-    hotelStandardsDesc: { el: 'Επαγγελματικός καθαρισμός και ιματισμός υψηλών προδιαγραφών για άψογη υγιεινή και άνεση.', en: 'Professional cleaning and premium linen standards ensuring impeccable hygiene and comfort.', ru: 'Профессиональная уборка и премиальное постельное бельё для безупречной гигиены и комфорта.', tr: 'Kusursuz hijyen ve konfor için profesyonel temizlik ve premium keten standartları.', bg: 'Професионално почистване и премиум спално бельо.', he: 'ניקיון מקצועי ומצעים פרימיום להיגיינה ונוחות.' },
-    guestExperience: { el: 'Εμπειρία Φιλοξενίας', en: 'Guest Experience', ru: 'Гостевой опыт', tr: 'Misafir Deneyimi', bg: 'Гостоприемство', he: 'חווית אורח' },
-    guestExperienceDesc: { el: 'Welcome baskets και premium παροχές που εξασφαλίζουν κριτικές 5 αστέρων.', en: 'Welcome baskets and premium amenities that consistently earn 5-star reviews.', ru: 'Приветственные корзины и премиальные удобства, которые стабильно получают 5 звёзд.', tr: 'Hoş geldin sepetleri ve sürekli 5 yıldız alan premium olanaklar.', bg: 'Приветствени кошници и премиум удобства.', he: 'סלי קבלת פנים ושירותים פרימיום.' },
-    wantToList: { el: 'Θέλετε το ακίνητό σας να εμφανίζεται εδώ;', en: 'Want to see your property listed here?', ru: 'Хотите видеть свой объект здесь?', tr: 'Mülkünüzü burada görmek ister misiniz?', bg: 'Искате имотът ви да бъде тук?', he: 'רוצים לראות את הנכס שלכם כאן?' },
-    listYourProperty: { el: 'Καταχωρήστε το Ακίνητό σας', en: 'List Your Property', ru: 'Разместить объект', tr: 'Mülkünüzü Listeleyin', bg: 'Добавете имота си', he: 'רשמו את הנכס שלכם' },
+    statProperties: { de: "Betreut seit 2023", el: 'Ακίνητα από το 2023', en: 'Managed since 2023', ru: 'Объектов с 2023', tr: '2023’ten beri mülk', bg: 'Имоти от 2023', he: 'נכסים מאז 2023' },
+    statCheckins: { de: "G\u00E4steank\u00FCnfte", el: 'Check-ins', en: 'Guest Check-ins', ru: 'Заселений', tr: 'Misafir Girişi', bg: 'Настанявания', he: 'כניסות אורחים' },
+    statLocations: { de: "Standorte", el: 'Τοποθεσίες', en: 'Locations', ru: 'Локации', tr: 'Lokasyon', bg: 'Локации', he: 'מיקומים' },
+    statRating: { de: "Durchschnittliche G\u00E4stebewertung", el: 'Μέση Βαθμολογία', en: 'Average Guest Rating', ru: 'Средний рейтинг', tr: 'Ort. Misafir Puanı', bg: 'Среден рейтинг', he: 'דירוג ממוצע' },
+    staging: { de: "Einrichtung und Fotografie", el: 'Staging & Φωτογράφιση', en: 'Staging & Photography', ru: 'Стайлинг и фотография', tr: 'Sahne Düzenleme & Fotoğraf', bg: 'Подготовка и фотография', he: 'עיצוב וצילום' },
+    stagingDesc: { de: "Wir pr\u00E4sentieren die St\u00E4rken Ihrer Immobilie und schaffen R\u00E4ume, in denen G\u00E4ste gerne \u00FCbernachten.", el: 'Αναδεικνύουμε τα δυνατά σημεία του ακινήτου σας, δημιουργώντας χώρους που οι επισκέπτες θέλουν να κλείσουν αμέσως.', en: 'We showcase your property\'s strongest features, creating spaces that guests want to book instantly.', ru: 'Мы подчёркиваем лучшие стороны вашего объекта, создавая пространства, которые гости хотят забронировать немедленно.', tr: 'Mülkünüzün en güçlü özelliklerini sergiliyoruz, misafirlerin anında rezervasyon yapmak isteyeceği mekanlar yaratıyoruz.', bg: 'Представяме най-силните характеристики на имота ви.', he: 'אנחנו מציגים את התכונות החזקות ביותר של הנכס.' },
+    hotelStandards: { de: "Hotelstandards", el: 'Πρότυπα Ξενοδοχείου', en: 'Hotel Standards', ru: 'Стандарты отеля', tr: 'Otel Standartları', bg: 'Хотелски стандарти', he: 'סטנדרטים של מלון' },
+    hotelStandardsDesc: { de: "Professionelle Reinigung und hochwertige Bettw\u00E4sche f\u00FCr Hygiene und Komfort.", el: 'Επαγγελματικός καθαρισμός και ιματισμός υψηλών προδιαγραφών για άψογη υγιεινή και άνεση.', en: 'Professional cleaning and premium linen standards ensuring impeccable hygiene and comfort.', ru: 'Профессиональная уборка и премиальное постельное бельё для безупречной гигиены и комфорта.', tr: 'Kusursuz hijyen ve konfor için profesyonel temizlik ve premium keten standartları.', bg: 'Професионално почистване и премиум спално бельо.', he: 'ניקיון מקצועי ומצעים פרימיום להיגיינה ונוחות.' },
+    guestExperience: { de: "Betreuung der G\u00E4ste", el: 'Εμπειρία Φιλοξενίας', en: 'Guest Experience', ru: 'Гостевой опыт', tr: 'Misafir Deneyimi', bg: 'Гостоприемство', he: 'חווית אורח' },
+    guestExperienceDesc: { de: "Willkommensk\u00F6rbe und hochwertige Ausstattung f\u00FCr zufriedene G\u00E4ste.", el: 'Welcome baskets και premium παροχές που εξασφαλίζουν κριτικές 5 αστέρων.', en: 'Welcome baskets and premium amenities that consistently earn 5-star reviews.', ru: 'Приветственные корзины и премиальные удобства, которые стабильно получают 5 звёзд.', tr: 'Hoş geldin sepetleri ve sürekli 5 yıldız alan premium olanaklar.', bg: 'Приветствени кошници и премиум удобства.', he: 'סלי קבלת פנים ושירותים פרימיום.' },
+    wantToList: { de: "M\u00F6chten Sie Ihre Immobilie hier pr\u00E4sentieren?", el: 'Θέλετε το ακίνητό σας να εμφανίζεται εδώ;', en: 'Want to see your property listed here?', ru: 'Хотите видеть свой объект здесь?', tr: 'Mülkünüzü burada görmek ister misiniz?', bg: 'Искате имотът ви да бъде тук?', he: 'רוצים לראות את הנכס שלכם כאן?' },
+    listYourProperty: { de: "Immobilie anbieten", el: 'Καταχωρήστε το Ακίνητό σας', en: 'List Your Property', ru: 'Разместить объект', tr: 'Mülkünüzü Listeleyin', bg: 'Добавете имота си', he: 'רשמו את הנכס שלכם' },
 };
 
 const properties = [
@@ -137,3 +137,4 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
         </main>
     );
 }
+

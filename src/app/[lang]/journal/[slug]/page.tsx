@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
 
 export async function generateStaticParams() {
     // Generate paths for all languages and articles
-    const locales: Locale[] = ['en', 'el', 'ru', 'tr', 'bg', 'he'];
+    const locales: Locale[] = ['en', 'el', 'ru', 'tr', 'bg', 'he', 'de'];
     // We can just return an empty array and let Next.js build them dynamically
     // or return the slugs. To keep it simple, we'll fetch them for just 'en' 
     // since the structure is the same for all languages.
@@ -106,7 +106,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
                         className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.1em] text-[var(--color-neutral-500)] hover:text-[var(--color-accent)] transition-colors mb-8"
                     >
                         <ArrowLeft size={14} />
-                        {({ el: 'Επιστροφή στο Journal', en: 'Back to Journal', ru: 'Вернуться в журнал', tr: 'Dergiye Dön', bg: 'Обратно към Журнала', he: 'חזור ליומן' }[lang] || 'Back to Journal')}
+                        {({ de: "Zur\u00FCck zum Journal", el: 'Επιστροφή στο Journal', en: 'Back to Journal', ru: 'Вернуться в журнал', tr: 'Dergiye Dön', bg: 'Обратно към Журнала', he: 'חזור ליומן' }[lang] || 'Back to Journal')}
                     </Link>
 
                     <div className="max-w-4xl">
@@ -120,7 +120,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
 
                         <div className="flex items-center gap-4 text-xs text-[var(--color-neutral-500)] mb-10">
                             <time dateTime={article.date}>
-                                {new Date(article.date).toLocaleDateString(({ el: 'el-GR', en: 'en-US', ru: 'ru-RU', tr: 'tr-TR', bg: 'bg-BG', he: 'he-IL' }[lang] || 'en-US') as string, { month: 'long', day: 'numeric', year: 'numeric' })}
+                                {new Date(article.date).toLocaleDateString(({ de: "de-DE", el: 'el-GR', en: 'en-US', ru: 'ru-RU', tr: 'tr-TR', bg: 'bg-BG', he: 'he-IL' }[lang] || 'en-US') as string, { month: 'long', day: 'numeric', year: 'numeric' })}
                             </time>
                             <span className="w-1 h-1 rounded-full bg-[var(--color-neutral-300)]" />
                             <span>Homevision Team</span>
@@ -178,3 +178,4 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
         </main>
     );
 }
+

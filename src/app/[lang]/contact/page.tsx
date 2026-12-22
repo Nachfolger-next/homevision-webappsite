@@ -15,8 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';
 
 const content = {
-    title: { el: 'Επικοινωνία', en: 'Get in Touch', ru: 'Связаться с нами', tr: 'İletişime Geçin', bg: 'Свържете се с нас', he: 'צרו קשר' },
-    subtitle: {
+    title: { de: "Kontakt aufnehmen", el: 'Επικοινωνία', en: 'Get in Touch', ru: 'Связаться с нами', tr: 'İletişime Geçin', bg: 'Свържете се с нас', he: 'צרו קשר' },
+    subtitle: { de: "Wir sind f\u00FCr Sie da. Schreiben Sie uns oder rufen Sie uns an.",
         el: 'Είμαστε εδώ για εσάς. Στείλτε μας μήνυμα ή καλέστε μας.',
         en: 'We\'re here for you. Send us a message or give us a call.',
         ru: 'Мы здесь для вас. Отправьте сообщение или позвоните.',
@@ -24,11 +24,11 @@ const content = {
         bg: 'Тук сме за вас. Изпратете ни съобщение или ни се обадете.',
         he: 'אנחנו כאן בשבילכם. שלחו הודעה או התקשרו.',
     },
-    phone: { el: 'Τηλέφωνο', en: 'Phone', ru: 'Телефон', tr: 'Telefon', bg: 'Телефон', he: 'טלפון' },
-    office: { el: 'Γραφείο', en: 'Office', ru: 'Офис', tr: 'Ofis', bg: 'Офис', he: 'משרד' },
-    trustResponse: { el: 'Απάντηση εντός 24 ωρών', en: 'Response within 24 hours', ru: 'Ответ в течение 24 часов', tr: '24 saat içinde yanıt', bg: 'Отговор в рамките на 24 часа', he: 'מענה תוך 24 שעות' },
-    trustAssessment: { el: 'Δωρεάν Αξιολόγηση Ακινήτου', en: 'Free Property Assessment', ru: 'Бесплатная оценка объекта', tr: 'Ücretsiz Mülk Değerlendirmesi', bg: 'Безплатна оценка на имота', he: 'הערכת נכס חינם' },
-    trustNoCommitment: { el: 'Χωρίς Δέσμευση', en: 'No Commitment Required', ru: 'Без обязательств', tr: 'Taahhüt Gerekmiyor', bg: 'Без ангажимент', he: 'ללא התחייבות' },
+    phone: { de: "Telefon", el: 'Τηλέφωνο', en: 'Phone', ru: 'Телефон', tr: 'Telefon', bg: 'Телефон', he: 'טלפון' },
+    office: { de: "B\u00FCro", el: 'Γραφείο', en: 'Office', ru: 'Офис', tr: 'Ofis', bg: 'Офис', he: 'משרד' },
+    trustResponse: { de: "Antwort innerhalb von 24 Stunden", el: 'Απάντηση εντός 24 ωρών', en: 'Response within 24 hours', ru: 'Ответ в течение 24 часов', tr: '24 saat içinde yanıt', bg: 'Отговор в рамките на 24 часа', he: 'מענה תוך 24 שעות' },
+    trustAssessment: { de: "Kostenlose Immobilienbewertung", el: 'Δωρεάν Αξιολόγηση Ακινήτου', en: 'Free Property Assessment', ru: 'Бесплатная оценка объекта', tr: 'Ücretsiz Mülk Değerlendirmesi', bg: 'Безплатна оценка на имота', he: 'הערכת נכס חינם' },
+    trustNoCommitment: { de: "Unverbindlich", el: 'Χωρίς Δέσμευση', en: 'No Commitment Required', ru: 'Без обязательств', tr: 'Taahhüt Gerekmiyor', bg: 'Без ангажимент', he: 'ללא התחייבות' },
 };
 
 export default async function ContactPage({ params }: { params: Promise<{ lang: Locale }> }) {
@@ -143,3 +143,4 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
         </main>
     );
 }
+

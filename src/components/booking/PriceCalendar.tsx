@@ -263,9 +263,9 @@ export default function PriceCalendar({
     const isCheckOut = (dateStr: string) => checkOut && isSameDay(dateStr, checkOut);
 
     // Determine locale string for date formatting
-    const LOCALE_MAP: Record<string, string> = { el: 'el-GR', en: 'en-US', ru: 'ru-RU', tr: 'tr-TR', bg: 'bg-BG', he: 'he-IL' };
+    const LOCALE_MAP: Record<string, string> = { de: "de-DE", el: 'el-GR', en: 'en-US', ru: 'ru-RU', tr: 'tr-TR', bg: 'bg-BG', he: 'he-IL' };
     const localeStr = LOCALE_MAP[lang] || 'en-US';
-    const weekdays = lang === 'el' ? WEEKDAYS_EL : WEEKDAYS_EN;
+    const weekdays = lang === 'de' ? ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] : lang === 'el' ? WEEKDAYS_EL : WEEKDAYS_EN;
 
     const monthName = new Date(currentYear, currentMonth, 1).toLocaleDateString(localeStr, {
         month: 'long',
@@ -295,7 +295,7 @@ export default function PriceCalendar({
                         {dict ? t(dict, 'property.checkIn') : 'Check-in'}
                     </span>
                     <span className="block text-sm font-medium text-[var(--color-text)] mt-0.5">
-                        {checkIn ? formatDisplayDate(checkIn) : '—'}
+                        {checkIn ? formatDisplayDate(checkIn, localeStr) : '—'}
                     </span>
                 </button>
                 <button
@@ -315,7 +315,7 @@ export default function PriceCalendar({
                         {dict ? t(dict, 'property.checkOut') : 'Check-out'}
                     </span>
                     <span className="block text-sm font-medium text-[var(--color-text)] mt-0.5">
-                        {checkOut ? formatDisplayDate(checkOut) : '—'}
+                        {checkOut ? formatDisplayDate(checkOut, localeStr) : '—'}
                     </span>
                 </button>
             </div>
@@ -327,7 +327,7 @@ export default function PriceCalendar({
                     onClick={goToPrevMonth}
                     disabled={!canGoPrev}
                     className="p-1.5 rounded-full hover:bg-[var(--color-neutral-100)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-                    aria-label="Previous month"
+                    aria-label={dict ? t(dict, 'booking.previousMonth', 'Previous month') : 'Previous month'}
                 >
                     <ChevronLeft size={18} />
                 </button>
@@ -338,7 +338,7 @@ export default function PriceCalendar({
                     type="button"
                     onClick={goToNextMonth}
                     className="p-1.5 rounded-full hover:bg-[var(--color-neutral-100)] transition-colors"
-                    aria-label="Next month"
+                    aria-label={dict ? t(dict, 'booking.nextMonth', 'Next month') : 'Next month'}
                 >
                     <ChevronRight size={18} />
                 </button>
@@ -447,11 +447,12 @@ export default function PriceCalendar({
 
 // ─── Date Formatting Helper ─────────────────────────────────
 
-function formatDisplayDate(dateStr: string): string {
+function formatDisplayDate(dateStr: string, locale = 'en-GB'): string {
     const d = parseDate(dateStr);
-    return d.toLocaleDateString('en-GB', {
+    return d.toLocaleDateString(locale, {
         day: '2-digit',
         month: 'short',
         year: 'numeric',
     });
 }
+

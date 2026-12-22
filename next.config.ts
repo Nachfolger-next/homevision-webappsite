@@ -33,8 +33,8 @@ const nextConfig: NextConfig = {
       { source: '/digital/', destination: 'https://remotehostly.com', statusCode: 301 },
       { source: '/el/digital', destination: 'https://remotehostly.com/?lang=el', statusCode: 301 },
       { source: '/el/digital/', destination: 'https://remotehostly.com/?lang=el', statusCode: 301 },
-      { source: '/:lang(en|ru|tr|bg|he)/digital', destination: 'https://remotehostly.com', statusCode: 301 },
-      { source: '/:lang(en|ru|tr|bg|he)/digital/', destination: 'https://remotehostly.com', statusCode: 301 },
+      { source: '/:lang(en|ru|tr|bg|he|de)/digital', destination: 'https://remotehostly.com', statusCode: 301 },
+      { source: '/:lang(en|ru|tr|bg|he|de)/digital/', destination: 'https://remotehostly.com', statusCode: 301 },
       // Previously submitted WordPress sitemap. Never send a crawler through locale negotiation.
       { source: '/sitemap_index.xml', destination: '/sitemap.xml', permanent: true },
       {

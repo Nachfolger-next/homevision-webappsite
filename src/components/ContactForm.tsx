@@ -6,16 +6,16 @@ import { trackEvent } from '@/components/GoogleAnalytics';
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';
 
 const labels = {
-    thankYou: { el: 'Ευχαριστούμε!', en: 'Thank You!', ru: 'Спасибо!', tr: 'Teşekkürler!', bg: 'Благодарим!', he: 'תודה!' },
-    successMsg: { el: 'Λάβαμε το μήνυμά σας. Θα επικοινωνήσουμε μαζί σας εντός 24 ωρών.', en: "We've received your message. We'll get back to you within 24 hours.", ru: 'Мы получили ваше сообщение. Свяжемся с вами в течение 24 часов.', tr: 'Mesajınızı aldık. 24 saat içinde size geri dönüş yapacağız.', bg: 'Получихме съобщението ви. Ще се свържем с вас в рамките на 24 часа.', he: 'קיבלנו את ההודעה שלכם. נחזור אליכם תוך 24 שעות.' },
-    fullName: { el: 'Ονοματεπώνυμο', en: 'Full Name', ru: 'Полное имя', tr: 'Ad Soyad', bg: 'Име и фамилия', he: 'שם מלא' },
-    phone: { el: 'Τηλέφωνο', en: 'Phone', ru: 'Телефон', tr: 'Telefon', bg: 'Телефон', he: 'טלפון' },
-    message: { el: 'Μήνυμα', en: 'Message', ru: 'Сообщение', tr: 'Mesaj', bg: 'Съобщение', he: 'הודעה' },
-    sending: { el: 'Αποστολή...', en: 'Sending...', ru: 'Отправка...', tr: 'Gönderiliyor...', bg: 'Изпращане...', he: 'שולח...' },
-    send: { el: 'Αποστολή', en: 'Send Message', ru: 'Отправить', tr: 'Gönder', bg: 'Изпрати', he: 'שלח הודעה' },
-    error: { el: 'Το μήνυμα δεν στάλθηκε. Δοκιμάστε ξανά ή επικοινωνήστε απευθείας:', en: 'Your message was not sent. Try again, or contact us directly:', ru: 'Сообщение не отправлено. Попробуйте ещё раз или свяжитесь с нами напрямую:', tr: 'Mesajınız gönderilemedi. Tekrar deneyin veya doğrudan bize ulaşın:', bg: 'Съобщението не беше изпратено. Опитайте отново или се свържете директно:', he: 'ההודעה לא נשלחה. נסו שוב או צרו קשר ישירות:' },
-    placeholderName: { el: 'Γιάννης Παππάς', en: 'John Smith', ru: 'Иван Петров', tr: 'Ahmet Yılmaz', bg: 'Иван Петров', he: 'ישראל ישראלי' },
-    placeholderMsg: { el: 'Πείτε μας για το ακίνητό σας...', en: 'Tell us about your property...', ru: 'Расскажите о вашем объекте...', tr: 'Mülkünüz hakkında bilgi verin...', bg: 'Разкажете за имота си...', he: 'ספרו לנו על הנכס שלכם...' },
+    thankYou: { de: "Vielen Dank!", el: 'Ευχαριστούμε!', en: 'Thank You!', ru: 'Спасибо!', tr: 'Teşekkürler!', bg: 'Благодарим!', he: 'תודה!' },
+    successMsg: { de: "Wir haben Ihre Nachricht erhalten und melden uns innerhalb von 24 Stunden.", el: 'Λάβαμε το μήνυμά σας. Θα επικοινωνήσουμε μαζί σας εντός 24 ωρών.', en: "We've received your message. We'll get back to you within 24 hours.", ru: 'Мы получили ваше сообщение. Свяжемся с вами в течение 24 часов.', tr: 'Mesajınızı aldık. 24 saat içinde size geri dönüş yapacağız.', bg: 'Получихме съобщението ви. Ще се свържем с вас в рамките на 24 часа.', he: 'קיבלנו את ההודעה שלכם. נחזור אליכם תוך 24 שעות.' },
+    fullName: { de: "Vollst\u00E4ndiger Name", el: 'Ονοματεπώνυμο', en: 'Full Name', ru: 'Полное имя', tr: 'Ad Soyad', bg: 'Име и фамилия', he: 'שם מלא' },
+    phone: { de: "Telefon", el: 'Τηλέφωνο', en: 'Phone', ru: 'Телефон', tr: 'Telefon', bg: 'Телефон', he: 'טלפון' },
+    message: { de: "Nachricht", el: 'Μήνυμα', en: 'Message', ru: 'Сообщение', tr: 'Mesaj', bg: 'Съобщение', he: 'הודעה' },
+    sending: { de: "Wird gesendet \u2026", el: 'Αποστολή...', en: 'Sending...', ru: 'Отправка...', tr: 'Gönderiliyor...', bg: 'Изпращане...', he: 'שולח...' },
+    send: { de: "Nachricht senden", el: 'Αποστολή', en: 'Send Message', ru: 'Отправить', tr: 'Gönder', bg: 'Изпрати', he: 'שלח הודעה' },
+    error: { de: "Ihre Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut oder kontaktieren Sie uns direkt.", el: 'Το μήνυμα δεν στάλθηκε. Δοκιμάστε ξανά ή επικοινωνήστε απευθείας:', en: 'Your message was not sent. Try again, or contact us directly:', ru: 'Сообщение не отправлено. Попробуйте ещё раз или свяжитесь с нами напрямую:', tr: 'Mesajınız gönderilemedi. Tekrar deneyin veya doğrudan bize ulaşın:', bg: 'Съобщението не беше изпратено. Опитайте отново или се свържете директно:', he: 'ההודעה לא נשלחה. נסו שוב או צרו קשר ישירות:' },
+    placeholderName: { de: "Max Mustermann", el: 'Γιάννης Παππάς', en: 'John Smith', ru: 'Иван Петров', tr: 'Ahmet Yılmaz', bg: 'Иван Петров', he: 'ישראל ישראלי' },
+    placeholderMsg: { de: "Erz\u00E4hlen Sie uns von Ihrer Immobilie \u2026", el: 'Πείτε μας για το ακίνητό σας...', en: 'Tell us about your property...', ru: 'Расскажите о вашем объекте...', tr: 'Mülkünüz hakkında bilgi verin...', bg: 'Разкажете за имота си...', he: 'ספרו לנו על הנכס שלכם...' },
 };
 
 export default function ContactForm({ lang }: { lang: string }) {
@@ -150,3 +150,4 @@ export default function ContactForm({ lang }: { lang: string }) {
         </div>
     );
 }
+

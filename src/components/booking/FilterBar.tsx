@@ -6,14 +6,14 @@ import { SlidersHorizontal, X, PawPrint, BedDouble, Car, Wifi } from 'lucide-rea
 import type { Locale } from '@/i18n-config';
 
 const t: Record<string, Record<Locale, string>> = {
-    filters: { el: 'Φίλτρα', en: 'Filters', ru: 'Фильтры', tr: 'Filtreler', bg: 'Филтри', he: 'מסננים' },
-    petFriendly: { el: 'Κατοικίδια', en: 'Pet Friendly', ru: 'С питомцами', tr: 'Evcil Hayvan', bg: 'Домашни любимци', he: 'ידידותי לחיות' },
-    clear: { el: 'Καθαρισμός', en: 'Clear', ru: 'Сбросить', tr: 'Temizle', bg: 'Изчисти', he: 'נקה' },
-    priceRange: { el: 'Εύρος Τιμής', en: 'Price Range', ru: 'Диапазон цен', tr: 'Fiyat Aralığı', bg: 'Ценови диапазон', he: 'טווח מחירים' },
-    anyPrice: { el: 'Οποιαδήποτε Τιμή', en: 'Any Price', ru: 'Любая цена', tr: 'Herhangi bir Fiyat', bg: 'Всяка цена', he: 'כל מחיר' },
-    bedrooms: { el: 'Υπνοδωμάτια', en: 'Bedrooms', ru: 'Спальни', tr: 'Yatak Odaları', bg: 'Спални', he: 'חדרי שינה' },
-    any: { el: 'Όλα', en: 'Any', ru: 'Любое', tr: 'Herhangi', bg: 'Всяко', he: 'הכל' },
-    mustHave: { el: 'Απαραίτητα', en: 'Must-Have', ru: 'Обязательно', tr: 'Olmazsa Olmaz', bg: 'Задължително', he: 'חובה' },
+    filters: { de: "Filter", el: 'Φίλτρα', en: 'Filters', ru: 'Фильтры', tr: 'Filtreler', bg: 'Филтри', he: 'מסננים' },
+    petFriendly: { de: "Haustiere willkommen", el: 'Κατοικίδια', en: 'Pet Friendly', ru: 'С питомцами', tr: 'Evcil Hayvan', bg: 'Домашни любимци', he: 'ידידותי לחיות' },
+    clear: { de: "Zur\u00FCcksetzen", el: 'Καθαρισμός', en: 'Clear', ru: 'Сбросить', tr: 'Temizle', bg: 'Изчисти', he: 'נקה' },
+    priceRange: { de: "Preisbereich", el: 'Εύρος Τιμής', en: 'Price Range', ru: 'Диапазон цен', tr: 'Fiyat Aralığı', bg: 'Ценови диапазон', he: 'טווח מחירים' },
+    anyPrice: { de: "Alle Preise", el: 'Οποιαδήποτε Τιμή', en: 'Any Price', ru: 'Любая цена', tr: 'Herhangi bir Fiyat', bg: 'Всяка цена', he: 'כל מחיר' },
+    bedrooms: { de: "Schlafzimmer", el: 'Υπνοδωμάτια', en: 'Bedrooms', ru: 'Спальни', tr: 'Yatak Odaları', bg: 'Спални', he: 'חדרי שינה' },
+    any: { de: "Beliebig", el: 'Όλα', en: 'Any', ru: 'Любое', tr: 'Herhangi', bg: 'Всяко', he: 'הכל' },
+    mustHave: { de: "Gew\u00FCnschte Ausstattung", el: 'Απαραίτητα', en: 'Must-Have', ru: 'Обязательно', tr: 'Olmazsa Olmaz', bg: 'Задължително', he: 'חובה' },
 };
 
 interface FilterBarProps {
@@ -210,3 +210,4 @@ export default function FilterBar({ onFilter, activeFilters, lang }: FilterBarPr
         </div>
     );
 }
+

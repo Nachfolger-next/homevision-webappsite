@@ -38,10 +38,10 @@ export default function NewsletterForm({ lang }: { lang: string }) {
                     ✓
                 </span>
                 <p className="text-white font-medium">
-                    {({ el: 'Ευχαριστούμε για την εγγραφή!', en: 'Thank you for subscribing!', ru: 'Спасибо за подписку!', tr: 'Abone olduğunuz için teşekkürler!', bg: 'Благодарим ви за абонамента!', he: 'תודה שנרשמתם!' }[lang] || 'Thank you for subscribing!')}
+                    {({ de: "Vielen Dank f\u00FCr Ihre Anmeldung!", el: 'Ευχαριστούμε για την εγγραφή!', en: 'Thank you for subscribing!', ru: 'Спасибо за подписку!', tr: 'Abone olduğunuz için teşekkürler!', bg: 'Благодарим ви за абонамента!', he: 'תודה שנרשמתם!' }[lang] || 'Thank you for subscribing!')}
                 </p>
                 <p className="text-white/60 text-sm mt-1">
-                    {({ el: 'Θα λαμβάνετε τα τελευταία νέα μας.', en: 'You will receive our latest insights soon.', ru: 'Скоро вы получите наши новости.', tr: 'Yakında en son bilgilerimizi alacaksınız.', bg: 'Скоро ще получите нашите новини.', he: 'תקבלו את העדכונים שלנו בקרוב.' }[lang] || 'You will receive our latest insights soon.')}
+                    {({ de: "Sie erhalten bald unsere neuesten Beitr\u00E4ge.", el: 'Θα λαμβάνετε τα τελευταία νέα μας.', en: 'You will receive our latest insights soon.', ru: 'Скоро вы получите наши новости.', tr: 'Yakında en son bilgilerimizi alacaksınız.', bg: 'Скоро ще получите нашите новини.', he: 'תקבלו את העדכונים שלנו בקרוב.' }[lang] || 'You will receive our latest insights soon.')}
                 </p>
             </div>
         );
@@ -54,7 +54,7 @@ export default function NewsletterForm({ lang }: { lang: string }) {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder={({ el: 'Το email σας', en: 'Your email address', ru: 'Ваш email', tr: 'E-posta adresiniz', bg: 'Вашият имейл', he: 'כתובת האימייל שלכם' }[lang] || 'Your email address') as string}
+                placeholder={({ de: "Ihre E-Mail-Adresse", el: 'Το email σας', en: 'Your email address', ru: 'Ваш email', tr: 'E-posta adresiniz', bg: 'Вашият имейл', he: 'כתובת האימייל שלכם' }[lang] || 'Your email address') as string}
                 className="flex-1 bg-white/[0.05] border border-white/[0.1] rounded-full px-6 py-4 text-sm text-white placeholder:text-white/30 focus:border-[var(--color-accent)]/50 outline-none transition-colors"
                 disabled={status === 'submitting'}
             />
@@ -67,10 +67,11 @@ export default function NewsletterForm({ lang }: { lang: string }) {
                 )}
             >
                 {status === 'submitting'
-                    ? ({ el: 'Αποστολη...', en: 'Sending...', ru: 'Отправка...', tr: 'Gönderiliyor...', bg: 'Изпращане...', he: 'שולח...' }[lang] || 'Sending...')
-                    : ({ el: 'Εγγραφή', en: 'Subscribe', ru: 'Подписаться', tr: 'Abone Ol', bg: 'Абонирайте се', he: 'הרשמו' }[lang] || 'Subscribe')
+                    ? ({ de: "Wird gesendet \u2026", el: 'Αποστολη...', en: 'Sending...', ru: 'Отправка...', tr: 'Gönderiliyor...', bg: 'Изпращане...', he: 'שולח...' }[lang] || 'Sending...')
+                    : ({ de: "Abonnieren", el: 'Εγγραφή', en: 'Subscribe', ru: 'Подписаться', tr: 'Abone Ol', bg: 'Абонирайте се', he: 'הרשמו' }[lang] || 'Subscribe')
                 }
             </button>
         </form>
     );
 }
+

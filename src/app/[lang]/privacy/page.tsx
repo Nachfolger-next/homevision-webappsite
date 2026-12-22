@@ -12,15 +12,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 const labels = {
-    title: { el: 'Πολιτική Απορρήτου', en: 'Privacy Policy', ru: 'Политика конфиденциальности', tr: 'Gizlilik Politikası', bg: 'Политика за поверителност', he: 'מדיניות פרטיות' },
-    lastUpdated: { el: 'Τελευταία ενημέρωση: Φεβρουάριος 2026', en: 'Last updated: February 2026', ru: 'Последнее обновление: Февраль 2026', tr: 'Son güncelleme: Şubat 2026', bg: 'Последна актуализация: Февруари 2026', he: 'עדכון אחרון: פברואר 2026' },
+    title: { de: "Datenschutzerkl\u00E4rung", el: 'Πολιτική Απορρήτου', en: 'Privacy Policy', ru: 'Политика конфиденциальности', tr: 'Gizlilik Politikası', bg: 'Политика за поверителност', he: 'מדיניות פרטיות' },
+    lastUpdated: { de: "Zuletzt aktualisiert im Februar 2026", el: 'Τελευταία ενημέρωση: Φεβρουάριος 2026', en: 'Last updated: February 2026', ru: 'Последнее обновление: Февраль 2026', tr: 'Son güncelleme: Şubat 2026', bg: 'Последна актуализация: Февруари 2026', he: 'עדכון אחרון: פברואר 2026' },
 };
 
 export default async function PrivacyPage({ params }: { params: Promise<{ lang: Locale }> }) {
     const { lang } = await params;
     const isGreek = lang === 'el';
 
-    const content = isGreek ? (
+    const content = lang === 'de' ? (<><section className="mb-10"><h2 className="text-2xl font-serif mb-4">1. Einleitung</h2><p className="mb-4">Homevision IKE (wir, uns, unser) respektiert Ihre Privatsphäre und schützt Ihre personenbezogenen Daten gemäß der Datenschutz-Grundverordnung (DSGVO) (EU) 2016/679.</p></section><section className="mb-10"><h2 className="text-2xl font-serif mb-4">2. Welche Daten wir erheben</h2><p className="mb-4">Wir können folgende Daten erheben und verarbeiten.</p><ul className="list-disc pl-5 space-y-2 mb-4"><li>Identitätsdaten wie Vorname, Nachname und Steuerangaben.</li><li>Kontaktdaten wie E-Mail-Adresse, Telefonnummer und Immobilienadresse.</li><li>Finanzdaten wie Bankverbindungen für Ertragsauszahlungen.</li><li>Nutzungsdaten der Website über Cookies zur anonymen Analyse.</li></ul></section><section className="mb-10"><h2 className="text-2xl font-serif mb-4">3. Wie wir Ihre Daten verwenden</h2><p className="mb-4">Wir verwenden Ihre Daten ausschließlich für die folgenden Zwecke.</p><ul className="list-disc pl-5 space-y-2 mb-4"><li>Erbringung unserer Immobilienverwaltungsleistungen.</li><li>Kommunikation mit Ihnen zu Ihrer Immobilie.</li><li>Erfüllung unserer gesetzlichen und steuerlichen Pflichten.</li></ul></section><section className="mb-10"><h2 className="text-2xl font-serif mb-4">4. Ihre Rechte</h2><p className="mb-4">Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten. Für entsprechende Anfragen kontaktieren Sie uns unter info@homevision.gr.</p></section></>) : isGreek ? (
         <>
             <section className="mb-10">
                 <h2 className="text-2xl font-serif mb-4">1. Εισαγωγή</h2>
@@ -116,3 +116,4 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
         </main>
     );
 }
+

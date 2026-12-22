@@ -4,11 +4,11 @@ import * as React from 'react';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { cn } from '@/lib/utils';
-import { el, enUS, ru, tr, bg, he } from 'date-fns/locale';
+import { el, enUS, ru, tr, bg, he, de } from 'date-fns/locale';
 import type { Locale } from '@/i18n-config';
 
 // Locales mapping corresponding to our Supported locales
-const localeMap: Record<string, any> = {
+const localeMap: Record<string, any> = { de: de,
   el: el,
   en: enUS,
   ru: ru,
@@ -62,3 +62,4 @@ function CustomDatePicker({
 CustomDatePicker.displayName = 'CustomDatePicker';
 
 export { CustomDatePicker };
+

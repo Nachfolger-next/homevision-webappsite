@@ -17,6 +17,7 @@ import {
 import { t, Dictionary } from '@/lib/get-dictionary';
 
 interface BookingFormProps {
+    lang?: string;
     propertyName: string;
     propertyImage?: string;
     checkIn: string;
@@ -66,6 +67,7 @@ export default function BookingForm({
     success = false,
     confirmationId,
     dict,
+    lang = 'en',
 }: BookingFormProps) {
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
@@ -123,7 +125,7 @@ export default function BookingForm({
     };
 
     const formatDate = (dateStr: string) =>
-        new Date(dateStr).toLocaleDateString('en-GB', {
+        new Date(dateStr).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', {
             weekday: 'short',
             day: 'numeric',
             month: 'short',
@@ -529,7 +531,7 @@ export default function BookingForm({
 
                                 {lengthDiscount > 0 && (
                                     <div className="flex justify-between text-sm text-green-600">
-                                        <span>{lengthDiscountLabel || t(dict, 'booking.discount')}</span>
+                                        <span>{(lang === 'de' ? t(dict, 'booking.discount') : lengthDiscountLabel) || t(dict, 'booking.discount')}</span>
                                         <span>−{currency}{Math.round(lengthDiscount)}</span>
                                     </div>
                                 )}
@@ -576,3 +578,4 @@ export default function BookingForm({
         </motion.div>
     );
 }
+

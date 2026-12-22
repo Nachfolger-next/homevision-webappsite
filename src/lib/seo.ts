@@ -15,7 +15,7 @@ export const OG_IMAGE = {
     alt: 'Homevision',
 };
 
-const OG_LOCALE: Record<Locale, string> = {
+const OG_LOCALE: Record<Locale, string> = { de: "de_DE",
     el: 'el_GR',
     en: 'en_US',
     ru: 'ru_RU',
@@ -53,7 +53,7 @@ const PATHS: Record<PageKey, string> = {
 // Titles carry no brand suffix: the root layout template adds " | Homevision".
 // The home title is used as an absolute title and already contains the brand.
 const COPY: Record<PageKey, Record<Locale, Copy>> = {
-    home: {
+    home: { de: { title: "Homevision | Ferienwohnungsverwaltung in Thessaloniki", description: "Professionelle Verwaltung Ihrer Ferienwohnung in Thessaloniki. Dynamische Preise, Reinigung, G\u00E4stekommunikation und transparente Abrechnungen." },
         el: { title: 'Homevision | Διαχείριση Βραχυχρόνιας Μίσθωσης στη Θεσσαλονίκη', description: 'Επαγγελματική διαχείριση Airbnb και βραχυχρόνιας μίσθωσης στη Θεσσαλονίκη. Δυναμική τιμολόγηση, καθαρισμός, επικοινωνία με επισκέπτες και πλήρης διαφάνεια εσόδων.' },
         en: { title: 'Homevision | Premium Property Management in Greece', description: 'Maximize your property revenue with complete peace of mind. Premium short-term rental management, dynamic pricing and fully transparent operations in Thessaloniki.' },
         ru: { title: 'Homevision | Управление посуточной арендой в Греции', description: 'Профессиональное управление краткосрочной арендой в Салониках: динамическое ценообразование, уборка, общение с гостями и полная прозрачность доходов.' },
@@ -61,7 +61,7 @@ const COPY: Record<PageKey, Record<Locale, Copy>> = {
         bg: { title: 'Homevision | Управление на краткосрочни наеми в Гърция', description: 'Професионално управление на краткосрочни наеми в Солун: динамично ценообразуване, почистване, комуникация с гостите и пълна прозрачност на приходите.' },
         he: { title: 'Homevision | ניהול השכרה לטווח קצר ביוון', description: 'ניהול מקצועי של השכרה לטווח קצר בסלוניקי: תמחור דינמי, ניקיון, תקשורת עם אורחים ושקיפות מלאה בהכנסות.' },
     },
-    about: {
+    about: { de: { title: "\u00DCber uns", description: "Lernen Sie Homevision kennen. Unsere Geschichte, unsere Werte und unser Team f\u00FCr Ferienwohnungsverwaltung in Griechenland." },
         el: { title: 'Η Εταιρεία', description: 'Γνωρίστε την ομάδα της Homevision στη Θεσσαλονίκη: η ιστορία, οι αξίες και ο τρόπος που φροντίζουμε το ακίνητό σας σαν δικό μας.' },
         en: { title: 'About Us', description: 'Meet the team behind Homevision. Our story, values and mission to elevate short-term rental hospitality in Greece.' },
         ru: { title: 'О нас', description: 'Познакомьтесь с командой Homevision в Салониках: наша история, ценности и подход к управлению вашей недвижимостью.' },
@@ -69,7 +69,7 @@ const COPY: Record<PageKey, Record<Locale, Copy>> = {
         bg: { title: 'За нас', description: 'Запознайте се с екипа на Homevision в Солун: нашата история, ценности и подходът ни към вашия имот.' },
         he: { title: 'עלינו', description: 'הכירו את הצוות של Homevision בסלוניקי: הסיפור, הערכים והדרך שבה אנחנו מטפלים בנכס שלכם כאילו היה שלנו.' },
     },
-    services: {
+    services: { de: { title: "Leistungen und Preise", description: "Komplettverwaltung ab 15 %. Fordern Sie eine kostenlose Ertragsprognose an." },
         el: { title: 'Υπηρεσίες & Τιμές', description: 'Πλήρης Διαχείριση από 15%. Υπολογίστε δωρεάν τα έσοδα του ακινήτου σας.' },
         en: { title: 'Services & Pricing', description: 'Full Management from 15%. Get a free revenue estimate.' },
         ru: { title: 'Услуги и цены', description: 'Полное управление от 15%. Бесплатная оценка дохода.' },
@@ -77,7 +77,7 @@ const COPY: Record<PageKey, Record<Locale, Copy>> = {
         bg: { title: 'Услуги и цени', description: 'Пълно управление от 15%. Безплатна оценка на приходите.' },
         he: { title: 'שירותים ומחירים', description: 'ניהול מלא החל מ-15%. הערכת הכנסות חינם.' },
     },
-    management: {
+    management: { de: { title: "Airbnb-Verwaltung in Thessaloniki", description: "Wir \u00FCbernehmen Preise, Buchungen, G\u00E4stekommunikation und Reinigung f\u00FCr Ihre Ferienwohnung in Thessaloniki." },
         el: { title: 'Διαχείριση Airbnb στη Θεσσαλονίκη', description: 'Αναλαμβάνουμε τις τιμές, τις κρατήσεις, την επικοινωνία με τους επισκέπτες και τον καθαρισμό του διαμερίσματός σας στη Θεσσαλονίκη.' },
         en: { title: 'Airbnb management in Thessaloniki', description: 'We manage nightly rates, bookings, guest messages and cleaning for your short-term rental in Thessaloniki.' },
         ru: { title: 'Управление арендой в Салониках', description: 'Мы управляем ценами и бронированиями, общаемся с гостями и организуем уборку вашей квартиры в Салониках.' },
@@ -85,7 +85,7 @@ const COPY: Record<PageKey, Record<Locale, Copy>> = {
         bg: { title: 'Управление на имоти в Солун', description: 'Поемаме цените, резервациите, общуването с гостите и почистването на вашия апартамент за краткосрочно отдаване в Солун.' },
         he: { title: 'ניהול דירות נופש בסלוניקי', description: 'אנחנו מטפלים בתמחור הלילות, בהזמנות, בתקשורת עם האורחים ובניקיון הדירה שלכם להשכרה קצרת טווח בסלוניקי.' },
     },
-    portfolio: {
+    portfolio: { de: { title: "Unsere Unterk\u00FCnfte", description: "Entdecken Sie die Ferienwohnungen, die Homevision in Thessaloniki verwaltet." },
         el: { title: 'Επιλεγμένα Ακίνητα', description: 'Δείτε τα ακίνητα βραχυχρόνιας μίσθωσης που διαχειρίζεται η Homevision στη Θεσσαλονίκη.' },
         en: { title: 'Our Properties', description: 'Explore our curated portfolio of premium short-term rental properties in Thessaloniki.' },
         ru: { title: 'Портфолио', description: 'Объекты посуточной аренды под управлением Homevision в Салониках.' },
@@ -93,7 +93,7 @@ const COPY: Record<PageKey, Record<Locale, Copy>> = {
         bg: { title: 'Портфолио', description: 'Разгледайте имотите за краткосрочен наем, които Homevision управлява в Солун.' },
         he: { title: 'תיק נכסים', description: 'הנכסים להשכרה לטווח קצר ש-Homevision מנהלת בסלוניקי.' },
     },
-    contact: {
+    contact: { de: { title: "Kontakt", description: "Kontaktieren Sie Homevision. Kostenlose und unverbindliche Immobilienbewertung. Antwort innerhalb von 24 Stunden." },
         el: { title: 'Επικοινωνία', description: 'Επικοινωνήστε με τη Homevision. Δωρεάν αξιολόγηση ακινήτου χωρίς δέσμευση, απάντηση εντός 24 ωρών.' },
         en: { title: 'Contact Us', description: 'Get in touch with Homevision. Free property assessment, no commitment required. Response within 24 hours.' },
         ru: { title: 'Контакты', description: 'Свяжитесь с Homevision. Бесплатная оценка объекта без обязательств, ответ в течение 24 часов.' },
@@ -101,7 +101,7 @@ const COPY: Record<PageKey, Record<Locale, Copy>> = {
         bg: { title: 'Контакт', description: 'Свържете се с Homevision. Безплатна оценка на имота без ангажимент, отговор до 24 часа.' },
         he: { title: 'צור קשר', description: 'צרו קשר עם Homevision. הערכת נכס חינם וללא התחייבות, מענה תוך 24 שעות.' },
     },
-    journal: {
+    journal: { de: { title: "Journal rund um Ferienvermietung", description: "Einblicke, Markttrends und praktische Tipps f\u00FCr Eigent\u00FCmer von Ferienwohnungen in Griechenland." },
         el: { title: 'Journal: Νέα & Συμβουλές', description: 'Συμβουλές, τάσεις αγοράς και νέα για ιδιοκτήτες ακινήτων βραχυχρόνιας μίσθωσης στην Ελλάδα.' },
         en: { title: 'Journal: Hospitality Insights', description: 'Expert insights, market trends and actionable tips for short-term rental owners in Greece.' },
         ru: { title: 'Журнал', description: 'Советы, тренды рынка и новости для владельцев посуточной аренды в Греции.' },
@@ -109,7 +109,7 @@ const COPY: Record<PageKey, Record<Locale, Copy>> = {
         bg: { title: 'Журнал', description: 'Съвети, пазарни тенденции и новини за собственици на краткосрочни наеми в Гърция.' },
         he: { title: 'יומן', description: 'תובנות, מגמות שוק וטיפים לבעלי נכסים להשכרה לטווח קצר ביוון.' },
     },
-    properties: {
+    properties: { de: { title: "Ferienwohnungen in Thessaloniki", description: "Ferienwohnungen in Thessaloniki. Pr\u00FCfen Sie Ihre Reisedaten und fragen Sie Ihren Aufenthalt direkt bei Homevision an." },
         el: { title: 'Διαμερίσματα στη Θεσσαλονίκη', description: 'Διαμερίσματα στη Θεσσαλονίκη. Ελέγξτε ημερομηνίες και στείλτε αίτημα απευθείας στη Homevision.' },
         en: { title: 'Thessaloniki apartments', description: 'Thessaloniki apartments. Check dates and request a stay directly with Homevision.' },
         ru: { title: 'Апартаменты в Салониках', description: 'Апартаменты в Салониках. Выберите даты и отправьте запрос напрямую в Homevision.' },
@@ -117,7 +117,7 @@ const COPY: Record<PageKey, Record<Locale, Copy>> = {
         bg: { title: 'Апартаменти в Солун', description: 'Апартаменти в Солун. Проверете датите и изпратете запитване директно до Homevision.' },
         he: { title: 'דירות בסלוניקי', description: 'דירות בסלוניקי. בדקו תאריכים ושלחו בקשת הזמנה ישירות ל-Homevision.' },
     },
-    privacy: {
+    privacy: { de: { title: "Datenschutzerkl\u00E4rung", description: "Datenschutzerkl\u00E4rung und Informationen zum Datenschutz bei Homevision." },
         el: { title: 'Πολιτική Απορρήτου', description: 'Πολιτική Απορρήτου και προστασία δεδομένων της Homevision.' },
         en: { title: 'Privacy Policy', description: 'Privacy Policy and data protection for Homevision property management.' },
         ru: { title: 'Политика конфиденциальности', description: 'Политика конфиденциальности и защита данных Homevision.' },
@@ -125,7 +125,7 @@ const COPY: Record<PageKey, Record<Locale, Copy>> = {
         bg: { title: 'Политика за поверителност', description: 'Политика за поверителност и защита на данните на Homevision.' },
         he: { title: 'מדיניות פרטיות', description: 'מדיניות הפרטיות והגנת המידע של Homevision.' },
     },
-    terms: {
+    terms: { de: { title: "Nutzungsbedingungen", description: "Nutzungsbedingungen f\u00FCr die Dienstleistungen von Homevision." },
         el: { title: 'Όροι Χρήσης', description: 'Όροι Χρήσης και παροχής υπηρεσιών της Homevision.' },
         en: { title: 'Terms of Service', description: 'Terms of Service for Homevision property management services.' },
         ru: { title: 'Условия использования', description: 'Условия использования и предоставления услуг Homevision.' },
@@ -168,3 +168,4 @@ export function pageMetadata(key: PageKey, lang: string): Metadata {
         },
     };
 }
+

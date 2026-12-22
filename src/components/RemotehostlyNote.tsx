@@ -1,6 +1,10 @@
 import { Locale } from '@/i18n-config';
 
 const copy: Record<string, { text: string; cta: string }> = {
+    de: {
+        text: 'Möchten Sie nur die digitale Verwaltung (Nachrichten, Preise, Buchungen) abgeben und die Reinigung selbst organisieren?',
+        cta: 'Entdecken Sie Remotehostly, ab 129 € pro Monat und Unterkunft (inkl. MwSt.).',
+    },
     el: {
         text: 'Θέλετε μόνο ψηφιακή διαχείριση (μηνύματα, τιμές, κρατήσεις) και τους καθαρισμούς τους κανονίζετε εσείς;',
         cta: 'Δείτε το Remotehostly, από €129/μήνα ανά ακίνητο (με ΦΠΑ).',

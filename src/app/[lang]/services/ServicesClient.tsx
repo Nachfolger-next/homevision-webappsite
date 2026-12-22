@@ -321,8 +321,8 @@ export default function ServicesClient({ lang, dict }: { lang: Locale, dict: Dic
                                 <ShieldCheck size={28} strokeWidth={1.5} />
                             </div>
                             <div>
-                                <h4 className="font-serif text-lg tracking-[-0.02em] text-[#0F0F0F] mb-0.5">{lang === 'el' ? 'Εγγύηση Μηδενικού Ρίσκου' : 'Zero-Risk Guarantee'}</h4>
-                                <p className="text-sm text-[var(--color-neutral-500)] leading-relaxed max-w-sm">{lang === 'el' ? 'Χωρίς κρυφές χρεώσεις, κόστος εγγραφής ή μακροχρόνια συμβόλαια. Πληρωνόμαστε μόνο όταν πληρώνεστε εσείς.' : 'No hidden fees, setup costs, or lock-in contracts. We get paid only when you get paid.'}</p>
+                                <h4 className="font-serif text-lg tracking-[-0.02em] text-[#0F0F0F] mb-0.5">{lang === 'el' ? 'Εγγύηση Μηδενικού Ρίσκου' : lang === 'de' ? 'Ohne Risiko' : 'Zero-Risk Guarantee'}</h4>
+                                <p className="text-sm text-[var(--color-neutral-500)] leading-relaxed max-w-sm">{lang === 'el' ? 'Χωρίς κρυφές χρεώσεις, κόστος εγγραφής ή μακροχρόνια συμβόλαια. Πληρωνόμαστε μόνο όταν πληρώνεστε εσείς.' : lang === 'de' ? 'Keine versteckten Gebühren, Einrichtungskosten oder langfristigen Verträge. Wir werden nur bezahlt, wenn Sie Einnahmen erzielen.' : 'No hidden fees, setup costs, or lock-in contracts. We get paid only when you get paid.'}</p>
                             </div>
                         </div>
                     </motion.div>
