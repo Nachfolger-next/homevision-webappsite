@@ -1,3 +1,4 @@
+import { collectionPaths, collectionStays, type CollectionKind } from '@/lib/stay-collections';
 import { collectionPath, twoBedrooms } from '@/lib/two-bedroom';
 import { SITE_URL } from '@/lib/seo';
 import { MetadataRoute } from 'next';
@@ -85,6 +86,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                 sitemapEntries.push({
                     url: `${baseUrl}/${locale}${collectionPath}`,
                     alternates: { languages: absoluteLanguages(getAlternates(collectionPath, locale).languages) },
+                });
+            }
+        }
+        for (const kind of Object.keys(collectionPaths) as CollectionKind[]) {
+            if (collectionStays(listings, kind, 'en').length < 2) continue;
+            const path = collectionPaths[kind];
+            for (const locale of i18n.locales) {
+                sitemapEntries.push({
+                    url: `${baseUrl}/${locale}${path}`,
+                    alternates: { languages: absoluteLanguages(getAlternates(path, locale).languages) },
                 });
             }
         }
