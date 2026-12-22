@@ -26,7 +26,7 @@ const content = {
         bg: 'Колекция от уникални жилища, които управляваме.',
         he: 'אוסף של מגורים ייחודיים שאנו מנהלים.',
     },
-    statProperties: { de: "Verwaltete Immobilien", el: 'Ακίνητα', en: 'Properties Managed', ru: 'Объектов', tr: 'Mülk', bg: 'Имоти', he: 'נכסים מנוהלים' },
+    statProperties: { de: "Betreut seit 2023", el: 'Ακίνητα από το 2023', en: 'Managed since 2023', ru: 'Объектов с 2023', tr: '2023’ten beri mülk', bg: 'Имоти от 2023', he: 'נכסים מאז 2023' },
     statCheckins: { de: "G\u00E4steank\u00FCnfte", el: 'Check-ins', en: 'Guest Check-ins', ru: 'Заселений', tr: 'Misafir Girişi', bg: 'Настанявания', he: 'כניסות אורחים' },
     statLocations: { de: "Standorte", el: 'Τοποθεσίες', en: 'Locations', ru: 'Локации', tr: 'Lokasyon', bg: 'Локации', he: 'מיקומים' },
     statRating: { de: "Durchschnittliche G\u00E4stebewertung", el: 'Μέση Βαθμολογία', en: 'Average Guest Rating', ru: 'Средний рейтинг', tr: 'Ort. Misafir Puanı', bg: 'Среден рейтинг', he: 'דירוג ממוצע' },
@@ -65,7 +65,7 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
         { value: '50+', label: getLocalized(content.statProperties, lang) },
         { value: '3,000+', label: getLocalized(content.statCheckins, lang) },
         { value: 'Thessaloniki & Islands', label: getLocalized(content.statLocations, lang) },
-        { value: '4.9', label: getLocalized(content.statRating, lang) },
+        { value: '4.8', label: getLocalized(content.statRating, lang) },
     ];
 
     const pillars = [

@@ -29,7 +29,6 @@ export type PageKey =
     | 'home'
     | 'about'
     | 'services'
-    | 'digital'
     | 'management'
     | 'portfolio'
     | 'contact'
@@ -42,7 +41,6 @@ const PATHS: Record<PageKey, string> = {
     home: '',
     about: '/about',
     services: '/services',
-    digital: '/digital',
     management: '/management',
     portfolio: '/portfolio',
     contact: '/contact',
@@ -71,21 +69,13 @@ const COPY: Record<PageKey, Record<Locale, Copy>> = {
         bg: { title: 'За нас', description: 'Запознайте се с екипа на Homevision в Солун: нашата история, ценности и подходът ни към вашия имот.' },
         he: { title: 'עלינו', description: 'הכירו את הצוות של Homevision בסלוניקי: הסיפור, הערכים והדרך שבה אנחנו מטפלים בנכס שלכם כאילו היה שלנו.' },
     },
-    services: { de: { title: "Leistungen und Preise", description: "Komplettverwaltung ab 15 %, digitale Verwaltung f\u00FCr 149 \u20AC pro Unterkunft und Monat und Meldeservice ab 19 \u20AC. Kostenlose Ertragsprognose anfordern." },
-        el: { title: 'Υπηρεσίες & Τιμές', description: 'Πλήρης Διαχείριση από 15%, Ψηφιακή Διαχείριση €149/μήνα ανά ακίνητο και Συμμόρφωση (ΑΜΑ, ΑΑΔΕ, ΤΑΚΚ, αποδείξεις) από €19. Υπολογίστε δωρεάν τα έσοδα του ακινήτου σας.' },
-        en: { title: 'Services & Pricing', description: 'Full Management from 15%, Digital Management €149 per listing per month, and Greek compliance (AMA, AADE, ΤΑΚΚ, receipts) from €19. Get a free revenue estimate.' },
-        ru: { title: 'Услуги и цены', description: 'Полное управление от 15%, цифровое управление €149 за объект в месяц и соответствие закону (AMA, AADE, ΤΑΚΚ, чеки) от €19. Бесплатная оценка дохода.' },
-        tr: { title: 'Hizmetler ve Fiyatlar', description: 'Tam Yönetim %15’ten başlayan oranlarla, Dijital Yönetim mülk başına aylık €149 ve Yunan mevzuatına uyumluluk (AMA, AADE, ΤΑΚΚ, makbuzlar) €19’dan başlayan fiyatlarla.' },
-        bg: { title: 'Услуги и цени', description: 'Пълно управление от 15%, дигитално управление €149 на имот на месец и съответствие (AMA, AADE, ΤΑΚΚ, бележки) от €19. Безплатна оценка на приходите.' },
-        he: { title: 'שירותים ומחירים', description: 'ניהול מלא החל מ-15%, ניהול דיגיטלי €149 לנכס לחודש, וציות לחוק היווני (AMA, AADE, ΤΑΚΚ, קבלות) החל מ-€19. הערכת הכנסות חינם.' },
-    },
-    digital: { de: { title: "Digitale Ferienwohnungsverwaltung", description: "Verwaltung aus der Ferne mit dynamischen Preisen, G\u00E4stekommunikation rund um die Uhr, Buchungsverwaltung und Berichten f\u00FCr 149 \u20AC pro Unterkunft und Monat." },
-        el: { title: 'Ψηφιακή Διαχείριση Ακινήτου', description: 'Απομακρυσμένη διαχείριση με δυναμική τιμολόγηση, επικοινωνία 24/7 με επισκέπτες, διαχείριση κρατήσεων και αναφορές απόδοσης, με σταθερή χρέωση €149 ανά ακίνητο τον μήνα.' },
-        en: { title: 'Digital Property Management', description: 'Remote property management with dynamic pricing, 24/7 guest communication, booking management and performance reporting, for a flat €149 per listing per month.' },
-        ru: { title: 'Цифровое управление недвижимостью', description: 'Удалённое управление: динамические цены, связь с гостями 24/7, управление бронированиями и отчёты за фиксированные €149 за объект в месяц.' },
-        tr: { title: 'Dijital Mülk Yönetimi', description: 'Dinamik fiyatlandırma, 7/24 misafir iletişimi, rezervasyon yönetimi ve performans raporlarıyla uzaktan mülk yönetimi; mülk başına aylık sabit €149.' },
-        bg: { title: 'Дигитално управление на имоти', description: 'Дистанционно управление с динамични цени, комуникация с гости 24/7, управление на резервации и отчети срещу фиксирани €149 на имот на месец.' },
-        he: { title: 'ניהול נכסים דיגיטלי', description: 'ניהול מרחוק עם תמחור דינמי, תקשורת עם אורחים 24/7, ניהול הזמנות ודוחות ביצועים, בתשלום קבוע של €149 לנכס לחודש.' },
+    services: { de: { title: "Leistungen und Preise", description: "Komplettverwaltung ab 15 %. Fordern Sie eine kostenlose Ertragsprognose an." },
+        el: { title: 'Υπηρεσίες & Τιμές', description: 'Πλήρης Διαχείριση από 15%. Υπολογίστε δωρεάν τα έσοδα του ακινήτου σας.' },
+        en: { title: 'Services & Pricing', description: 'Full Management from 15%. Get a free revenue estimate.' },
+        ru: { title: 'Услуги и цены', description: 'Полное управление от 15%. Бесплатная оценка дохода.' },
+        tr: { title: 'Hizmetler ve Fiyatlar', description: 'Tam Yönetim %15’ten başlayan oranlarla. Ücretsiz gelir tahmini alın.' },
+        bg: { title: 'Услуги и цени', description: 'Пълно управление от 15%. Безплатна оценка на приходите.' },
+        he: { title: 'שירותים ומחירים', description: 'ניהול מלא החל מ-15%. הערכת הכנסות חינם.' },
     },
     management: { de: { title: "Airbnb-Verwaltung in Thessaloniki", description: "Wir \u00FCbernehmen Preise, Buchungen, G\u00E4stekommunikation und Reinigung f\u00FCr Ihre Ferienwohnung in Thessaloniki." },
         el: { title: 'Διαχείριση Airbnb στη Θεσσαλονίκη', description: 'Αναλαμβάνουμε τις τιμές, τις κρατήσεις, την επικοινωνία με τους επισκέπτες και τον καθαρισμό του διαμερίσματός σας στη Θεσσαλονίκη.' },

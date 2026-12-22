@@ -12,7 +12,7 @@
   "hero.location.athens": "אתונה",
   "hero.location.islands": "איים",
   "hero.discover": "גלו",
-  "trustbar.properties": "נכסים מנוהלים",
+  "trustbar.properties": "נכסים מאז 2023",
   "trustbar.rating": "דירוג אורחים",
   "trustbar.checkins": "כניסות אורחים",
   "trustbar.occupancy": "שיעור תפוסה",
@@ -75,16 +75,12 @@
   "revcalc.location.islands": "האיים היווניים",
   "revcalc.location.coastal": "אתר נופש חופי",
   "revcalc.location.unknown": "יוון",
-  "servicebundles.title": "שני דרכים לעבוד איתנו",
-  "servicebundles.subtitle": "בחרו את רמת התמיכה המתאימה — מניהול מלא ועד אופטימיזציית הכנסות מרחוק.",
+  "servicebundles.title": "ניהול מלא",
+  "servicebundles.subtitle": "ניהול נכס מקצה לקצה בסלוניקי — מקבלת האורחים ועד התחזוקה.",
   "servicebundles.full.tab": "ניהול מלא",
   "servicebundles.full.title": "ניהול מלא",
   "servicebundles.full.desc": "ניהול נכסים מקצה לקצה. אנחנו מטפלים בהכל — מכניסת אורחים ועד תחזוקה.",
   "servicebundles.full.cta": "למידע נוסף",
-  "servicebundles.digital.tab": "ניהול דיגיטלי",
-  "servicebundles.digital.title": "ניהול דיגיטלי",
-  "servicebundles.digital.desc": "אופטימיזציית הכנסות מרחוק. אנחנו מטפלים בתמחור, מודעות ותקשורת — אתם מטפלים בנכס.",
-  "servicebundles.digital.cta": "למידע נוסף",
   "transparency.label": "לוח בקרה",
   "transparency.title": "שקיפות מלאה",
   "transparency.subtitle": "עם פורטל הבעלים של Hostaway, אתם שומרים על שליטה מלאה בנכס.",
@@ -120,7 +116,6 @@
   "footer.services": "שירותים",
   "footer.owners": "בעלים",
   "footer.fullManagement": "ניהול מלא",
-  "footer.digitalManagement": "ניהול דיגיטלי",
   "footer.revenueCalculator": "מחשבון הכנסות",
   "footer.contact": "צור קשר",
   "footer.address": "סלוניקי, יוון",
@@ -198,16 +193,6 @@
   "management.title": "ניהול מלא",
   "management.subtitle": "אנחנו דואגים לכל דבר — מתקשורת עם אורחים ועד ניקיון — כך שהנכס שלכם מרוויח יותר בזמן שאתם עושים פחות.",
   "management.cta": "הערכה חינם",
-  "digital.title": "ניהול דיגיטלי. בכל מקום ביוון.",
-  "digital.subtitle": "ניהול הכנסות מקצועי ותקשורת 24/7 לנכס שלכם.",
-  "digital.cta": "חשבו את ההכנסות שלכם",
-  "digital.whyDigital": "למה דיגיטלי?",
-  "digital.readyToStart": "מוכנים להתחיל?",
-  "digital.contactDesc": "צרו קשר היום להערכת נכס חינם.",
-  "digital.contactUs": "צרו קשר",
-  "digital.tag1": "Airbnb Superhost Skills",
-  "digital.tag2": "Booking.com Experts",
-  "digital.tag3": "VRBO Premier",
   "about.title": "הסיפור שלנו",
   "about.subtitle": "מעלים את האירוח לרמת אמנות",
   "about.philosophy": "פילוסופיה",
@@ -230,7 +215,7 @@
   "about.team": "הצוות",
   "about.teamSubtitle": "מאחורי כל חוויה יוצאת דופן עומד צוות שאכפת לו.",
   "about.role.founderCeo": "מייסד ומנכ\"ל",
-  "about.bio.andreas": "למעלה מעשור של ניסיון באירוח וניהול נדל\"ן ביוון.",
+  "about.bio.andreas": "אירוח וניהול נדל\"ן ביוון.",
   "about.role.headOps": "מנהלת תפעול",
   "about.bio.maria": "מוודאת שכל נכס פועל בסטנדרטים של 5 כוכבים.",
   "about.role.headDigital": "מנהל דיגיטלי",
@@ -239,10 +224,10 @@
   "about.timeline.founded": "הקמה",
   "about.timeline.foundedDesc": "התחלנו עם נכס אחד במרכז ההיסטורי של סלוניקי.",
   "about.timeline.growth": "צמיחה",
-  "about.timeline.growthDesc": "צמיחה מהירה ל-30+ נכסים. השקת פורטל בעלים ושירות ניהול דיגיטלי.",
+  "about.timeline.growthDesc": "צמיחה מהירה ל-30+ נכסים. השקת פורטל בעלים.",
   "about.timeline.today": "היום",
-  "about.timeline.todayDesc": "50+ נכסים מנוהלים, סלוניקי והאיים היווניים, 3,000+ כניסות אורחים.",
-  "about.stat.properties": "נכסים",
+  "about.timeline.todayDesc": "50+ נכסים בניהול מאז 2023, סלוניקי והאיים היווניים, 3,000+ כניסות אורחים.",
+  "about.stat.properties": "נכסים מאז 2023",
   "about.stat.rating": "דירוג",
   "about.stat.checkins": "כניסות",
   "about.stat.support": "תמיכה",
@@ -262,7 +247,7 @@
   "contactform.send": "שלח הודעה",
   "portfoliopage.title": "תיק עבודות נבחר",
   "portfoliopage.subtitle": "אוסף של מגורים ייחודיים שאנו מנהלים.",
-  "portfoliopage.stat.properties": "נכסים מנוהלים",
+  "portfoliopage.stat.properties": "נכסים מאז 2023",
   "portfoliopage.stat.checkins": "כניסות אורחים",
   "portfoliopage.stat.locations": "מיקומים",
   "portfoliopage.stat.rating": "דירוג ממוצע",
@@ -360,7 +345,7 @@
   "booking.step4Confirmed": "ההזמנה אושרה — הכול מוכן!",
   "services": {
     "title": "השירותים שלנו",
-    "subtitle": "שלוש דרכים לעבוד איתנו, מטרה אחת: התשואה המקסימלית מהנכס שלכם.",
+    "subtitle": "ניהול מלא, מטרה אחת: התשואה המקסימלית מהנכס שלכם.",
     "steps": [
       {
         "num": "01",
@@ -395,46 +380,12 @@
           "גישה לפורטל",
           "אתר הזמנות ישירות"
         ]
-      },
-      "digital": {
-        "label": "ניהול דיגיטלי",
-        "desc": "לבעלים שרוצים לחסוך זמן בתקשורת.",
-        "features": [
-          "ניהול הזמנות",
-          "תמחור דינמי",
-          "תקשורת 24/7",
-          "יצירת מודעה",
-          "סנכרון יומנים",
-          "דוחות ביצועים",
-          "גישה לפורטל",
-          "אתר הזמנות ישירות"
-        ]
-      },
-      "compliance": {
-        "label": "ציות בלבד",
-        "desc": "אתם מנהלים בעצמכם את Airbnb ו-Booking.com. אנחנו מטפלים ברשויות המס.",
-        "features": [
-          "רישום במרשם ההשכרה לטווח קצר (AMA)",
-          "הצהרת שהייה קצרה ל-AADE על כל הזמנה",
-          "חישוב אגרת האקלים (ΤΑΚΚ)",
-          "קבלות וחשבוניות חוקיות דרך myDATA",
-          "איסוף פרטי אורחים",
-          "עובד עם חשבונות ה-Airbnb וה-Booking.com שלכם"
-        ]
       }
     },
     "faqs": [
       {
         "q": "כמה עולים השירותים שלכם?",
-        "a": "ניהול מלא מתחיל מ-15% מההכנסות; השיעור הסופי נקבע לאחר הערכה חינם של הנכס. ניהול דיגיטלי עולה €149 קבוע לנכס לחודש. ציות הוא תוספת של €19 לניהול הדיגיטלי, או €49 לנכס לחודש כשירות עצמאי ועוד €49 חד-פעמי להקמה. המחירים אינם כוללים מע״מ."
-      },
-      {
-        "q": "מה כולל שירות הציות?",
-        "a": "אנחנו רושמים את הנכס במרשם ההשכרה לטווח קצר (AMA), מגישים ל-AADE הצהרה על כל הזמנה, מחשבים את אגרת האקלים (ΤΑΚΚ) ומנפיקים קבלות חוקיות דרך myDATA. זה עובד גם אם אתם מנהלים בעצמכם את Airbnb ו-Booking.com. איננו נותנים ייעוץ מס ואיננו מגישים דוחות מס הכנסה או מע״מ — אלה נשארים אצל רואה החשבון שלכם."
-      },
-      {
-        "q": "אפשר לעבור בין תוכניות?",
-        "a": "בוודאי. ניתן לשדרג או לשנמך בכל עת ללא קנסות."
+        "a": "ניהול מלא מתחיל מ-15% מההכנסות; השיעור הסופי נקבע לאחר הערכה חינם של הנכס. המחירים אינם כוללים מע״מ."
       },
       {
         "q": "כמה מהר אפשר להתחיל?",
@@ -494,15 +445,8 @@
     "pricing": {
       "from": "החל מ-",
       "ofRevenue": "מההכנסות",
-      "perListing": "/ נכס / חודש",
       "plusVat": "+ מע״מ",
-      "fullNote": "השיעור הסופי נקבע לאחר הערכת נכס חינם.",
-      "digitalNote": "תשלום קבוע. כל הגידול בהכנסות נשאר אצלכם.",
-      "complianceNote": "+ €49 חד-פעמי להקמה (רישום AMA וחיבור).",
-      "addonTitle": "תוספת ציות",
-      "addonPrice": "+ €19 / נכס / חודש",
-      "addonDesc": "אנחנו מטפלים ב-AMA, בהצהרות השהייה הקצרה ל-AADE, באגרת האקלים (ΤΑΚΚ) ובקבלות. זמין עם ניהול דיגיטלי.",
-      "recommendedAddon": "מומלץ"
+      "fullNote": "השיעור הסופי נקבע לאחר הערכת נכס חינם."
     }
   },
   "property.whereYouWillSleep": "איפה תישנו",

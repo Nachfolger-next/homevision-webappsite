@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import VideoBackground from '@/components/VideoBackground';
 import QualityInspection from '@/components/QualityInspection';
+import RemotehostlyNote from '@/components/RemotehostlyNote';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
@@ -35,21 +36,21 @@ const content = {
         },
     },
     intro: {
-        heading: { de: "Vollst\u00E4ndige Verwaltung oder Betreuung aus der Ferne?",
-            "el": "Πλήρης ή απομακρυσμένη διαχείριση;",
-            "en": "Full or remote management?",
-            "ru": "Полное или удалённое управление?",
-            "tr": "Tam yönetim mi, uzaktan yönetim mi?",
-            "bg": "Пълно или дистанционно управление?",
-            "he": "ניהול מלא או ניהול מרחוק?"
+        heading: { de: "Komplettverwaltung in Thessaloniki",
+            "el": "Πλήρης διαχείριση στη Θεσσαλονίκη",
+            "en": "Full management in Thessaloniki",
+            "ru": "Полное управление в Салониках",
+            "tr": "Selanik’te tam yönetim",
+            "bg": "Пълно управление в Солун",
+            "he": "ניהול מלא בסלוניקי"
         },
-        text: { de: "Bei der Komplettverwaltung koordinieren wir Reinigung, W\u00E4sche und Wartung zwischen den Aufenthalten. Wenn Sie bereits ein Reinigungsteam und einen Handwerker vor Ort haben, \u00FCbernehmen wir Preise, Kalender und G\u00E4stekommunikation aus der Ferne.",
-            "el": "Αν θέλετε να αναλάβουμε και τις εργασίες στο ακίνητο, η πλήρης διαχείριση περιλαμβάνει τον συντονισμό της καθαριότητας, του ιματισμού και της συντήρησης ανάμεσα στις κρατήσεις. Αν έχετε ήδη δικό σας συνεργείο και τεχνικό, δείτε την απομακρυσμένη διαχείριση για τις τιμές, το ημερολόγιο και τα μηνύματα των επισκεπτών.",
-            "en": "Choose full management if you want us to coordinate cleaning, linen and maintenance between bookings. If you already have local cleaners and a maintenance contact, explore remote management for pricing, calendars and guest messages.",
-            "ru": "При полном управлении мы организуем уборку, смену белья и обслуживание между заездами. Если у вас уже есть уборщики и мастер, рассмотрите удалённое управление ценами, календарём и перепиской с гостями.",
-            "tr": "Konaklamalar arasında temizlik, çarşaf değişimi ve bakımı da koordine etmemizi istiyorsanız tam yönetimi seçin. Kendi temizlik ekibiniz ve teknik servisiniz varsa fiyatlandırma, takvim ve misafir mesajları için uzaktan yönetimi inceleyin.",
-            "bg": "При пълно управление координираме почистването, смяната на бельото и поддръжката между резервациите. Ако вече имате местен екип и техник, разгледайте дистанционното управление на цените, календара и съобщенията от гости.",
-            "he": "בניהול מלא אנחנו מתאמים את הניקיון, החלפת המצעים והתחזוקה בין ההזמנות. אם כבר יש לכם צוות ניקיון ואיש תחזוקה מקומי, תוכלו לבחור בניהול מרחוק של המחירים, לוח ההזמנות והתקשורת עם האורחים."
+        text: { de: "Die Komplettverwaltung umfasst Reinigung, Wäscheservice und Wartung zwischen den Aufenthalten sowie Preise, Kalender und Gästekommunikation.",
+            "el": "Η πλήρης διαχείριση περιλαμβάνει τον συντονισμό της καθαριότητας, του ιματισμού και της συντήρησης ανάμεσα στις κρατήσεις, μαζί με τις τιμές, το ημερολόγιο και τα μηνύματα των επισκεπτών.",
+            "en": "Full management covers cleaning, linen and maintenance between bookings, together with pricing, calendars and guest messages.",
+            "ru": "Полное управление включает уборку, смену белья и обслуживание между заездами, а также цены, календарь и переписку с гостями.",
+            "tr": "Tam yönetim; konaklamalar arasında temizlik, çarşaf değişimi ve bakımın yanı sıra fiyatlandırma, takvim ve misafir mesajlarını kapsar.",
+            "bg": "Пълното управление включва почистване, смяна на бельо и поддръжка между резервациите, както и цени, календар и съобщения от гости.",
+            "he": "ניהול מלא כולל ניקיון, החלפת מצעים ותחזוקה בין ההזמנות, יחד עם תמחור, לוח הזמנות ותקשורת עם האורחים."
         },
         fees: { de: "Leistungen und Geb\u00FChren",
             "el": "Υπηρεσίες και χρεώσεις",
@@ -58,14 +59,6 @@ const content = {
             "tr": "Hizmetler ve ücretler",
             "bg": "Услуги и цени",
             "he": "שירותים ומחירים"
-        },
-        remote: { de: "Verwaltung aus der Ferne",
-            "el": "Απομακρυσμένη διαχείριση",
-            "en": "Remote management",
-            "ru": "Удалённое управление",
-            "tr": "Uzaktan yönetim",
-            "bg": "Дистанционно управление",
-            "he": "ניהול מרחוק"
         },
     },
 };
@@ -152,8 +145,8 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
                     </p>
                     <div className="mt-8 flex justify-center flex-wrap gap-6 text-[var(--color-accent-dark)] underline underline-offset-4">
                         <Link href={`/${lang}/services`}>{content.intro.fees[lang]}</Link>
-                        <Link href={`/${lang}/digital`}>{content.intro.remote[lang]}</Link>
                     </div>
+                    <RemotehostlyNote lang={lang} className="mt-6 text-left" />
                 </div>
             </section>
 

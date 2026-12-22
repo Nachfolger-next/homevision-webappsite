@@ -28,6 +28,13 @@ const nextConfig: NextConfig = {
       // 301 (not 308). Must be listed here so they run before the proxy
       // locale-prefixes an unknown path into a 404.
       ...buildLegacyRedirects(),
+      // Digital / remote-only management now lives on Remotehostly.
+      { source: '/digital', destination: 'https://remotehostly.com', statusCode: 301 },
+      { source: '/digital/', destination: 'https://remotehostly.com', statusCode: 301 },
+      { source: '/el/digital', destination: 'https://remotehostly.com/?lang=el', statusCode: 301 },
+      { source: '/el/digital/', destination: 'https://remotehostly.com/?lang=el', statusCode: 301 },
+      { source: '/:lang(en|ru|tr|bg|he|de)/digital', destination: 'https://remotehostly.com', statusCode: 301 },
+      { source: '/:lang(en|ru|tr|bg|he|de)/digital/', destination: 'https://remotehostly.com', statusCode: 301 },
       // Previously submitted WordPress sitemap. Never send a crawler through locale negotiation.
       { source: '/sitemap_index.xml', destination: '/sitemap.xml', permanent: true },
       {

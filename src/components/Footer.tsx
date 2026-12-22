@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Locale } from '@/i18n-config';
+import { remotehostlyHref } from '@/components/RemotehostlyNote';
 
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';
 
@@ -12,7 +13,6 @@ const labels = {
     services: { de: "Leistungen", el: 'Υπηρεσίες', en: 'Services', ru: 'Услуги', tr: 'Hizmetler', bg: 'Услуги', he: 'שירותים' },
     owners: { de: "Eigent\u00FCmer", el: 'Ιδιοκτήτες', en: 'Owners', ru: 'Владельцам', tr: 'Sahipler', bg: 'За собственици', he: 'בעלים' },
     fullManagement: { de: "Komplettverwaltung", el: 'Πλήρης Διαχείριση', en: 'Full Management', ru: 'Полное управление', tr: 'Tam Yönetim', bg: 'Пълно управление', he: 'ניהול מלא' },
-    digitalManagement: { de: "Digitale Verwaltung", el: 'Digital Διαχείριση', en: 'Digital Management', ru: 'Цифровое управление', tr: 'Dijital Yönetim', bg: 'Дигитално управление', he: 'ניהול דיגיטלי' },
     revenueCalculator: { de: "Ertragsrechner", el: 'Υπολογιστής Εσόδων', en: 'Revenue Calculator', ru: 'Калькулятор дохода', tr: 'Gelir Hesaplayıcı', bg: 'Калкулатор на приходи', he: 'מחשבון הכנסות' },
     contact: { de: "Kontakt", el: 'Επικοινωνία', en: 'Contact', ru: 'Контакты', tr: 'İletişim', bg: 'Контакт', he: 'צור קשר' },
     address: { de: "Thessaloniki, Griechenland", el: 'Θεσσαλονίκη, Ελλάδα', en: 'Thessaloniki, Greece', ru: 'Салоники, Греция', tr: 'Selanik, Yunanistan', bg: 'Солун, Гърция', he: 'סלוניקי, יוון' },
@@ -62,7 +62,7 @@ export default function Footer({ lang = 'en' as Locale }: { lang?: Locale }) {
                         <span className="text-[10px] uppercase tracking-[0.2em] text-white/25 font-medium mb-4 block">{getLocalized(labels.owners, lang)}</span>
                         <ul className="space-y-3">
                             <li><Link href={`/${lang}/management`} className="text-sm hover:text-white transition-colors">{getLocalized(labels.fullManagement, lang)}</Link></li>
-                            <li><Link href={`/${lang}/digital`} className="text-sm hover:text-white transition-colors">{getLocalized(labels.digitalManagement, lang)}</Link></li>
+                            <li><a href={remotehostlyHref(lang)} className="text-sm hover:text-white transition-colors">Remotehostly</a></li>
                             <li><Link href={`/${lang}#calculator`} className="text-sm hover:text-white transition-colors">{getLocalized(labels.revenueCalculator, lang)}</Link></li>
                         </ul>
                     </div>

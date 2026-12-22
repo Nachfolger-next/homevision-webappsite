@@ -12,7 +12,7 @@
   "hero.location.athens": "Athen",
   "hero.location.islands": "Inseln",
   "hero.discover": "Entdecken",
-  "trustbar.properties": "Verwaltete Immobilien",
+  "trustbar.properties": "Betreut seit 2023",
   "trustbar.rating": "Gästebewertung",
   "trustbar.checkins": "Gästeankünfte",
   "trustbar.occupancy": "Auslastung",
@@ -75,16 +75,12 @@
   "revcalc.location.islands": "Griechische Inseln",
   "revcalc.location.coastal": "Küstenort",
   "revcalc.location.unknown": "Griechenland",
-  "servicebundles.title": "Zwei Möglichkeiten der Zusammenarbeit",
-  "servicebundles.subtitle": "Wählen Sie die passende Betreuung, von der Komplettverwaltung bis zur Ertragsoptimierung aus der Ferne.",
+  "servicebundles.title": "Komplettverwaltung",
+  "servicebundles.subtitle": "Umfassende Immobilienverwaltung in Thessaloniki – vom Check-in bis zur Wartung.",
   "servicebundles.full.tab": "Komplettverwaltung",
   "servicebundles.full.title": "Komplettverwaltung",
   "servicebundles.full.desc": "Umfassende Immobilienverwaltung. Wir übernehmen Anreise, Reinigung, Wartung und die tägliche Betreuung.",
   "servicebundles.full.cta": "Mehr erfahren",
-  "servicebundles.digital.tab": "Digitale Verwaltung",
-  "servicebundles.digital.title": "Digitale Verwaltung",
-  "servicebundles.digital.desc": "Ertragsoptimierung aus der Ferne. Wir übernehmen Preise, Inserate und Gästekommunikation. Sie betreuen die Immobilie vor Ort.",
-  "servicebundles.digital.cta": "Mehr erfahren",
   "transparency.label": "Eigentümerportal",
   "transparency.title": "Vollständige Transparenz",
   "transparency.subtitle": "Mit unserem Hostaway-Eigentümerportal behalten Sie Ihre Immobilie im Blick.",
@@ -120,7 +116,6 @@
   "footer.services": "Leistungen",
   "footer.owners": "Eigentümer",
   "footer.fullManagement": "Komplettverwaltung",
-  "footer.digitalManagement": "Digitale Verwaltung",
   "footer.revenueCalculator": "Ertragsrechner",
   "footer.contact": "Kontakt",
   "footer.address": "Thessaloniki, Griechenland",
@@ -198,16 +193,6 @@
   "management.title": "Komplettverwaltung",
   "management.subtitle": "Wir übernehmen Gästekommunikation und Reinigung, damit Ihre Immobilie mehr einbringt und Sie Zeit gewinnen.",
   "management.cta": "Kostenlose Bewertung anfordern",
-  "digital.title": "Digitale Verwaltung in ganz Griechenland.",
-  "digital.subtitle": "Professionelle Ertragssteuerung und Gästekommunikation rund um die Uhr für Ihre Immobilie.",
-  "digital.cta": "Ihren Ertrag berechnen",
-  "digital.whyDigital": "Warum digitale Verwaltung?",
-  "digital.readyToStart": "Bereit für den Start?",
-  "digital.contactDesc": "Kontaktieren Sie uns für eine kostenlose Bewertung Ihrer Immobilie.",
-  "digital.contactUs": "Kontakt",
-  "digital.tag1": "Airbnb-Superhost-Erfahrung",
-  "digital.tag2": "Booking.com-Experten",
-  "digital.tag3": "VRBO Premier",
   "about.title": "Unsere Geschichte",
   "about.subtitle": "Gastfreundschaft mit Liebe zum Detail",
   "about.philosophy": "Unsere Philosophie",
@@ -230,7 +215,7 @@
   "about.team": "Unser Team",
   "about.teamSubtitle": "Hinter einem gelungenen Aufenthalt steht ein engagiertes Team.",
   "about.role.founderCeo": "Gründer und Geschäftsführer",
-  "about.bio.andreas": "Mehr als zehn Jahre Erfahrung in Gastgewerbe und Immobilienverwaltung in Griechenland.",
+  "about.bio.andreas": "Gastgewerbe und Immobilienverwaltung in ganz Griechenland.",
   "about.role.headOps": "Leitung Betrieb",
   "about.bio.maria": "Verantwortlich für Qualitätskontrolle, Teamkoordination und die Standards jeder Unterkunft.",
   "about.role.headDigital": "Leitung Digitales",
@@ -239,10 +224,10 @@
   "about.timeline.founded": "Gründung",
   "about.timeline.foundedDesc": "Gestartet mit einer Immobilie im historischen Zentrum Thessalonikis und dem Wunsch, hochwertige Gastfreundschaft zu bieten.",
   "about.timeline.growth": "Wachstum",
-  "about.timeline.growthDesc": "Wachstum auf über 30 Immobilien. Einführung des Eigentümerportals und der digitalen Verwaltung für Eigentümer im Ausland.",
+  "about.timeline.growthDesc": "Wachstum auf über 30 Immobilien. Einführung des Eigentümerportals.",
   "about.timeline.today": "Heute",
-  "about.timeline.todayDesc": "Über 50 betreute Immobilien in Thessaloniki und auf den griechischen Inseln mit mehr als 3.000 Gästeankünften.",
-  "about.stat.properties": "Immobilien",
+  "about.timeline.todayDesc": "Seit 2023 über 50 betreute Immobilien in Thessaloniki und auf den griechischen Inseln mit mehr als 3.000 Gästeankünften.",
+  "about.stat.properties": "Betreut seit 2023",
   "about.stat.rating": "Gästebewertung",
   "about.stat.checkins": "Gästeankünfte",
   "about.stat.support": "Unterstützung",
@@ -262,7 +247,7 @@
   "contactform.send": "Nachricht senden",
   "portfoliopage.title": "Ausgewählte Immobilien",
   "portfoliopage.subtitle": "Eine Auswahl besonderer Unterkünfte, die wir betreuen.",
-  "portfoliopage.stat.properties": "Verwaltete Immobilien",
+  "portfoliopage.stat.properties": "Betreut seit 2023",
   "portfoliopage.stat.checkins": "Gästeankünfte",
   "portfoliopage.stat.locations": "Standorte",
   "portfoliopage.stat.rating": "Durchschnittliche Gästebewertung",
@@ -362,7 +347,7 @@
   "booking.step4Confirmed": "Ihre Buchung ist bestätigt!",
   "services": {
     "title": "Unsere Leistungen",
-    "subtitle": "Drei Möglichkeiten der Zusammenarbeit für eine erfolgreiche Vermietung Ihrer Immobilie.",
+    "subtitle": "Komplettverwaltung mit dem Ziel, das Potenzial Ihrer Immobilie bestmöglich zu nutzen.",
     "steps": [
       {
         "num": "01",
@@ -397,46 +382,12 @@
           "Zugang zum Eigentümerportal",
           "Website für Direktbuchungen (0 % Provision)"
         ]
-      },
-      "digital": {
-        "label": "Digitale Verwaltung",
-        "desc": "Für Eigentümer, die Zeit bei der Gästekommunikation sparen und die Abläufe erleichtern möchten.",
-        "features": [
-          "Buchungsverwaltung",
-          "Dynamische Preisgestaltung",
-          "Gästekommunikation rund um die Uhr",
-          "Inseratserstellung und SEO",
-          "Kalenderabgleich",
-          "Leistungsberichte",
-          "Zugang zum Eigentümerportal",
-          "Website für Direktbuchungen (0 % Provision)"
-        ]
-      },
-      "compliance": {
-        "label": "Meldeservice",
-        "desc": "Sie verwalten Ihre Airbnb- und Booking.com-Inserate. Wir übernehmen die Meldungen an die griechische Steuerbehörde.",
-        "features": [
-          "Registrierung im Register für Kurzzeitvermietungen (AMA)",
-          "AADE-Aufenthaltsmeldung für jede Buchung",
-          "Berechnung der Klimaresilienzabgabe (ΤΑΚΚ)",
-          "Ordnungsgemäße Belege und Rechnungen über myDATA",
-          "Erfassung der Gästedaten",
-          "Nutzbar mit Ihren eigenen Airbnb- und Booking.com-Konten"
-        ]
       }
     },
     "faqs": [
       {
         "q": "Was kosten Ihre Leistungen?",
-        "a": "Die Komplettverwaltung beginnt bei 15 % der Einnahmen. Der endgültige Satz wird nach einer kostenlosen Bewertung festgelegt. Die digitale Verwaltung kostet pauschal 149 € pro Unterkunft und Monat. Der Meldeservice kostet zusätzlich 19 € zur digitalen Verwaltung oder einzeln 49 € pro Unterkunft und Monat zuzüglich einmalig 49 € für die Einrichtung. Alle Preise verstehen sich zuzüglich Mehrwertsteuer."
-      },
-      {
-        "q": "Was umfasst der Meldeservice?",
-        "a": "Wir registrieren Ihre Immobilie im Register für Kurzzeitvermietungen (AMA), melden jeden Aufenthalt bei AADE, berechnen die Klimaresilienzabgabe (ΤΑΚΚ) und stellen Belege über myDATA aus. Der Service funktioniert auch mit Ihren eigenen Airbnb- und Booking.com-Konten. Steuerberatung sowie Einkommensteuer- und Umsatzsteuererklärungen übernimmt weiterhin Ihr Steuerberater."
-      },
-      {
-        "q": "Kann ich das Leistungspaket wechseln?",
-        "a": "Ja. Sie können jederzeit ohne Strafgebühren wechseln. Wir organisieren den Übergang."
+        "a": "Die Komplettverwaltung beginnt bei 15 % der Einnahmen. Der endgültige Satz wird nach einer kostenlosen Bewertung Ihrer Immobilie festgelegt. Alle Preise verstehen sich zuzüglich Mehrwertsteuer."
       },
       {
         "q": "Wie schnell kann ich starten?",
@@ -487,7 +438,7 @@
     "howItWorks": "So funktioniert es",
     "threeSimpleSteps": "Drei einfache Schritte",
     "chooseYourPlan": "Wählen Sie Ihr Leistungspaket",
-    "bothPlansInclude": "Transparente Preise. Alle Preise verstehen sich zuzüglich Mehrwertsteuer.",
+    "bothPlansInclude": "Transparente Preise, keine versteckten Gebühren. Alle Preise verstehen sich zuzüglich Mehrwertsteuer.",
     "recommended": "Empfohlen",
     "commission": "Provision",
     "getStarted": "Jetzt starten",
@@ -496,15 +447,8 @@
     "pricing": {
       "from": "ab",
       "ofRevenue": "der Einnahmen",
-      "perListing": "/ Unterkunft / Monat",
       "plusVat": "+ MwSt.",
-      "fullNote": "Endgültiger Satz nach kostenloser Immobilienbewertung.",
-      "digitalNote": "Pauschalpreis. Zusätzliche Erträge bleiben vollständig bei Ihnen.",
-      "complianceNote": "+ 49 € einmalig für die Einrichtung (AMA-Registrierung und Anbindung).",
-      "addonTitle": "Zusätzlicher Meldeservice",
-      "addonPrice": "+ 19 € / Unterkunft / Monat",
-      "addonDesc": "Wir übernehmen AMA, AADE-Aufenthaltsmeldungen, Klimaresilienzabgabe (ΤΑΚΚ) und Belege. Als Ergänzung zur digitalen Verwaltung verfügbar.",
-      "recommendedAddon": "Empfohlen"
+      "fullNote": "Endgültiger Satz nach kostenloser Immobilienbewertung."
     }
   },
   "langSelector.de": "Deutsch",
@@ -516,11 +460,11 @@
   "booking.previousMonth": "Vorheriger Monat",
   "booking.nextMonth": "Nächster Monat",
   "services.title": "Unsere Leistungen",
-  "services.subtitle": "Drei Möglichkeiten der Zusammenarbeit für eine erfolgreiche Vermietung Ihrer Immobilie.",
+  "services.subtitle": "Komplettverwaltung mit dem Ziel, das Potenzial Ihrer Immobilie bestmöglich zu nutzen.",
   "services.howItWorks": "So funktioniert es",
   "services.threeSimpleSteps": "Drei einfache Schritte",
   "services.chooseYourPlan": "Wählen Sie Ihr Leistungspaket",
-  "services.bothPlansInclude": "Transparente Preise. Alle Preise verstehen sich zuzüglich Mehrwertsteuer.",
+  "services.bothPlansInclude": "Transparente Preise, keine versteckten Gebühren. Alle Preise verstehen sich zuzüglich Mehrwertsteuer.",
   "services.recommended": "Empfohlen",
   "services.commission": "Provision",
   "services.getStarted": "Jetzt starten",
