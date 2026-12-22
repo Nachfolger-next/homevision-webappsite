@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { collectionPaths, collectionStays, parkingStay, stayCollectionCopy, type CollectionKind } from '@/lib/stay-collections';
 import { collection, collectionPath, twoBedrooms } from '@/lib/two-bedroom';
 import { listingCopy } from '@/lib/booking-copy';
 import { coverUrl } from '@/lib/stay-cover';
@@ -39,11 +40,23 @@ export default async function PropertiesPage({
             i === 0 ? { ...photo, url: coverUrl(photo.url) } : photo),
     }));
 
-    const comparison = listings.some(twoBedrooms) ? (
-        <Link href={`/${lang}${collectionPath}`} prefetch={false}
-            className="text-sm underline underline-offset-4 text-[var(--color-accent-dark)]">
-            {collection[lang as Locale].link}
-        </Link>
+    const locale = lang as Locale;
+    const copy = stayCollectionCopy[locale];
+    const parking = parkingStay(listings, locale);
+    const links = [
+        ...(listings.some(twoBedrooms) ? [{ path: collectionPath, label: collection[locale].link }] : []),
+        ...(Object.keys(collectionPaths) as CollectionKind[])
+            .filter(kind => collectionStays(listings, kind, locale).length >= 2)
+            .map(kind => ({ path: collectionPaths[kind], label: copy[kind].title })),
+        ...(parking ? [{ path: `/properties/${parking.slug}`, label: copy.parking }] : []),
+    ];
+    const comparison = links.length ? (
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+            {links.map(link => <Link key={link.path} href={`/${lang}${link.path}`} prefetch={false}
+                className="text-sm underline underline-offset-4 text-[var(--color-accent-dark)]">
+                {link.label}
+            </Link>)}
+        </div>
     ) : null;
     return <PropertiesClient lang={lang as Locale} initialListings={cards} dict={dict} comparison={comparison} />;
 }
