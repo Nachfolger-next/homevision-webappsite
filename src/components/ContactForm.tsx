@@ -21,7 +21,7 @@ const labels = {
 export default function ContactForm({ lang, intent = 'general' }: { lang: string; intent?: 'general' | 'owner' }) {
     const isOwner = intent === 'owner';
     const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-    const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+    const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '', region: '', propertyStatus: '' });
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -29,10 +29,14 @@ export default function ContactForm({ lang, intent = 'general' }: { lang: string
 
         setStatus('sending');
         try {
+            const { region, propertyStatus, ...contact } = formData;
+            const message = isOwner && lang === 'el'
+                ? [region.trim() && `Περιοχή: ${region.trim()}`, propertyStatus && `Κατάσταση: ${propertyStatus}`, contact.message.trim()].filter(Boolean).join('\n')
+                : contact.message;
             const res = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ ...formData, intent }),
+                body: JSON.stringify({ ...contact, message, intent }),
             });
 
             const payload = await res.json().catch(() => null) as { success?: boolean } | null;
@@ -40,7 +44,7 @@ export default function ContactForm({ lang, intent = 'general' }: { lang: string
                 trackEvent('contact_submit', 'Form', isOwner ? 'Owner Assessment Form' : 'Contact Page Form');
                 if (isOwner) trackEvent('owner_lead_submit', 'owner', 'management_form');
                 setStatus('sent');
-                setFormData({ name: '', email: '', phone: '', message: '' });
+                setFormData({ name: '', email: '', phone: '', message: '', region: '', propertyStatus: '' });
             } else {
                 setStatus('error');
             }
@@ -115,6 +119,29 @@ export default function ContactForm({ lang, intent = 'general' }: { lang: string
                         placeholder="+30 ..."
                     />
                 </div>
+                {isOwner && lang === 'el' && (
+                    <div className="grid gap-6 sm:grid-cols-2">
+                        <div>
+                            <label htmlFor="owner-region" className="text-[10px] uppercase tracking-[0.12em] text-[var(--color-neutral-500)] mb-3 block font-medium">Περιοχή (προαιρετικά)</label>
+                            <input id="owner-region" type="text" maxLength={100} value={formData.region}
+                                onChange={e => setFormData(prev => ({ ...prev, region: e.target.value }))}
+                                className="w-full border-b border-[var(--color-neutral-200)] py-3 text-base focus:border-[var(--color-accent)] outline-none bg-transparent"
+                                placeholder="π.χ. Τούμπα" />
+                        </div>
+                        <div>
+                            <label htmlFor="owner-property-status" className="text-[10px] uppercase tracking-[0.12em] text-[var(--color-neutral-500)] mb-3 block font-medium">Κατάσταση ακινήτου</label>
+                            <select id="owner-property-status" value={formData.propertyStatus}
+                                onChange={e => setFormData(prev => ({ ...prev, propertyStatus: e.target.value }))}
+                                className="w-full border-b border-[var(--color-neutral-200)] py-3 text-base focus:border-[var(--color-accent)] outline-none bg-transparent">
+                                <option value="">Επιλέξτε (προαιρετικά)</option>
+                                <option value="Νέο ακίνητο">Νέο ακίνητο</option>
+                                <option value="Airbnb με δική μου διαχείριση">Airbnb με δική μου διαχείριση</option>
+                                <option value="Αλλαγή εταιρείας διαχείρισης">Αλλαγή εταιρείας διαχείρισης</option>
+                                <option value="Σύγκριση με μακροχρόνια">Σύγκριση με μακροχρόνια μίσθωση</option>
+                            </select>
+                        </div>
+                    </div>
+                )}
                 <div>
                     <label htmlFor="contact-message" className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-neutral-500)] mb-3 block font-medium">
                         {getLocalized(labels.message, lang)}
@@ -122,10 +149,11 @@ export default function ContactForm({ lang, intent = 'general' }: { lang: string
                     <textarea
                         id="contact-message"
                         rows={4}
+                        maxLength={isOwner && lang === 'el' ? 1500 : 2000}
                         value={formData.message}
                         onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
                         className="w-full border-b border-[var(--color-neutral-200)] py-3 text-base focus:border-[var(--color-accent)] outline-none transition-colors resize-none bg-transparent"
-                        placeholder={isOwner && lang === 'el' ? 'Περιοχή, τ.μ., υπνοδωμάτια και αν φιλοξενείτε ήδη επισκέπτες…' : getLocalized(labels.placeholderMsg, lang)}
+                        placeholder={isOwner && lang === 'el' ? 'Τ.μ., υπνοδωμάτια, παροχές ή σύνδεσμος υπάρχουσας αγγελίας (προαιρετικά)…' : getLocalized(labels.placeholderMsg, lang)}
                     ></textarea>
                 </div>
                 <button

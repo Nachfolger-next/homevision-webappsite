@@ -1,6 +1,6 @@
 # Homevision — SEO & GEO roadmap
 
-Last updated: 2026-12-22 (Europe/Athens). This is the project's single source of truth; update it after each release and measurement cycle. Git history/PRs are the implementation record. No ranking or booking guarantees.
+Last updated: 2026-12-23 (Europe/Athens). This is the project's single source of truth; update it after each release and measurement cycle. Git history/PRs are the implementation record. No ranking or booking guarantees.
 
 ## Business outcomes
 
@@ -27,7 +27,7 @@ Read-only Search Console export finalized through 2026-12-15 (PT), domain proper
 | P0 | Property content | PRs #7–9, #10; 15 properties × 7 languages, more accurate bed/guest/access facts, faster catalog; German released Dec 22 | Monitor Hostaway changes; refresh curated translations when source hash/capacity changes |
 | P0 | Lead landing and measurement | PR #13: Greek management/services, owner-intent form, comparison calculator, separate owner_lead_submit and booking_request_submit | Owner confirmed both key events enabled Dec 22; network-free 60 mocked checks passed; first genuine events/CRM records still need reconciliation, do not manufacture conversions |
 | P1 | Guest collections | PR #14 merged and Vercel production succeeded Dec 22: family and centre collections in seven languages; verified parking link, 28/28 live pages passed status/canonical/hreflang/H1/ItemList/links, sitemap 212 URLs (14 collection URLs); 7 family and 9 centre listings per locale | Track non-branded queries and actual booking requests; monitor active inventory and Google indexing |
-| P1 | Owner commercial intent | Management and services improved; Greek comparison calculator is live | Research Greek competitor SERPs and actual owner questions; prioritize management Airbnb Thessaloniki, rent comparison, service scope and owner FAQ. Improve high-intent pages before publishing articles; one clear owner CTA |
+| P1 | Owner commercial intent | Management, services and Greek comparison calculator live; qualitative competitor and owner intent research [Dec 23](SEO-GEO-OWNER-INTENT-2026-12-23.md); owner CTA/lead qualification and manager-transition improvements in next PR | Verify production; track owner queries and genuine conversion quality; no price change or redundant thin pages |
 | P1 | Maps and authority | Not audited in this phase | Review Google Business Profile business details, category, website, legitimate reviews and citation consistency; identify relevant directories/partnerships and acquire genuine links. No fabricated reviews or paid link schemes |
 | P2 | GEO | Technical content and structured data support AI retrieval but no AI ranking guarantee | Establish dated baseline of actual search answers for specific traveller and Greek owner queries, record source citations and whether Homevision is mentioned. Separate each platform and locale; repeat monthly |
 | P2 | Conversion and performance | Catalog/image payload reduced by PRs #7–9 | Measure mobile Lighthouse on catalog, listing, management and calculator; investigate UX, funnel friction, accessibility; preserve consent and booking integrity |
@@ -47,4 +47,4 @@ Andreas has already provided finalized GSC exports, arrival from 15:00 without c
 
 ## Next review
 
-After PR #14 (published Dec 22): check indexing and canonical report when Google refreshes; independently start Greek owner keyword/competitor research and Google Business Profile authority audit. Update this document with measured outcomes and PR numbers, not speculative ranking claims.
+After PR #14 (published Dec 22) and owner intent work Dec 23: check indexing and canonical report when Google refreshes; next independently perform Google Business Profile authority audit and GEO baseline. Update this document with measured outcomes and PR numbers, not speculative ranking claims.

@@ -69,7 +69,7 @@ const getLocalized = (obj: any, lang: string) => obj[lang] || obj['en'] || '';
 const services = {
     title1: { de: "Betrieb und Logistik", el: "Λειτουργίες & Logistics", en: "Operations & Logistics", ru: "Операции и логистика", tr: "Operasyonlar ve Lojistik", bg: "Операции и логистика", he: "תפעול ולוגיסטיקה" },
     items1: [
-        { de: "Reinigung nach Hotelstandard", el: "Καθαρισμός Ξενοδοχειακού Επιπέδου (5 Αστέρων)", en: "Hotel-grade Cleaning", ru: "Уборка гостиничного уровня", tr: "Otel Standartlarında Temizlik", bg: "Почистване на хотелско ниво", he: "ניקיון ברמת מלון" },
+        { de: "Reinigung nach Hotelstandard", el: "Συντονισμός επαγγελματικού καθαρισμού", en: "Hotel-grade Cleaning", ru: "Уборка гостиничного уровня", tr: "Otel Standartlarında Temizlik", bg: "Почистване на хотелско ниво", he: "ניקיון ברמת מלון" },
         { de: "Hochwertiger W\u00E4scheservice", el: "Διαχείριση Premium Λευκών Ειδών & Ιματισμού", en: "Premium Linen Management", ru: "Управление постельным бельем премиум-класса", tr: "Premium Nevresim Yönetimi", bg: "Управление на премиум спално бельо", he: "ניהול מצעי פרימיום" },
         { de: "Regelm\u00E4\u00DFige Wartung", el: "Τακτική & Προληπτική Συντήρηση", en: "Routine Maintenance", ru: "Регулярное техническое обслуживание", tr: "Rutin Bakım", bg: "Рутинна поддръжка", he: "תחזוקה שוטפת" },
         { de: "Schadenskontrollen", el: "Άμεση Αποκατάσταση & Επιθεωρήσεις Ζημιών", en: "Damage Inspections", ru: "Проверки на наличие повреждений", tr: "Hasar Denetimleri", bg: "Инспекции за щети", he: "בדיקות נזקים" }
@@ -78,7 +78,7 @@ const services = {
 
     title2: { de: "Betreuung der G\u00E4ste", el: "Εμπειρία Επισκεπτών", en: "Guest Experience", ru: "Впечатления гостей", tr: "Misafir Deneyimi", bg: "Изживяване за гостите", he: "חווית אורח" },
     items2: [
-        { de: "Concierge-Unterst\u00FCtzung rund um die Uhr", el: "24/7 Υποστήριξη & Επικοινωνία (Άμεση Απόκριση)", en: "24/7 Concierge Support", ru: "Круглосуточная поддержка консьержа", tr: "7/24 Concierge Desteği", bg: "24/7 поддръжка от консиерж", he: "תמיכת קונסיירז' 24/7" },
+        { de: "Concierge-Unterst\u00FCtzung rund um die Uhr", el: "Υποστήριξη και επικοινωνία επισκεπτών", en: "24/7 Concierge Support", ru: "Круглосуточная поддержка консьержа", tr: "7/24 Concierge Desteği", bg: "24/7 поддръжка от консиерж", he: "תמיכת קונסיירז' 24/7" },
         { de: "Pers\u00F6nlicher Check-in (Premium)", el: "VIP Υποδοχή & Προσωπικό Check-in", en: "In-person Check-in (Premium)", ru: "Личная регистрация (премиум)", tr: "Yüz Yüze Giriş (Premium)", bg: "Лично настаняване (премиум)", he: "צ'ק אין אישי (פרימיום)" },
         { de: "Ausgew\u00E4hlte lokale Empfehlungen", el: "Επιλεγμένοι Τοπικοί Οδηγοί & Προτάσεις", en: "Curated Local Guides", ru: "Кураторские местные путеводители", tr: "Özenle Hazırlanmış Yerel Rehberler", bg: "Подбрани местни гидове", he: "מדריכים מקומיים מותאמים" },
         { de: "Willkommensgeschenke", el: "Premium Welcome Basket (Δώρο Καλωσορίσματος)", en: "Welcome Gifts", ru: "Приветственные подарки", tr: "Hoşgeldin Hediyeleri", bg: "Подаръци за добре дошли", he: "מתנות קבלת פנים" }
@@ -89,8 +89,8 @@ const services = {
     items3: [
         { de: "Algorithmen f\u00FCr dynamische Preise", el: "Αλγόριθμοι Δυναμικής Τιμολόγησης ανά Ημέρα", en: "Dynamic Pricing Algorithms", ru: "Алгоритмы динамического ценообразования", tr: "Dinamik Fiyatlandırma Algoritmaları", bg: "Алгоритми за динамично ценообразуване", he: "אלגוריתמי תמחור דינמי" },
         { de: "Vertrieb \u00FCber mehrere Plattformen", el: "Πολυκαναλική Διανομή (Airbnb, Booking, VRBO)", en: "Multi-channel Distribution", ru: "Многоканальное распространение", tr: "Çok Kanallı Dağıtım", bg: "Многоканално разпространение", he: "הפצה רב־ערוצית" },
-        { de: "Website f\u00FCr Direktbuchungen (0 % Provision)", el: "Ιστοσελίδα Απευθείας Κρατήσεων (0% Προμήθεια)", en: "Direct Booking Website (0% Commission)", ru: "Сайт прямого бронирования", tr: "Doğrudan Rezervasyon Sitesi", bg: "Уебсайт за директни резервации", he: "אתר הזמנות ישירות" },
-        { de: "Meldepflichten und Steuern", el: "Νομική & Φορολογική Καθοδήγηση", en: "Legal Compliance & Taxes", ru: "Законодательство и налоги", tr: "Yasal Uyum ve Vergiler", bg: "Законово съответствие и данъци", he: "ציות לחוק ומיסים" },
+        { de: "Website f\u00FCr Direktbuchungen (0 % Provision)", el: "Κανάλι απευθείας κρατήσεων", en: "Direct Booking Website (0% Commission)", ru: "Сайт прямого бронирования", tr: "Doğrudan Rezervasyon Sitesi", bg: "Уебсайт за директни резервации", he: "אתר הזמנות ישירות" },
+        { de: "Meldepflichten und Steuern", el: "Ενημέρωση για θέματα συμμόρφωσης", en: "Legal Compliance & Taxes", ru: "Законодательство и налоги", tr: "Yasal Uyum ve Vergiler", bg: "Законово съответствие и данъци", he: "ציות לחוק ומיסים" },
         { de: "Monatliche Leistungsberichte", el: "Διαφανείς Μηνιαίες Αναφορές Απόδοσης", en: "Monthly Performance Reports", ru: "Ежемесячные отчеты о производительности", tr: "Aylık Performans Raporları", bg: "Месечни отчети за изпълнение", he: "דוחות ביצועים חודשיים" }
     ],
     img3: "/mgmt-revenue.webp"
@@ -222,6 +222,25 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
                             <p><Link className="text-[var(--color-accent-dark)] underline underline-offset-4" href="/el/journal/short-term-vs-long-term-rentals">Airbnb ή μακροχρόνια μίσθωση; Συγκρίνετε τα έσοδα και τα έξοδα.</Link></p>
                             <p><Link className="text-[var(--color-accent-dark)] underline underline-offset-4" href="/el/portfolio">Δείτε ακίνητα που διαχειριζόμαστε.</Link></p>
                         </div>
+                    </section>
+                    <section id="change-management" className="container !py-12 md:!py-20">
+                        <div className="max-w-3xl mb-10">
+                            <h2 className="font-serif text-3xl md:text-5xl mb-5">Θέλετε να αλλάξετε εταιρεία διαχείρισης Airbnb;</h2>
+                            <p className="leading-relaxed text-[var(--color-neutral-600)]">Αν το διαμέρισμά σας λειτουργεί ήδη, δεν σημαίνει απαραίτητα ότι πρέπει να δημιουργηθεί νέα αγγελία από το μηδέν. Πρώτα εξετάζουμε τι έχει αποδώσει η υπάρχουσα καταχώριση, ποιος ελέγχει τους λογαριασμούς και τι προβλέπει η προηγούμενη συμφωνία. Η δυνατότητα διατήρησης της καταχώρισης και των αξιολογήσεων εξαρτάται από την πλατφόρμα και τα δικαιώματα πρόσβασης.</p>
+                        </div>
+                        <div className="grid gap-6 md:grid-cols-3">
+                            {[
+                                { title: '1. Αποτίμηση της απόδοσης', text: 'Εξετάζουμε κρατήσεις, διανυκτερεύσεις, τιμές και έξοδα, ιδανικά για τους τελευταίους 12 μήνες. Συγκρίνουμε το ποσό που μένει στον ιδιοκτήτη και όχι απλώς τον τζίρο.' },
+                                { title: '2. Έλεγχος της μετάβασης', text: 'Καταγράφουμε επερχόμενες κρατήσεις, πρόσβαση στις αγγελίες, ημερολόγια, κλειδιά και υποχρεώσεις. Συζητάμε τη μετάβαση χωρίς να υποσχόμαστε μεταφορά λογαριασμών ή αξιολογήσεων.' },
+                                { title: '3. Πρόταση συνεργασίας', text: 'Αξιολογούμε τι μπορεί να βελτιωθεί στην τιμολόγηση, την παρουσίαση και τη λειτουργία, με σαφείς υπηρεσίες, βάση αμοιβής και έξοδα πριν συμφωνηθεί η ανάληψη.' },
+                            ].map(item => (
+                                <div key={item.title} className="border-t border-[var(--color-neutral-200)] pt-6">
+                                    <h3 className="font-serif text-xl mb-3">{item.title}</h3>
+                                    <p className="leading-relaxed text-[var(--color-neutral-600)] text-sm md:text-base">{item.text}</p>
+                                </div>
+                            ))}
+                        </div>
+                        <p className="mt-8"><Link href="#owner-assessment" className="text-[var(--color-accent-dark)] font-medium underline underline-offset-4">Συζητήστε μαζί μας την αλλαγή διαχείρισης</Link></p>
                     </section>
                     <section id="owner-assessment" className="scroll-mt-24 bg-[var(--color-neutral-100)] py-16 md:py-24">
                         <div className="container grid gap-10 md:grid-cols-2 items-start">

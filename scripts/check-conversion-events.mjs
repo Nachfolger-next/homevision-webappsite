@@ -34,7 +34,8 @@ for (const form of forms) {
             return { ok: outcome !== 'http-error', json: async () => ({ success: outcome === 'success' || outcome === 'http-error', data: { reservationId: 'mock' } }) };
           },
           setTimeout: fn => fn(),
-          formData: { name: 'Test', email: 'test@example.invalid' },
+          formData: { name: 'Test', email: 'test@example.invalid', phone: '', message: 'Test details', region: 'Τούμπα', propertyStatus: 'Αλλαγή εταιρείας διαχείρισης' },
+          lang: 'el',
           status: 'idle', intent: owner ? 'owner' : 'general', isOwner: owner,
           name: 'Test', email: 'test@example.invalid', phone: '', wantsAnalysis: owner,
           address: '', bedrooms: 1, finish: '', seaView: false, pool: false, revenue: {}, submitting: false,
@@ -48,6 +49,13 @@ for (const form of forms) {
         assert.equal(requests.length, 1);
         assert.equal(requests[0].url, form.endpoint);
         assert.equal(requests[0].opts.method, 'POST');
+        if (form.endpoint === '/api/contact') {
+            const payload = JSON.parse(requests[0].opts.body);
+            assert.equal(payload.intent, owner ? 'owner' : 'general');
+            assert.equal(payload.message, owner ? 'Περιοχή: Τούμπα\nΚατάσταση: Αλλαγή εταιρείας διαχείρισης\nTest details' : 'Test details');
+            assert.equal(Object.hasOwn(payload, 'region'), false);
+            assert.equal(Object.hasOwn(payload, 'propertyStatus'), false);
+        }
         const expected = consentValue === 'accepted' && outcome === 'success'
           ? form.endpoint === '/api/contact' ? ['contact_submit', ...(owner ? ['owner_lead_submit'] : [])]
             : form.endpoint === '/api/leads' ? ['lead_submit', ...(owner ? ['owner_lead_submit'] : [])]
