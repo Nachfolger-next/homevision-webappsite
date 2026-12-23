@@ -248,7 +248,7 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
                                 <h2 className="font-serif text-3xl md:text-5xl mb-5">Δωρεάν αξιολόγηση για το ακίνητό σας</h2>
                                 <p className="leading-relaxed text-[var(--color-neutral-600)] mb-5">Πείτε μας σε ποια περιοχή βρίσκεται, τι παροχές έχει και αν διαθέτει ήδη αγγελία. Θα συζητήσουμε τις επιλογές διαχείρισης, τα πιθανά έσοδα και τα έξοδα, χωρίς δέσμευση.</p>
                                 <p className="text-sm text-[var(--color-neutral-500)]">Δεν υποσχόμαστε συγκεκριμένη πληρότητα ή εισόδημα. Η εκτίμηση εξαρτάται από τα χαρακτηριστικά του ακινήτου, την αγορά και τη συμφωνία συνεργασίας.</p>
-                                <p className="mt-6"><Link href="/el#calculator" className="text-[var(--color-accent-dark)] underline underline-offset-4">Υπολογίστε πρώτα ενδεικτικά τα έσοδά σας</Link></p>
+                                <p className="mt-6"><Link href="/el#calculator" className="text-[var(--color-accent-dark)] underline underline-offset-4">Συγκρίνετε προαιρετικά τα δύο σενάρια μίσθωσης</Link></p>
                             </div>
                             <ContactForm lang="el" intent="owner" />
                         </div>

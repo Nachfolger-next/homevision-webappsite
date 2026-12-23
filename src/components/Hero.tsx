@@ -205,7 +205,7 @@ export default function Hero({ lang = 'en' }: { lang?: Locale }) {
                     className="mt-8 md:mt-12"
                 >
                     <MagneticButton
-                        href={`/${lang}/contact`}
+                        href={lang === 'el' ? '/el/management#owner-assessment' : `/${lang}/contact`}
                         className="inline-block px-7 py-3.5 bg-white text-[var(--color-text)] text-[10px] uppercase tracking-[0.15em] font-bold rounded-full hover:bg-[var(--color-accent)] hover:text-white transition-colors"
                         magneticIntensity={0.15}
                     >
