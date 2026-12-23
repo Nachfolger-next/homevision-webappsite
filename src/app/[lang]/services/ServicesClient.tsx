@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import { motion, AnimatePresence, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
 import { ChevronDown, Check, ShieldCheck } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -28,43 +28,20 @@ function t(dict: Dictionary, key: string, defaultValue: string = '') {
 }
 
 function FAQAccordion({ faqs }: { faqs: { q: string; a: string }[] }) {
-    const [openIdx, setOpenIdx] = useState<number | null>(null);
-
+    // Native details keeps the actual answer in the initial HTML, accessible
+    // without JS and identical to the FAQ structured data.
     return (
         <div className="divide-y divide-[var(--color-neutral-200)]">
             {faqs.map((item, idx) => (
-                <div key={idx}>
-                    <button
-                        onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
-                        className="w-full flex items-center justify-between py-6 text-left group"
-                    >
-                        <span className="text-base md:text-lg font-serif tracking-[-0.02em] pr-8 group-hover:text-[var(--color-accent)] transition-colors">
+                <details key={idx} className="group">
+                    <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between py-6 text-left gap-5">
+                        <span className="text-base md:text-lg font-serif tracking-[-0.02em] group-hover:text-[var(--color-accent)] transition-colors">
                             {item.q}
                         </span>
-                        <motion.div
-                            animate={{ rotate: openIdx === idx ? 180 : 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="flex-shrink-0"
-                        >
-                            <ChevronDown size={18} className="text-[var(--color-neutral-400)]" />
-                        </motion.div>
-                    </button>
-                    <AnimatePresence>
-                        {openIdx === idx && (
-                            <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: 'auto', opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                                className="overflow-hidden"
-                            >
-                                <p className="pb-6 text-[var(--color-neutral-500)] leading-relaxed max-w-2xl">
-                                    {item.a}
-                                </p>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-                </div>
+                        <ChevronDown size={18} className="shrink-0 text-[var(--color-neutral-400)] group-open:rotate-180 transition-transform" />
+                    </summary>
+                    <p className="pb-6 text-[var(--color-neutral-500)] leading-relaxed max-w-2xl">{item.a}</p>
+                </details>
             ))}
         </div>
     );
@@ -167,13 +144,13 @@ function PricingCard({ plan, recommended, lang, dict }: { plan: any, recommended
                 </ul>
 
                 <a
-                    href={`/${lang}/contact`}
+                    href={lang === 'el' ? '/el/management#owner-assessment' : `/${lang}/contact`}
                     className={`block text-center mt-auto py-3.5 rounded-full text-xs uppercase tracking-[0.15em] font-bold transition-all ${recommended
                         ? 'bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-dark)] hover:-translate-y-1'
                         : 'border border-[var(--color-neutral-300)] text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:-translate-y-1'
                         }`}
                 >
-                    {t(dict, 'services.getStarted', 'Get Started')}
+                    {lang === 'el' ? 'Ζητήστε δωρεάν αξιολόγηση' : t(dict, 'services.getStarted', 'Get Started')}
                 </a>
             </div>
         </motion.div>
@@ -324,6 +301,7 @@ export default function ServicesClient({ lang, dict }: { lang: Locale, dict: Dic
                             <div className="mt-5 space-y-3">
                                 <p><Link href="/el/management#owner-assessment" className="text-[var(--color-accent-dark)] font-medium underline underline-offset-4">Ζητήστε εξατομικευμένη προσφορά διαχείρισης</Link></p>
                                 <p><Link href="/el/journal/short-term-vs-long-term-rentals" className="text-[var(--color-accent-dark)] underline underline-offset-4">Υπολογίστε αν σας συμφέρει βραχυχρόνια ή μακροχρόνια μίσθωση</Link></p>
+                                <p><Link href="/el/management#change-management" className="text-[var(--color-accent-dark)] underline underline-offset-4">Έχετε ήδη Airbnb και σκέφτεστε αλλαγή διαχειριστή;</Link></p>
                             </div>
                         </section>
                     )}
@@ -340,8 +318,8 @@ export default function ServicesClient({ lang, dict }: { lang: Locale, dict: Dic
                                 <ShieldCheck size={28} strokeWidth={1.5} />
                             </div>
                             <div>
-                                <h4 className="font-serif text-lg tracking-[-0.02em] text-[#0F0F0F] mb-0.5">{lang === 'el' ? 'Εγγύηση Μηδενικού Ρίσκου' : lang === 'de' ? 'Ohne Risiko' : 'Zero-Risk Guarantee'}</h4>
-                                <p className="text-sm text-[var(--color-neutral-500)] leading-relaxed max-w-sm">{lang === 'el' ? 'Χωρίς κρυφές χρεώσεις, κόστος εγγραφής ή μακροχρόνια συμβόλαια. Πληρωνόμαστε μόνο όταν πληρώνεστε εσείς.' : lang === 'de' ? 'Keine versteckten Gebühren, Einrichtungskosten oder langfristigen Verträge. Wir werden nur bezahlt, wenn Sie Einnahmen erzielen.' : 'No hidden fees, setup costs, or lock-in contracts. We get paid only when you get paid.'}</p>
+                                <h4 className="font-serif text-lg tracking-[-0.02em] text-[#0F0F0F] mb-0.5">{lang === 'el' ? 'Ξεκάθαρη προσφορά πριν τη συνεργασία' : lang === 'de' ? 'Ohne Risiko' : 'Zero-Risk Guarantee'}</h4>
+                                <p className="text-sm text-[var(--color-neutral-500)] leading-relaxed max-w-sm">{lang === 'el' ? 'Συζητήστε την αμοιβή, τη βάση υπολογισμού, τα λειτουργικά έξοδα και τους όρους συνεργασίας πριν αποφασίσετε.' : lang === 'de' ? 'Keine versteckten Gebühren, Einrichtungskosten oder langfristigen Verträge. Wir werden nur bezahlt, wenn Sie Einnahmen erzielen.' : 'No hidden fees, setup costs, or lock-in contracts. We get paid only when you get paid.'}</p>
                             </div>
                         </div>
                     </motion.div>
