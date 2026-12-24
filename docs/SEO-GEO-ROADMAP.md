@@ -1,6 +1,6 @@
 # Homevision — SEO & GEO roadmap
 
-Last updated: 2026-12-23 (Europe/Athens). This is the project's single source of truth; update it after each release and measurement cycle. Git history/PRs are the implementation record. No ranking or booking guarantees.
+Last updated: 2026-12-24 (Europe/Athens). This is the project's single source of truth; update it after each release and measurement cycle. Git history/PRs are the implementation record. No ranking or booking guarantees.
 
 ## Business outcomes
 
@@ -28,8 +28,8 @@ Read-only Search Console export finalized through 2026-12-15 (PT), domain proper
 | P0 | Lead landing and measurement | PR #13: Greek management/services, owner-intent form, comparison calculator, separate owner_lead_submit and booking_request_submit | Owner confirmed both key events enabled Dec 22; network-free 60 mocked checks passed; first genuine events/CRM records still need reconciliation, do not manufacture conversions |
 | P1 | Guest collections | PR #14 merged and Vercel production succeeded Dec 22: family and centre collections in seven languages; verified parking link, 28/28 live pages passed status/canonical/hreflang/H1/ItemList/links, sitemap 212 URLs (14 collection URLs); 7 family and 9 centre listings per locale | Track non-branded queries and actual booking requests; monitor active inventory and Google indexing |
 | P1 | Owner commercial intent | Management, services and Greek comparison calculator live; qualitative competitor and owner intent research [Dec 23](SEO-GEO-OWNER-INTENT-2026-12-23.md); PR #15 merged and deployed Dec 23: owner CTA/lead qualification, manager-transition section, 14 Greek FAQ answers in HTML, 60 mocked conversion tests (no live submissions), four production owner page checks passed across both domains; sitemap unchanged at 212 URLs | Track owner queries and genuine conversion quality; no price change or redundant thin pages |
-| P1 | Maps and authority | Not audited in this phase | Review Google Business Profile business details, category, website, legitimate reviews and citation consistency; identify relevant directories/partnerships and acquire genuine links. No fabricated reviews or paid link schemes |
-| P2 | GEO | Technical content and structured data support AI retrieval but no AI ranking guarantee | Establish dated baseline of actual search answers for specific traveller and Greek owner queries, record source citations and whether Homevision is mentioned. Separate each platform and locale; repeat monthly |
+| P1 | Maps and authority | Public identity and citation review Dec 24 below. Company profile reports exist, public Maps identity unresolved | Review Google Business Profile business details, category, website, legitimate reviews and citation consistency; identify relevant directories/partnerships and acquire genuine links. No fabricated reviews or paid link schemes |
+| P2 | GEO | Technical content and structured data support AI retrieval but no AI ranking guarantee | Web retrieval sample below. Repeat by locale and platform monthly. Measure generated answers separately |
 | P2 | Conversion and performance | Catalog/image payload reduced by PRs #7–9 | Measure mobile Lighthouse on catalog, listing, management and calculator; investigate UX, funnel friction, accessibility; preserve consent and booking integrity |
 
 ## Measurement
@@ -45,6 +45,26 @@ Measure the two funnels separately, by channel/host/locale where possible:
 
 Andreas has already provided finalized GSC exports, arrival from 15:00 without cut-off and departure by 11:00, GA4 settings, correct property ID and key event confirmation, and sitemap submission. Do not request them again. Do not request passwords. No action currently required from Andreas; notify him only if a concrete decision, access or information is genuinely blocking progress. Do not send an alert merely because Google has not recrawled yet.
 
+## 2026-12-24 · Authority and discovery
+
+- PR #16 is an open Greek prototype with successful preview build at 2a5932b. No production release. Keep the optional comparison distinct from a possible listing audit. Review the audit method before integration. A public listing alone does not establish achieved occupancy, income or search rank.
+- Live read-only check on www and booking. The sitemap listed 212 URLs. All 24 sampled pages loaded and declared the corresponding www canonical (EL/EN/HE for 605605, 227094 and 465070 plus EL contact, about and management, each on both hosts). This does not resolve Google's canonical selection or index coverage.
+- [Contact](https://www.homevision.gr/el/contact), footer and LocalBusiness agree on the phone and address. [Fundamenta](https://www.fundamenta.gr/companies/170587106000) corroborates the street address and apex domain. [Kompass](https://gr.kompass.com/c/homevision-p-c/gr11152721/) corroborates name, postcode and business area. These are citations, not proof of working backlinks. No external edits.
+- The contact map embeds Thessaloniki, Greece. Its coordinates are repeated in LocalBusiness without independent verification of the office pin. Match the public company Maps listing before referencing it or using precise coordinates. Accommodation profiles are distinct. Do not create a duplicate.
+- [About](https://www.homevision.gr/el/about) shows 50+ managed since 2023 (cumulative), 4.8★ and 3,000+ check-ins on both hosts. TrustBar also targets 95% occupancy. The home page initially renders counter zeros in HTML. No verified source, denominator or reporting window was established for the rating and occupancy. Reconcile or remove unsupported figures before reusing them. Never equate current bookable inventory with cumulative properties.
+
+### Web retrieval baseline · 2026-12-24
+
+First five web results per query from ChatGPT web search, Greece/Thessaloniki business lookup in parallel. Each row lists one representative result. Excludes local cards from the count. One snapshot only, not a Google rank, generated-answer citation rate or personalized recommendation.
+
+| Query | Homevision URL among five | Example source |
+| --- | --- | --- |
+| εταιρείες διαχείρισης Airbnb Θεσσαλονίκη για ιδιοκτήτες | No | [Welcomebnb](https://welcomebnb.gr/about-us/) |
+| πόσο κοστίζει η διαχείριση Airbnb Θεσσαλονίκη προμήθεια | No | [Arcus](https://www.arcusbnb.com/el/about/services-fees) |
+| οικογενειακά διαμερίσματα Θεσσαλονίκη κέντρο απευθείας κράτηση | No | [Rooms Thessaloniki](https://rooms-thessaloniki.gr/) |
+| two bedroom family apartments Thessaloniki city centre book direct | No | [Booking](https://www.booking.com/hotel/gr/kentrikotato.en-gb.html) |
+| apartment with private parking Ano Poli Thessaloniki direct booking | Yes | [Homevision 605605](https://booking.homevision.gr/el/properties/homevision-ano-poli-sea-view-parking-605605) appeared in Greek for an English query |
+
 ## Next review
 
-After PR #14 (published Dec 22) and PR #15 (published Dec 23): check indexing and canonical report when Google refreshes; next independently perform Google Business Profile authority audit and GEO baseline. Update this document with measured outcomes and PR numbers, not speculative ranking claims.
+Check GBP public identity and verify category, public contact details and service area. Audit trust claims across locales and check that machine-readable content does not present animated counter placeholders as results. Recheck GSC canonical selection and first genuine events as data becomes available. Repeat the fixed queries around 2027-01-24, separately recording actual AI answer citations.
