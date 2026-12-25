@@ -8,7 +8,7 @@ import MagneticButton from '@/components/ui/MagneticButton';
 
 const content = {
     title: { de: "M\u00F6chten Sie das Potenzial Ihrer Immobilie aussch\u00F6pfen?",
-        el: 'Είστε Έτοιμοι να Απογειώσετε τα Έσοδά σας;',
+        el: 'Πώς θέλετε να αξιοποιήσετε το ακίνητό σας;',
         en: 'Ready to Unlock Your Property\'s Full Potential?',
         ru: 'Готовы раскрыть полный потенциал вашей недвижимости?',
         tr: 'Mülkünüzün Tüm Potansiyelini Açığa Çıkarmaya Hazır Mısınız?',
@@ -16,7 +16,7 @@ const content = {
         he: 'מוכנים לשחרר את הפוטנציאל המלא של הנכס?',
     },
     subtitle: { de: "Jeder Monat mit Leerstand oder geringen Ertr\u00E4gen kostet Einnahmen. Gemeinsam verbessern wir das, unabh\u00E4ngig davon, wo Sie wohnen.",
-        el: 'Κάθε μήνα χωρίς διαχείριση, χάνετε έσοδα. Κάντε το πρώτο βήμα σήμερα.',
+        el: 'Συζητήστε μαζί μας τα έσοδα και τα έξοδα του ακινήτου σας.',
         en: 'Every month your property sits idle — or underperforms — you lose income. Let\'s change that, no matter where you live.',
         ru: 'Каждый месяц, когда ваша недвижимость простаивает или недорабатывает, вы теряете доход. Давайте это изменим, где бы вы ни жили.',
         tr: 'Mülkünüz boş durduğu veya düşük performans gösterdiği her ay, gelir kaybedıyorsunuz. Nerede yaşarsanız yaşayın, bunu değiştirelim.',
@@ -32,7 +32,7 @@ const content = {
         he: 'צרו קשר',
     },
     ctaSecondary: { de: "Ertragsprognose anfordern",
-        el: 'Ζητήστε Δωρεάν Εκτίμηση Εσόδων',
+        el: 'Ζητήστε δωρεάν αξιολόγηση',
         en: 'Request a Revenue Estimate',
         ru: 'Запросите оценку дохода',
         tr: 'Gelir Tahmini Talep Edin',
@@ -93,7 +93,7 @@ export default function CallToAction({ lang, isContactPage }: { lang: Locale, is
                             <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                         </MagneticButton>
                         <Link
-                            href={targetHref}
+                            href={lang === 'el' ? '/el/management#owner-assessment' : targetHref}
                             className="inline-flex items-center gap-2 text-white/50 text-xs uppercase tracking-[0.15em] font-medium border-b border-white/20 pb-1 hover:text-white hover:border-white/40 transition-all"
                         >
                             {getLocalized(content.ctaSecondary, lang)}
