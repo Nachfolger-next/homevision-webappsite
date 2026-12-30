@@ -1,4 +1,6 @@
-import { pageMetadata } from '@/lib/seo';
+import ServiceHighlights from '@/components/ServiceHighlights';
+import { getAlternates } from '@/lib/metadata';
+import { SITE_URL, pageMetadata } from '@/lib/seo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CallToAction from '@/components/CallToAction';
@@ -80,36 +82,48 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
 
     const timeline = [
         { year: '2023', title: { de: "Gr\u00FCndung", el: 'Ίδρυση', en: 'Founded', ru: 'Основание', tr: 'Kuruluş', bg: 'Основаване', he: 'הקמה' }, desc: { de: "Gestartet mit einer Immobilie im historischen Zentrum Thessalonikis und dem Wunsch, hochwertige Gastfreundschaft zu bieten.", el: 'Ξεκινήσαμε με ένα ακίνητο στο ιστορικό κέντρο της Θεσσαλονίκης.', en: "Started with a single property in Thessaloniki's historic center, driven by a passion for premium hospitality.", ru: 'Начали с одного объекта в историческом центре Салоников.', tr: 'Selanik\'in tarihi merkezinde tek bir mülkle başladık.', bg: 'Започнахме с един имот в историческия център на Солун.', he: 'התחלנו עם נכס אחד במרכז ההיסטורי של סלוניקי.' } },
-        { year: '2024', title: { de: "Wachstum", el: 'Ανάπτυξη', en: 'Growth', ru: 'Рост', tr: 'Büyüme', bg: 'Растеж', he: 'צמיחה' }, desc: { de: "Wachstum auf über 30 Immobilien. Einführung des Eigentümerportals.", el: 'Ταχεία ανάπτυξη σε 30+ ακίνητα. Εκκίνηση πλατφόρμας ιδιοκτήτη.', en: 'Rapid growth to 30+ properties. Launched the owner portal.', ru: 'Быстрый рост до 30+ объектов. Запуск портала владельца.', tr: '30+ mülke hızlı büyüme. Sahip portalı başlatıldı.', bg: 'Бърз растеж до 30+ имота. Стартиране на портал за собственици.', he: 'צמיחה מהירה ל-30+ נכסים. השקת פורטל בעלים.' } },
-        { year: '2026', title: { de: "Heute", el: 'Σήμερα', en: 'Today', ru: 'Сегодня', tr: 'Bugün', bg: 'Днес', he: 'היום' }, desc: { de: "Seit 2023 über 50 betreute Immobilien in Thessaloniki und auf den griechischen Inseln mit mehr als 3.000 Gästeankünften.", el: '50+ ακίνητα σε διαχείριση από το 2023, Θεσσαλονίκη & Ελληνικά Νησιά, 3.000+ check-ins.', en: '50+ properties managed since 2023, operating across Thessaloniki & the Greek Islands, with 3,000+ guest check-ins.', ru: '50+ объектов в управлении с 2023 года, Салоники и Греческие острова, 3000+ заселений.', tr: '2023’ten beri 50+ mülk yönetimi, Selanik ve Yunan Adaları\'nda faaliyet, 3.000+ misafir girişi.', bg: '50+ имота в управление от 2023, Солун и гръцките острови, 3 000+ настанявания.', he: '50+ נכסים בניהול מאז 2023, סלוניקי והאיים היווניים, 3,000+ כניסות אורחים.' } },
+        {
+            year: '2024',
+            title: { de: 'Eigentümerportal', el: 'Πλατφόρμα ιδιοκτητών', en: 'Owner portal', ru: 'Портал для собственников', tr: 'Mülk sahibi portalı', bg: 'Портал за собственици', he: 'פורטל לבעלי נכסים' },
+            desc: {
+                el: 'Ξεκινήσαμε την πλατφόρμα όπου οι ιδιοκτήτες παρακολουθούν τις κρατήσεις και τα έσοδά τους.',
+                en: 'We launched a portal where owners can track bookings and income.',
+                de: 'Wir haben ein Portal eingeführt, in dem Eigentümer Buchungen und Einnahmen einsehen können.',
+                ru: 'Мы запустили портал, где собственники могут отслеживать бронирования и доходы.',
+                tr: 'Mülk sahiplerinin rezervasyonları ve gelirlerini takip edebilecekleri bir portal açtık.',
+                bg: 'Създадохме портал, в който собствениците могат да следят резервациите и приходите си.',
+                he: 'השקנו פורטל שבו בעלי נכסים יכולים לעקוב אחר הזמנות והכנסות.',
+            },
+        },
+        {
+            year: '2026',
+            title: { de: 'Direktbuchungen', el: 'Απευθείας κρατήσεις', en: 'Direct bookings', ru: 'Прямое бронирование', tr: 'Doğrudan rezervasyon', bg: 'Директни резервации', he: 'הזמנות ישירות' },
+            desc: {
+                el: 'Οι επισκέπτες μπορούν να δουν τα καταλύματα σε επτά γλώσσες και να ζητήσουν κράτηση απευθείας από τη Homevision.',
+                en: 'Guests can browse stays in seven languages and request a booking directly from Homevision.',
+                de: 'Gäste können Unterkünfte in sieben Sprachen ansehen und direkt bei Homevision eine Buchung anfragen.',
+                ru: 'Гости могут посмотреть варианты жилья на семи языках и отправить запрос на бронирование напрямую в Homevision.',
+                tr: 'Misafirler konaklama seçeneklerini yedi dilde inceleyip doğrudan Homevision’a rezervasyon talebi gönderebilir.',
+                bg: 'Гостите могат да разгледат местата за настаняване на седем езика и да изпратят заявка за резервация директно до Homevision.',
+                he: 'האורחים יכולים לעיין במקומות האירוח בשבע שפות ולשלוח בקשת הזמנה ישירות ל־Homevision.',
+            },
+        },
     ];
 
-    const statsLabels = {
-        properties: { de: "Betreut seit 2023", el: 'Ακίνητα από το 2023', en: 'Managed since 2023', ru: 'Объектов с 2023', tr: '2023’ten beri mülk', bg: 'Имоти от 2023', he: 'נכסים מאז 2023' },
-        rating: { de: "G\u00E4stebewertung", el: 'Βαθμολογία', en: 'Guest Rating', ru: 'Рейтинг', tr: 'Puan', bg: 'Рейтинг', he: 'דירוג' },
-        checkins: { de: "G\u00E4steank\u00FCnfte", el: 'Check-ins', en: 'Check-ins', ru: 'Заселений', tr: 'Giriş', bg: 'Настанявания', he: 'כניסות' },
-        support: { de: "Unterst\u00FCtzung", el: 'Υποστήριξη', en: 'Support', ru: 'Поддержка', tr: 'Destek', bg: 'Поддръжка', he: 'תמיכה' },
-    };
-
+    const metadata = pageMetadata('about', lang);
     const aboutSchema = {
         '@context': 'https://schema.org',
         '@type': 'AboutPage',
-        name: 'About Homevision',
-        description: 'Meet the team behind Homevision. Learn about our story, values, and mission to elevate hospitality across Greece.',
-        url: 'https://www.homevision.gr/about',
-        publisher: {
-            '@type': 'Organization',
-            name: 'Homevision',
-            logo: {
-                '@type': 'ImageObject',
-                url: 'https://www.homevision.gr/logo-color.png'
-            }
-        }
+        name: metadata.openGraph?.title,
+        description: metadata.description,
+        inLanguage: lang,
+        url: new URL(getAlternates('/about', lang).canonical, SITE_URL).href,
+        publisher: { '@id': SITE_URL },
     };
 
     return (
         <main className="min-h-screen bg-[var(--color-background)]">
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema).replace(/</g, '\\u003c') }} />
             <Header lang={lang} theme="dark" />
 
             {/* Hero */}
@@ -300,26 +314,9 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
                 </div>
             </section>
 
-            {/* Stats */}
             <section className="py-16 md:py-20 border-b border-[var(--color-neutral-200)]">
                 <div className="container">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                        {[
-                            { value: '50+', label: getLocalized(statsLabels.properties, lang) },
-                            { value: '4.8★', label: getLocalized(statsLabels.rating, lang) },
-                            { value: '3,000+', label: getLocalized(statsLabels.checkins, lang) },
-                            { value: '24/7', label: getLocalized(statsLabels.support, lang) },
-                        ].map((stat, idx) => (
-                            <div key={idx}>
-                                <span className="text-4xl md:text-5xl font-serif font-light tracking-[-0.03em] text-[var(--color-text)]">
-                                    {stat.value}
-                                </span>
-                                <span className="block text-[10px] uppercase tracking-[0.2em] text-[var(--color-neutral-500)] mt-2">
-                                    {stat.label}
-                                </span>
-                            </div>
-                        ))}
-                    </div>
+                    <ServiceHighlights lang={lang} />
                 </div>
             </section>
 

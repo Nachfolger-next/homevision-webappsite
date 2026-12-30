@@ -81,13 +81,10 @@ export default async function RootLayout({
       postalCode: '54641',
       addressCountry: 'GR',
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 40.6264622,
-      longitude: 22.9176253,
-    },
+    sameAs: ['https://www.facebook.com/profile.php?id=100092461160837'],
     areaServed: [
       { '@type': 'City', name: 'Thessaloniki' },
+      { '@type': 'City', name: 'Peraia' },
       { '@type': 'AdministrativeArea', name: 'Chalkidiki' },
       { '@type': 'City', name: 'Athens' },
     ],

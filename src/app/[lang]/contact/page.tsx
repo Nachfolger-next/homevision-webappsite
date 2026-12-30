@@ -25,7 +25,7 @@ const content = {
         he: 'אנחנו כאן בשבילכם. שלחו הודעה או התקשרו.',
     },
     phone: { de: "Telefon", el: 'Τηλέφωνο', en: 'Phone', ru: 'Телефон', tr: 'Telefon', bg: 'Телефон', he: 'טלפון' },
-    office: { de: "B\u00FCro", el: 'Γραφείο', en: 'Office', ru: 'Офис', tr: 'Ofis', bg: 'Офис', he: 'משרד' },
+    office: { de: 'Firmensitz', el: 'Έδρα εταιρείας', en: 'Registered address', ru: 'Юридический адрес', tr: 'Şirket merkezi', bg: 'Седалище на дружеството', he: 'כתובת רשומה' },
     trustResponse: { de: "Antwort innerhalb von 24 Stunden", el: 'Απάντηση εντός 24 ωρών', en: 'Response within 24 hours', ru: 'Ответ в течение 24 часов', tr: '24 saat içinde yanıt', bg: 'Отговор в рамките на 24 часа', he: 'מענה תוך 24 שעות' },
     trustAssessment: { de: "Kostenlose Immobilienbewertung", el: 'Δωρεάν Αξιολόγηση Ακινήτου', en: 'Free Property Assessment', ru: 'Бесплатная оценка объекта', tr: 'Ücretsiz Mülk Değerlendirmesi', bg: 'Безплатна оценка на имота', he: 'הערכת נכס חינם' },
     trustNoCommitment: { de: "Unverbindlich", el: 'Χωρίς Δέσμευση', en: 'No Commitment Required', ru: 'Без обязательств', tr: 'Taahhüt Gerekmiyor', bg: 'Без ангажимент', he: 'ללא התחייבות' },
@@ -101,20 +101,6 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
                                     <p className="text-sm text-[var(--color-neutral-400)] mt-1">Thessaloniki, Greece</p>
                                 </div>
                             </div>
-                        </div>
-
-                        {/* Map placeholder */}
-                        <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[var(--color-neutral-100)] border border-[var(--color-neutral-200)]">
-                            <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48663.86387185672!2d22.9176253!3d40.6264622!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a838f41428e0ed%3A0x9bae715b8d574a9!2sThessaloniki%2C%20Greece!5e0!3m2!1sen!2s!4v1707000000000"
-                                width="100%"
-                                height="100%"
-                                style={{ border: 0 }}
-                                allowFullScreen
-                                loading="lazy"
-                                referrerPolicy="no-referrer-when-downgrade"
-                                className="absolute inset-0 grayscale-[60%] hover:grayscale-0 transition-all duration-700"
-                            />
                         </div>
                     </div>
 

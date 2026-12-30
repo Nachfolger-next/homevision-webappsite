@@ -1,6 +1,6 @@
 # Homevision — SEO & GEO roadmap
 
-Last updated: 2026-12-25 (Europe/Athens). This is the project's single source of truth; update it after each release and measurement cycle. Git history/PRs are the implementation record. No ranking or booking guarantees.
+Last updated: 2026-12-30 (Europe/Athens). This is the project's single source of truth; update it after each release and measurement cycle. Git history/PRs are the implementation record. No ranking or booking guarantees.
 
 ## Business outcomes
 
@@ -73,6 +73,13 @@ First five web results per query from ChatGPT web search, Greece/Thessaloniki bu
 - All 14 About pages displayed 50+, 4.8★ and 3,000+. All seven www home pages exposed 0.0 stars and 0% in initial HTML before client animation. No aggregateRating found in inline JSON-LD in the 29 responses sampled. Guest ratings must not be attributed to Google Business Profile. The snapshot showed no company reviews. Do not use the unsupported counters as evidence of portfolio performance.
 - All 29 pages linked to Instagram homevision.gr. No Facebook link was present in the sample. The ten Facebook backlinks in the Dec 15 Search Console export include eight group posts, one photo and one unconfirmed page. They do not authenticate a business Page.
 
+## 2026-12-28 to 30 · Identity and language consistency
+
+- On Dec 28 the verified company profile listed the [Facebook page supplied by Andreas](https://www.facebook.com/profile.php?id=100092461160837) without a pending label. No need to request or resubmit it.
+- Dec 28 Search Console inspection showed Greek management and English Ano Poli 605605 indexed. Greek Ano Poli was discovered. English Comfort 227094 still showed the Greek apex canonical from Dec 12. The live test allowed indexing with the correct English www declaration. Google's next canonical selection remains unconfirmed.
+- On Dec 29 all 14 About pages declared localized www canonicals, but AboutPage.url always pointed to /about, which redirected to /el/about in the test. The eight sampled EL/EN property pages on both hosts had matching VacationRental URLs and canonicals. The About issue does not establish a cause for the Comfort exclusion.
+- Dec 30 change set replaces unverified counters on About and TrustBar with localized services, aligns AboutPage with localized metadata, links the verified Facebook identity, adds Peraia to existing service areas and removes the generic company pin and contact map. Property coordinates and commercial terms remain unchanged. The registered address remains visible. Confirm deployment separately.
+
 ## Next review
 
-Check GBP publication status and confirm the official Facebook Page before connecting it. Prepare localized evidence-backed replacements for unsupported counters and review the contact page map and LocalBusiness coordinates for consistency with the hidden location. Recheck GSC canonical selection and first genuine events as data becomes available. Repeat the fixed queries around 2027-01-24, separately recording actual AI answer citations.
+After release run `node scripts/check-trust-pages.mjs` for 35 production pages and recheck independent property URLs. Verify the profile services and logo before any resubmission. Review the separate home dashboard examples and testimonials for attribution. Recheck GSC canonical selection and first genuine events as data becomes available. Repeat the fixed queries around 2027-01-24, separately recording actual AI answer citations.
