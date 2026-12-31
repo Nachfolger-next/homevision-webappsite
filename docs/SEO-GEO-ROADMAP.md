@@ -1,6 +1,6 @@
 # Homevision — SEO & GEO roadmap
 
-Last updated: 2026-12-30 (Europe/Athens). This is the project's single source of truth; update it after each release and measurement cycle. Git history/PRs are the implementation record. No ranking or booking guarantees.
+Last updated: 2026-12-31 (Europe/Athens). This is the project's single source of truth; update it after each release and measurement cycle. Git history/PRs are the implementation record. No ranking or booking guarantees.
 
 ## Business outcomes
 
@@ -80,6 +80,12 @@ First five web results per query from ChatGPT web search, Greece/Thessaloniki bu
 - On Dec 29 all 14 About pages declared localized www canonicals, but AboutPage.url always pointed to /about, which redirected to /el/about in the test. The eight sampled EL/EN property pages on both hosts had matching VacationRental URLs and canonicals. The About issue does not establish a cause for the Comfort exclusion.
 - Dec 30 change set replaces unverified counters on About and TrustBar with localized services, aligns AboutPage with localized metadata, links the verified Facebook identity, adds Peraia to existing service areas and removes the generic company pin and contact map. Property coordinates and commercial terms remain unchanged. The registered address remains visible. Confirm deployment separately.
 
+## 2026-12-31 · Pre-release checks
+
+- The home dashboard in TransparencySection uses fixed illustrative figures (€12,840, +12%, 94%) and sample bookings. PR #17 labels these as an example in seven languages and replaces names with numbered bookings. The figures are not evidence of actual owner returns.
+- Local Chromium checks covered About, Contact, TrustBar and the dashboard in seven languages at 320, 360, 390, 768 and 1280 px. No horizontal overflow in the 140 cases checked. Used server-rendered component fixtures, compiled Tailwind CSS and the site fonts. Next navigation, shared page chrome, image loading and motion after hydration were not tested. The 35 trust checks passed on simulated routes. Preview requests redirected to Vercel sign-in.
+- PR #16 remains separate. All 19 model tests and 60 mocked conversion checks passed without submissions. Production still returned the generic About URL on Greek booking and Hebrew www. English Comfort on www and Greek Ano Poli on booking declared the expected www property URLs. No new Google-selected canonical result is inferred.
+
 ## Next review
 
-After release run `node scripts/check-trust-pages.mjs` for 35 production pages and recheck independent property URLs. Verify the profile services and logo before any resubmission. Review the separate home dashboard examples and testimonials for attribution. Recheck GSC canonical selection and first genuine events as data becomes available. Repeat the fixed queries around 2027-01-24, separately recording actual AI answer citations.
+After release run `node scripts/check-trust-pages.mjs` for 35 production pages and recheck independent property URLs. Verify the profile services and logo before any resubmission. Verify testimonial provenance separately before using quotes as evidence of results. Recheck GSC canonical selection and first genuine events as data becomes available. Repeat the fixed queries around 2027-01-24, separately recording actual AI answer citations.

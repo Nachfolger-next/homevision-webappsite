@@ -29,6 +29,11 @@ for (const origin of origins) {
         assert.ok(!org.geo, 'Unexpected company map pin');
         assert.ok(org.areaServed.some(x => x.name === 'Peraia'), 'Missing Peraia');
         const visible = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '').replace(/<[^>]+>/g, '');
+        if (!page) {
+          const caption = html.match(/<p\b[^>]*data-owner-dashboard-example="([^"]+)"[^>]*>([^<]+)<\/p>/);
+          assert.equal(caption?.[1], lang, 'Missing localized sample dashboard notice');
+          assert.ok(caption[2].trim().length > 0, 'Empty dashboard notice');
+        }
         if (page === 'about') {
           const about = schemas.find(x => x['@type'] === 'AboutPage');
           assert.equal(about?.url, canonical[0]);
