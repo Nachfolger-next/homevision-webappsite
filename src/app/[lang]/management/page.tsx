@@ -1,3 +1,4 @@
+import { managementAreaSchema } from '@/lib/management-areas';
 import { pageMetadata } from '@/lib/seo';
 import { type Locale } from '@/i18n-config';
 import type { Metadata } from 'next';
@@ -28,7 +29,7 @@ const content = {
             "he": "ניהול דירות נופש בסלוניקי"
         },
         subtitle: { de: "Wir \u00FCbernehmen Preise, Buchungen, G\u00E4stekommunikation und Reinigung f\u00FCr Ihre Ferienwohnung in Thessaloniki.",
-            "el": "Αναλαμβάνουμε τις τιμές, τις κρατήσεις, την επικοινωνία με τους επισκέπτες και τον καθαρισμό του διαμερίσματός σας στη Θεσσαλονίκη.",
+            "el": "Αναλαμβάνουμε τις τιμές, τις κρατήσεις, την επικοινωνία με τους επισκέπτες και τον καθαρισμό του διαμερίσματός σας στη Θεσσαλονίκη, στην Περαία και στη Χαλκιδική.",
             "en": "We manage nightly rates, bookings, guest messages and cleaning for your short-term rental in Thessaloniki.",
             "ru": "Мы управляем ценами и бронированиями, общаемся с гостями и организуем уборку вашей квартиры в Салониках.",
             "tr": "Selanik’te kısa dönem kiraladığınız dairenin fiyatlarını, rezervasyonlarını, misafir iletişimini ve temizliğini yönetiyoruz.",
@@ -197,13 +198,13 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
                         serviceType: 'Διαχείριση ακινήτων βραχυχρόνιας μίσθωσης',
                         url: 'https://www.homevision.gr/el/management',
                         provider: { '@id': 'https://www.homevision.gr' },
-                        areaServed: { '@type': 'City', name: 'Θεσσαλονίκη' },
+                        areaServed: managementAreaSchema('el'),
                         description: 'Διαχείριση κρατήσεων, δυναμική τιμολόγηση, επικοινωνία επισκεπτών και συντονισμός καθαρισμού και ιματισμού.',
                     }) }} />
                     <section className="container py-16 md:py-24">
                         <div className="max-w-3xl mb-10">
-                            <h2 className="font-serif text-3xl md:text-5xl mb-5">Έχετε ακίνητο στη Θεσσαλονίκη;</h2>
-                            <p className="text-[var(--color-neutral-600)] leading-relaxed">Η Homevision αναλαμβάνει τη διαχείριση διαμερισμάτων βραχυχρόνιας μίσθωσης στη Θεσσαλονίκη. Είτε ξεκινάτε τώρα είτε έχετε ήδη αγγελία στο Airbnb ή στην Booking.com, αξιολογούμε το ακίνητο και τις ανάγκες του πριν προτείνουμε συνεργασία.</p>
+                            <h2 className="font-serif text-3xl md:text-5xl mb-5">Έχετε ακίνητο στη Θεσσαλονίκη, στην Περαία ή στη Χαλκιδική;</h2>
+                            <p className="text-[var(--color-neutral-600)] leading-relaxed">Η Homevision αναλαμβάνει τη διαχείριση διαμερισμάτων βραχυχρόνιας μίσθωσης στη Θεσσαλονίκη, στην Περαία και στη Χαλκιδική. Είτε ξεκινάτε τώρα είτε έχετε ήδη αγγελία στο Airbnb ή στην Booking.com, αξιολογούμε το ακίνητο και τις ανάγκες του πριν προτείνουμε συνεργασία.</p>
                         </div>
                         <div className="grid gap-6 md:grid-cols-3">
                             {[
@@ -248,7 +249,7 @@ export default async function ManagementPage({ params }: { params: Promise<{ lan
                                 <h2 className="font-serif text-3xl md:text-5xl mb-5">Δωρεάν αξιολόγηση για το ακίνητό σας</h2>
                                 <p className="leading-relaxed text-[var(--color-neutral-600)] mb-5">Πείτε μας σε ποια περιοχή βρίσκεται, τι παροχές έχει και αν διαθέτει ήδη αγγελία. Θα συζητήσουμε τις επιλογές διαχείρισης, τα πιθανά έσοδα και τα έξοδα, χωρίς δέσμευση.</p>
                                 <p className="text-sm text-[var(--color-neutral-500)]">Δεν υποσχόμαστε συγκεκριμένη πληρότητα ή εισόδημα. Η εκτίμηση εξαρτάται από τα χαρακτηριστικά του ακινήτου, την αγορά και τη συμφωνία συνεργασίας.</p>
-                                <p className="mt-6"><Link href="/el#calculator" className="text-[var(--color-accent-dark)] underline underline-offset-4">Υπολογίστε πρώτα ενδεικτικά τα έσοδά σας</Link></p>
+                                <p className="mt-6"><Link href="/el#calculator" className="text-[var(--color-accent-dark)] underline underline-offset-4">Συγκρίνετε προαιρετικά τα δύο σενάρια μίσθωσης</Link></p>
                             </div>
                             <ContactForm lang="el" intent="owner" />
                         </div>

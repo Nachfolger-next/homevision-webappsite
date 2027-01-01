@@ -1,6 +1,6 @@
 # Homevision — SEO & GEO roadmap
 
-Last updated: 2026-12-31 (Europe/Athens). This is the project's single source of truth; update it after each release and measurement cycle. Git history/PRs are the implementation record. No ranking or booking guarantees.
+Last updated: 2027-01-01 (Europe/Athens). This is the project's single source of truth; update it after each release and measurement cycle. Git history/PRs are the implementation record. No ranking or booking guarantees.
 
 ## Business outcomes
 
@@ -47,7 +47,7 @@ Andreas has already provided finalized GSC exports, arrival from 15:00 without c
 
 ## 2026-12-24 · Authority and discovery
 
-- PR #16 is an open Greek prototype with successful preview build at 2a5932b. No production release. Keep the optional comparison distinct from a possible listing audit. Review the audit method before integration. A public listing alone does not establish achieved occupancy, income or search rank.
+- PR #16 merged on January 1 after the Greek prototype passed preview checks. Keep the optional comparison distinct from a possible listing audit. Review the audit method before integration. A public listing alone does not establish achieved occupancy, income or search rank.
 - Live read-only check on www and booking. The sitemap listed 212 URLs. All 24 sampled pages loaded and declared the corresponding www canonical (EL/EN/HE for 605605, 227094 and 465070 plus EL contact, about and management, each on both hosts). This does not resolve Google's canonical selection or index coverage.
 - [Contact](https://www.homevision.gr/el/contact), footer and LocalBusiness agree on the phone and address. [Fundamenta](https://www.fundamenta.gr/companies/170587106000) corroborates the street address and apex domain. [Kompass](https://gr.kompass.com/c/homevision-p-c/gr11152721/) corroborates name, postcode and business area. These are citations, not proof of working backlinks. No external edits.
 - The contact map embeds Thessaloniki, Greece. Its coordinates are repeated in LocalBusiness without independent verification of the office pin. Match the public company Maps listing before referencing it or using precise coordinates. Accommodation profiles are distinct. Do not create a duplicate.
@@ -85,6 +85,12 @@ First five web results per query from ChatGPT web search, Greece/Thessaloniki bu
 - The home dashboard in TransparencySection uses fixed illustrative figures (€12,840, +12%, 94%) and sample bookings. PR #17 labels these as an example in seven languages and replaces names with numbered bookings. The figures are not evidence of actual owner returns.
 - Local Chromium checks covered About, Contact, TrustBar and the dashboard in seven languages at 320, 360, 390, 768 and 1280 px. No horizontal overflow in the 140 cases checked. Used server-rendered component fixtures, compiled Tailwind CSS and the site fonts. Next navigation, shared page chrome, image loading and motion after hydration were not tested. The 35 trust checks passed on simulated routes. Preview requests redirected to Vercel sign-in.
 - PR #16 remains separate. All 19 model tests and 60 mocked conversion checks passed without submissions. Production still returned the generic About URL on Greek booking and Hebrew www. English Comfort on www and Greek Ano Poli on booking declared the expected www property URLs. No new Google-selected canonical result is inferred.
+
+## 2027-01-01 · Approved scope
+
+- Andreas approved #16 and #17 for production. The December 31 signed-in previews worked. About, Contact and the dashboard were checked in seven languages. The Greek home and services paths led to the owner form without submissions. The comparison recalculated and reset correctly. Other languages retain the previous calculator.
+- Full management covers Thessaloniki, Peraia and Chalkidiki only. Use this list for the hero, footer, portfolio coverage, owner copy and structured data. It does not imply available rental inventory in every area. Remotehostly coverage and fees are unchanged.
+- The portfolio also contained unsupported metrics. Its statistics row is replaced by service areas. No new location pages or Google Business Profile edits.
 
 ## Next review
 

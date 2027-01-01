@@ -1,5 +1,6 @@
 'use client';
 
+import OwnerAssessment from './OwnerAssessment';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Script from 'next/script';
 import { trackEvent } from '@/components/GoogleAnalytics';
@@ -947,6 +948,10 @@ function GoogleMapsLoader({ onLoad }: { onLoad: () => void }) {
 
 // --- Main Component ---
 export default function RevenueCalculator({ lang }: { lang: Locale }) {
+    return lang === "el" ? <OwnerAssessment /> : <LegacyCalculator lang={lang} />;
+}
+
+function LegacyCalculator({ lang }: { lang: Locale }) {
     const [step, setStep] = useState(0);
     const [address, setAddress] = useState('');
     const [googleReady, setGoogleReady] = useState(false);

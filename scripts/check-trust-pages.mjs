@@ -27,7 +27,7 @@ for (const origin of origins) {
         const org = schemas.find(x => x['@type'] === 'LocalBusiness');
         assert.ok(org?.sameAs?.includes('https://www.facebook.com/profile.php?id=100092461160837'), 'Missing Facebook');
         assert.ok(!org.geo, 'Unexpected company map pin');
-        assert.ok(org.areaServed.some(x => x.name === 'Peraia'), 'Missing Peraia');
+        assert.deepEqual(org.areaServed.map(x => x.name).sort(), ['Chalkidiki', 'Peraia', 'Thessaloniki']);
         const visible = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '').replace(/<[^>]+>/g, '');
         if (!page) {
           const caption = html.match(/<p\b[^>]*data-owner-dashboard-example="([^"]+)"[^>]*>([^<]+)<\/p>/);

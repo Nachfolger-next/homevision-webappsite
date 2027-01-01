@@ -1,3 +1,4 @@
+import { managementAreaNames } from '@/lib/management-areas';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Locale } from '@/i18n-config';
@@ -7,13 +8,12 @@ const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] ||
 
 const labels = {
     tagline: { de: "Immobilienverwaltung mit Liebe zum Detail.", el: 'Ανεβάζουμε τη διαχείριση ακινήτων σε τέχνη.', en: 'Elevating property management to an art form.', ru: 'Управление недвижимостью как искусство.', tr: 'Mülk yönetimini sanata dönüştürüyoruz.', bg: 'Издигаме управлението на имоти до изкуство.', he: 'מעלים את ניהול הנכסים לאמנות.' },
-    locations: { de: "Thessaloniki \u2022 Chalkidiki \u2022 Athen \u2022 Inseln", el: 'Θεσσαλονίκη • Χαλκιδική • Αθήνα • Νησιά', en: 'Thessaloniki • Chalkidiki • Athens • Islands', ru: 'Салоники • Халкидики • Афины • Острова', tr: 'Selanik • Halkidiki • Atina • Adalar', bg: 'Солун • Халкидики • Атина • Острови', he: 'סלוניקי • חלקידיקי • אתונה • איים' },
     company: { de: "Unternehmen", el: 'Εταιρεία', en: 'Company', ru: 'Компания', tr: 'Şirket', bg: 'Компания', he: 'חברה' },
     aboutUs: { de: "\u00DCber uns", el: 'Η Εταιρεία', en: 'About Us', ru: 'О нас', tr: 'Hakkımızda', bg: 'За нас', he: 'אודות' },
     services: { de: "Leistungen", el: 'Υπηρεσίες', en: 'Services', ru: 'Услуги', tr: 'Hizmetler', bg: 'Услуги', he: 'שירותים' },
     owners: { de: "Eigent\u00FCmer", el: 'Ιδιοκτήτες', en: 'Owners', ru: 'Владельцам', tr: 'Sahipler', bg: 'За собственици', he: 'בעלים' },
     fullManagement: { de: "Komplettverwaltung", el: 'Πλήρης Διαχείριση', en: 'Full Management', ru: 'Полное управление', tr: 'Tam Yönetim', bg: 'Пълно управление', he: 'ניהול מלא' },
-    revenueCalculator: { de: "Ertragsrechner", el: 'Υπολογιστής Εσόδων', en: 'Revenue Calculator', ru: 'Калькулятор дохода', tr: 'Gelir Hesaplayıcı', bg: 'Калкулатор на приходи', he: 'מחשבון הכנסות' },
+    revenueCalculator: { de: "Ertragsrechner", el: 'Σύγκριση μισθώσεων', en: 'Revenue Calculator', ru: 'Калькулятор дохода', tr: 'Gelir Hesaplayıcı', bg: 'Калкулатор на приходи', he: 'מחשבון הכנסות' },
     contact: { de: "Kontakt", el: 'Επικοινωνία', en: 'Contact', ru: 'Контакты', tr: 'İletişim', bg: 'Контакт', he: 'צור קשר' },
     address: { de: "Thessaloniki, Griechenland", el: 'Θεσσαλονίκη, Ελλάδα', en: 'Thessaloniki, Greece', ru: 'Салоники, Греция', tr: 'Selanik, Yunanistan', bg: 'Солун, Гърция', he: 'סלוניקי, יוון' },
     copyright: { de: "Alle Rechte vorbehalten.", el: 'Με επιφύλαξη παντός δικαιώματος.', en: 'All rights reserved.', ru: 'Все права защищены.', tr: 'Tüm hakları saklıdır.', bg: 'Всички права запазени.', he: 'כל הזכויות שמורות.' },
@@ -42,7 +42,7 @@ export default function Footer({ lang = 'en' as Locale }: { lang?: Locale }) {
                         />
                         <p className="text-sm leading-relaxed text-white/30 max-w-xs">
                             {getLocalized(labels.tagline, lang)}<br />
-                            {getLocalized(labels.locations, lang)}
+                            {managementAreaNames(lang)}
                         </p>
                     </div>
 

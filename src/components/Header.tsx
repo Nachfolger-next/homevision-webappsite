@@ -42,14 +42,14 @@ export default function Header({ lang, theme = 'light', mode = 'guest' }: { lang
             href: `/${lang}/properties`
         },
         owner: {
-            label: { de: "Ertrag berechnen", el: 'Υπολογισμός Εσόδων', en: 'Calculate Revenue', ru: 'Рассчитать доход', tr: 'Gelir Hesapla', bg: 'Калкулатор', he: 'חשבו הכנסות' },
-            href: '#calculator'
+            label: { de: "Ertrag berechnen", el: 'Σύγκριση μισθώσεων', en: 'Calculate Revenue', ru: 'Рассчитать доход', tr: 'Gelir Hesapla', bg: 'Калкулатор', he: 'חשבו הכנסות' },
+            href: lang === 'el' ? '/el#calculator' : '#calculator'
         }
     };
 
     // Owner enquiry path, shown on every page in every language.
     const ownerCta = {
-        href: `/${lang}/services#calculator`,
+        href: lang === 'el' ? '/el/management#owner-assessment' : `/${lang}/services#calculator`,
         label: { de: "Immobilie anbieten", el: 'Δωρεάν Εκτίμηση', en: 'List Your Property', ru: 'Оценить доход', tr: 'Ücretsiz Değerleme', bg: 'Безплатна оценка', he: 'הערכה חינם' } as Record<string, string>,
     };
     const ownerLabel = ownerCta.label[lang] || ownerCta.label['en'];

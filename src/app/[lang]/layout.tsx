@@ -1,3 +1,4 @@
+import { managementAreaSchema } from '@/lib/management-areas';
 import { SITE_URL, OG_IMAGE } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { Manrope, Cormorant_Garamond, Noto_Sans_Hebrew, Source_Serif_4 } from 'next/font/google';
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     default: 'Homevision | Premium Property Management in Greece',
     template: '%s | Homevision',
   },
-  description: 'Luxury short-term rental management and digital guest experiences across Thessaloniki, Chalkidiki, Athens, and the Greek Islands.',
+  description: 'Short-term rental management in Thessaloniki, Peraia and Chalkidiki.',
   openGraph: {
     siteName: 'Homevision',
     type: 'website',
@@ -68,7 +69,7 @@ export default async function RootLayout({
     '@id': 'https://www.homevision.gr',
     name: 'Homevision',
     legalName: 'Homevision IKE',
-    description: 'Premium short-term rental property management in Greece.',
+    description: 'Short-term rental management in Thessaloniki, Peraia and Chalkidiki.',
     url: 'https://www.homevision.gr',
     logo: 'https://www.homevision.gr/logo-color.png',
     image: 'https://www.homevision.gr/og-image.png',
@@ -82,12 +83,7 @@ export default async function RootLayout({
       addressCountry: 'GR',
     },
     sameAs: ['https://www.facebook.com/profile.php?id=100092461160837'],
-    areaServed: [
-      { '@type': 'City', name: 'Thessaloniki' },
-      { '@type': 'City', name: 'Peraia' },
-      { '@type': 'AdministrativeArea', name: 'Chalkidiki' },
-      { '@type': 'City', name: 'Athens' },
-    ],
+    areaServed: managementAreaSchema(),
   };
 
   return (
