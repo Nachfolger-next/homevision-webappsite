@@ -92,6 +92,12 @@ First five web results per query from ChatGPT web search, Greece/Thessaloniki bu
 - Full management covers Thessaloniki, Peraia and Chalkidiki only. Use this list for the hero, footer, portfolio coverage, owner copy and structured data. It does not imply available rental inventory in every area. Remotehostly coverage and fees are unchanged.
 - The portfolio also contained unsupported metrics. Its statistics row is replaced by service areas. No new location pages or Google Business Profile edits.
 
+## 2027-01-01 · Production verification
+
+- Vercel reported success after PR #17. No open pull requests remain. Production smoke checks returned HTTP 200 for the canonical www home, services, management, About, the English Comfort listing and the Greek Ano Poli listing. The same representative property pages on booking returned HTTP 200 and declared the corresponding www canonical.
+- The sitemap remains at 212 URLs. The seven localized home pages returned HTTP 200 and self-canonicals on www. The public HTML no longer exposed the removed unsupported Athens/Islands coverage or the old 50+/3,000+/rating counters in the tested home pages. About contains the verified Facebook identity, and Contact has no embedded Google Maps iframe.
+- Search Console canonical selection and indexing remain external Google state. No reindex requests, sitemap submissions, test leads or test bookings were made.
+
 ## Next review
 
 After release run `node scripts/check-trust-pages.mjs` for 35 production pages and recheck independent property URLs. Verify the profile services and logo before any resubmission. Verify testimonial provenance separately before using quotes as evidence of results. Recheck GSC canonical selection and first genuine events as data becomes available. Repeat the fixed queries around 2027-01-24, separately recording actual AI answer citations.
