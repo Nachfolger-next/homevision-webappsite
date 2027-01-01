@@ -1,3 +1,4 @@
+import { managementAreas } from '@/lib/management-areas';
 import { pageMetadata } from '@/lib/seo';
 import { type Locale } from '@/i18n-config';
 import type { Metadata } from 'next';
@@ -26,10 +27,7 @@ const content = {
         bg: 'Колекция от уникални жилища, които управляваме.',
         he: 'אוסף של מגורים ייחודיים שאנו מנהלים.',
     },
-    statProperties: { de: "Betreut seit 2023", el: 'Ακίνητα από το 2023', en: 'Managed since 2023', ru: 'Объектов с 2023', tr: '2023’ten beri mülk', bg: 'Имоти от 2023', he: 'נכסים מאז 2023' },
-    statCheckins: { de: "G\u00E4steank\u00FCnfte", el: 'Check-ins', en: 'Guest Check-ins', ru: 'Заселений', tr: 'Misafir Girişi', bg: 'Настанявания', he: 'כניסות אורחים' },
-    statLocations: { de: "Standorte", el: 'Τοποθεσίες', en: 'Locations', ru: 'Локации', tr: 'Lokasyon', bg: 'Локации', he: 'מיקומים' },
-    statRating: { de: "Durchschnittliche G\u00E4stebewertung", el: 'Μέση Βαθμολογία', en: 'Average Guest Rating', ru: 'Средний рейтинг', tr: 'Ort. Misafir Puanı', bg: 'Среден рейтинг', he: 'דירוג ממוצע' },
+    coverage: { de: 'Komplettverwaltung', el: 'Περιοχές πλήρους διαχείρισης', en: 'Full management service areas', ru: 'Регионы полного управления', tr: 'Tam yönetim hizmeti bölgeleri', bg: 'Райони с пълно управление', he: 'אזורי שירות לניהול מלא' },
     staging: { de: "Einrichtung und Fotografie", el: 'Staging & Φωτογράφιση', en: 'Staging & Photography', ru: 'Стайлинг и фотография', tr: 'Sahne Düzenleme & Fotoğraf', bg: 'Подготовка и фотография', he: 'עיצוב וצילום' },
     stagingDesc: { de: "Wir pr\u00E4sentieren die St\u00E4rken Ihrer Immobilie und schaffen R\u00E4ume, in denen G\u00E4ste gerne \u00FCbernachten.", el: 'Αναδεικνύουμε τα δυνατά σημεία του ακινήτου σας, δημιουργώντας χώρους που οι επισκέπτες θέλουν να κλείσουν αμέσως.', en: 'We showcase your property\'s strongest features, creating spaces that guests want to book instantly.', ru: 'Мы подчёркиваем лучшие стороны вашего объекта, создавая пространства, которые гости хотят забронировать немедленно.', tr: 'Mülkünüzün en güçlü özelliklerini sergiliyoruz, misafirlerin anında rezervasyon yapmak isteyeceği mekanlar yaratıyoruz.', bg: 'Представяме най-силните характеристики на имота ви.', he: 'אנחנו מציגים את התכונות החזקות ביותר של הנכס.' },
     hotelStandards: { de: "Hotelstandards", el: 'Πρότυπα Ξενοδοχείου', en: 'Hotel Standards', ru: 'Стандарты отеля', tr: 'Otel Standartları', bg: 'Хотелски стандарти', he: 'סטנדרטים של מלון' },
@@ -61,13 +59,6 @@ const properties = [
 export default async function PortfolioPage({ params }: { params: Promise<{ lang: Locale }> }) {
     const { lang } = await params;
 
-    const stats = [
-        { value: '50+', label: getLocalized(content.statProperties, lang) },
-        { value: '3,000+', label: getLocalized(content.statCheckins, lang) },
-        { value: 'Thessaloniki & Islands', label: getLocalized(content.statLocations, lang) },
-        { value: '4.8', label: getLocalized(content.statRating, lang) },
-    ];
-
     const pillars = [
         { title: getLocalized(content.staging, lang), desc: getLocalized(content.stagingDesc, lang) },
         { title: getLocalized(content.hotelStandards, lang), desc: getLocalized(content.hotelStandardsDesc, lang) },
@@ -91,19 +82,16 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
                     <p className="text-lg text-[var(--color-neutral-500)]">{getLocalized(content.subtitle, lang)}</p>
                 </div>
 
-                {/* Stats Bar */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16 py-8 border-y border-[var(--color-neutral-200)]">
-                    {stats.map((stat, idx) => (
-                        <div key={idx} className="text-center">
-                            <span className="text-3xl md:text-4xl font-serif font-light tracking-[-0.03em] text-[var(--color-text)]">
-                                {stat.value}
-                            </span>
-                            <span className="block text-[10px] uppercase tracking-[0.2em] text-[var(--color-neutral-500)] mt-1">
-                                {stat.label}
-                            </span>
-                        </div>
-                    ))}
-                </div>
+                <section className="mb-16 py-8 border-y border-[var(--color-neutral-200)] text-center">
+                    <h2 className="text-sm uppercase tracking-widest text-[var(--color-neutral-600)] mb-5">
+                        {getLocalized(content.coverage, lang)}
+                    </h2>
+                    <ul className="grid md:grid-cols-3 gap-6 font-serif text-3xl font-light tracking-tight">
+                        {managementAreas.map(({ label }) => (
+                            <li key={label.en}>{label[lang]}</li>
+                        ))}
+                    </ul>
+                </section>
 
                 {/* Portfolio Context */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">

@@ -1,5 +1,6 @@
 'use client';
 
+import { managementAreas } from '@/lib/management-areas';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import Link from 'next/link';
@@ -20,10 +21,9 @@ const content = {
     cta: { de: "Kostenlose Bewertung anfordern", el: 'Δωρεάν Εκτίμηση', en: 'Get a Free Assessment', ru: 'Бесплатная оценка', tr: 'Ücretsiz Değerlendirme', bg: 'Безплатна оценка', he: 'הערכה חינם' },
     discover: { de: "Kostenlose Ertragsprognose", el: 'Δωρεάν Εκτίμηση', en: 'Free Revenue Estimate', ru: 'Бесплатная оценка дохода', tr: 'Ücretsiz Gelir Tahmini', bg: 'Безплатна оценка на приходите', he: 'הערכת הכנסות חינם' },
     locations: [
-        { label: { de: "Thessaloniki", el: 'Θεσσαλονίκη', en: 'Thessaloniki', ru: 'Салоники', tr: 'Selanik', bg: 'Солун', he: 'סלוניקי' }, x: '12%', y: '25%', delay: 1.8 },
-        { label: { de: "Chalkidiki", el: 'Χαλκιδική', en: 'Chalkidiki', ru: 'Халкидики', tr: 'Halkidiki', bg: 'Халкидики', he: 'חלקידיקי' }, x: '78%', y: '35%', delay: 2.1 },
-        { label: { de: "Athen", el: 'Αθήνα', en: 'Athens', ru: 'Афины', tr: 'Atina', bg: 'Атина', he: 'אתונה' }, x: '20%', y: '72%', delay: 2.4 },
-        { label: { de: "Inseln", el: 'Νησιά', en: 'Islands', ru: 'Острова', tr: 'Adalar', bg: 'Острови', he: 'איים' }, x: '82%', y: '68%', delay: 2.7 },
+        { label: managementAreas[0].label, x: '12%', y: '25%', delay: 1.8 },
+        { label: managementAreas[1].label, x: '20%', y: '72%', delay: 2.1 },
+        { label: managementAreas[2].label, x: '78%', y: '35%', delay: 2.4 },
     ],
 };
 

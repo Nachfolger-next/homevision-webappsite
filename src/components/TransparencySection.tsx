@@ -5,6 +5,19 @@ import { motion, useMotionValue, useTransform, animate, useScroll } from 'framer
 import { Locale } from '@/i18n-config';
 
 const content = {
+    example: {
+        el: 'Παράδειγμα πίνακα ιδιοκτήτη με υποθετικά στοιχεία. Τα ποσά και η πληρότητα δεν αποτελούν πρόβλεψη.',
+        en: 'Sample owner dashboard with illustrative data. Revenue and occupancy are not forecasts.',
+        de: 'Beispielansicht mit fiktiven Daten. Einnahmen und Auslastung sind keine Prognosen.',
+        ru: 'Пример панели собственника с условными данными. Суммы и загрузка не являются прогнозом.',
+        tr: 'Örnek verilerle mülk sahibi paneli. Gelir ve doluluk oranı tahmin değildir.',
+        bg: 'Примерен панел за собственика с условни данни. Сумите и заетостта не са прогноза.',
+        he: 'דוגמה ללוח הבקרה של בעלי הנכס עם נתונים להמחשה בלבד. ההכנסות והתפוסה אינן תחזית.',
+    },
+    booking: {
+        el: 'Κράτηση', en: 'Booking', de: 'Buchung', ru: 'Бронирование',
+        tr: 'Rezervasyon', bg: 'Резервация', he: 'הזמנה',
+    },
     title: { de: "\u00DCberall den \u00DCberblick behalten.", el: 'Απόλυτη Διαφάνεια. Καμία Κρυφή Χρέωση.', en: 'Full Visibility From Anywhere. No Surprises.', ru: 'Полная видимость откуда угодно. Никаких сюрпризов.', tr: 'Her Yerden Tam Görünürlük. Sürpriz Yok.', bg: 'Пълна видимост откъдето и да сте. Без изненади.', he: 'נראות מלאה מכל מקום. בלי הפתעות.' },
     subtitle: { de: "Ihr Eigent\u00FCmerportal bietet rund um die Uhr Echtzeitzugriff auf Buchungen, Einnahmen und Wartungsberichte in englischer Sprache, von jedem Ger\u00E4t aus.",
         el: 'Ξεχάστε τις αμφιβολίες. Μέσα από το υπερσύγχρονο portal μας, έχετε την πλήρη εικόνα του ακινήτου σας, 24/7, απευθείας από την οθόνη σας.',
@@ -229,6 +242,10 @@ export default function TransparencySection({ lang }: { lang: Locale }) {
                                     </div>
                                 </div>
 
+                                <p data-owner-dashboard-example={lang} className="mb-6 text-sm leading-relaxed text-white/90">
+                                    {getLocalized(content.example, lang)}
+                                </p>
+
                                 {/* Main Stats Row */}
                                 <div className="grid grid-cols-2 gap-6 md:gap-8 mb-10">
                                     <div className="space-y-2">
@@ -276,8 +293,8 @@ export default function TransparencySection({ lang }: { lang: Locale }) {
                                 <div className="space-y-3">
                                     <span className="text-[9px] md:text-[10px] uppercase tracking-widest text-white/40 font-medium block mb-4">{({ de: "Aktuelle Buchungen", el: 'Πρόσφατες Κρατήσεις', en: 'Recent Bookings', ru: 'Последние бронирования', tr: 'Son Rezervasyonlar', bg: 'Скорошни резервации', he: 'הזמנות אחרונות' }[lang] || 'Recent Bookings')}</span>
                                     {[
-                                        { name: 'Richard D. James', date: 'Jul 12-15', amount: '€1,250' },
-                                        { name: 'Jeff Mills', date: 'Jul 16-18', amount: '€480' },
+                                        { date: 'Jul 12-15', amount: '€1,250' },
+                                        { date: 'Jul 16-18', amount: '€480' },
                                     ].map((item, i) => (
                                         <motion.div
                                             key={i}
@@ -290,10 +307,10 @@ export default function TransparencySection({ lang }: { lang: Locale }) {
                                         >
                                             <div className="flex items-center gap-4">
                                                 <div className="w-10 h-10 rounded-lg bg-[var(--color-accent)]/10 flex items-center justify-center text-[10px] font-bold text-[var(--color-accent)] shadow-inner">
-                                                    {item.name[0]}
+                                                    {i + 1}
                                                 </div>
                                                 <div>
-                                                    <div className="text-xs font-medium text-white/90">{item.name}</div>
+                                                    <div className="text-xs font-medium text-white/90">{getLocalized(content.booking, lang)} {i + 1}</div>
                                                     <div className="text-[10px] text-white/40 mt-0.5 tracking-wide">{item.date}</div>
                                                 </div>
                                             </div>

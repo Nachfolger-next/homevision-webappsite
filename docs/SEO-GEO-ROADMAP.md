@@ -1,6 +1,6 @@
 # Homevision — SEO & GEO roadmap
 
-Last updated: 2026-12-25 (Europe/Athens). This is the project's single source of truth; update it after each release and measurement cycle. Git history/PRs are the implementation record. No ranking or booking guarantees.
+Last updated: 2027-01-01 (Europe/Athens). This is the project's single source of truth; update it after each release and measurement cycle. Git history/PRs are the implementation record. No ranking or booking guarantees.
 
 ## Business outcomes
 
@@ -47,7 +47,7 @@ Andreas has already provided finalized GSC exports, arrival from 15:00 without c
 
 ## 2026-12-24 · Authority and discovery
 
-- PR #16 is an open Greek prototype with successful preview build at 2a5932b. No production release. Keep the optional comparison distinct from a possible listing audit. Review the audit method before integration. A public listing alone does not establish achieved occupancy, income or search rank.
+- PR #16 merged on January 1 after the Greek prototype passed preview checks. Keep the optional comparison distinct from a possible listing audit. Review the audit method before integration. A public listing alone does not establish achieved occupancy, income or search rank.
 - Live read-only check on www and booking. The sitemap listed 212 URLs. All 24 sampled pages loaded and declared the corresponding www canonical (EL/EN/HE for 605605, 227094 and 465070 plus EL contact, about and management, each on both hosts). This does not resolve Google's canonical selection or index coverage.
 - [Contact](https://www.homevision.gr/el/contact), footer and LocalBusiness agree on the phone and address. [Fundamenta](https://www.fundamenta.gr/companies/170587106000) corroborates the street address and apex domain. [Kompass](https://gr.kompass.com/c/homevision-p-c/gr11152721/) corroborates name, postcode and business area. These are citations, not proof of working backlinks. No external edits.
 - The contact map embeds Thessaloniki, Greece. Its coordinates are repeated in LocalBusiness without independent verification of the office pin. Match the public company Maps listing before referencing it or using precise coordinates. Accommodation profiles are distinct. Do not create a duplicate.
@@ -73,6 +73,25 @@ First five web results per query from ChatGPT web search, Greece/Thessaloniki bu
 - All 14 About pages displayed 50+, 4.8★ and 3,000+. All seven www home pages exposed 0.0 stars and 0% in initial HTML before client animation. No aggregateRating found in inline JSON-LD in the 29 responses sampled. Guest ratings must not be attributed to Google Business Profile. The snapshot showed no company reviews. Do not use the unsupported counters as evidence of portfolio performance.
 - All 29 pages linked to Instagram homevision.gr. No Facebook link was present in the sample. The ten Facebook backlinks in the Dec 15 Search Console export include eight group posts, one photo and one unconfirmed page. They do not authenticate a business Page.
 
+## 2026-12-28 to 30 · Identity and language consistency
+
+- On Dec 28 the verified company profile listed the [Facebook page supplied by Andreas](https://www.facebook.com/profile.php?id=100092461160837) without a pending label. No need to request or resubmit it.
+- Dec 28 Search Console inspection showed Greek management and English Ano Poli 605605 indexed. Greek Ano Poli was discovered. English Comfort 227094 still showed the Greek apex canonical from Dec 12. The live test allowed indexing with the correct English www declaration. Google's next canonical selection remains unconfirmed.
+- On Dec 29 all 14 About pages declared localized www canonicals, but AboutPage.url always pointed to /about, which redirected to /el/about in the test. The eight sampled EL/EN property pages on both hosts had matching VacationRental URLs and canonicals. The About issue does not establish a cause for the Comfort exclusion.
+- Dec 30 change set replaces unverified counters on About and TrustBar with localized services, aligns AboutPage with localized metadata, links the verified Facebook identity, adds Peraia to existing service areas and removes the generic company pin and contact map. Property coordinates and commercial terms remain unchanged. The registered address remains visible. Confirm deployment separately.
+
+## 2026-12-31 · Pre-release checks
+
+- The home dashboard in TransparencySection uses fixed illustrative figures (€12,840, +12%, 94%) and sample bookings. PR #17 labels these as an example in seven languages and replaces names with numbered bookings. The figures are not evidence of actual owner returns.
+- Local Chromium checks covered About, Contact, TrustBar and the dashboard in seven languages at 320, 360, 390, 768 and 1280 px. No horizontal overflow in the 140 cases checked. Used server-rendered component fixtures, compiled Tailwind CSS and the site fonts. Next navigation, shared page chrome, image loading and motion after hydration were not tested. The 35 trust checks passed on simulated routes. Preview requests redirected to Vercel sign-in.
+- PR #16 remains separate. All 19 model tests and 60 mocked conversion checks passed without submissions. Production still returned the generic About URL on Greek booking and Hebrew www. English Comfort on www and Greek Ano Poli on booking declared the expected www property URLs. No new Google-selected canonical result is inferred.
+
+## 2027-01-01 · Approved scope
+
+- Andreas approved #16 and #17 for production. The December 31 signed-in previews worked. About, Contact and the dashboard were checked in seven languages. The Greek home and services paths led to the owner form without submissions. The comparison recalculated and reset correctly. Other languages retain the previous calculator.
+- Full management covers Thessaloniki, Peraia and Chalkidiki only. Use this list for the hero, footer, portfolio coverage, owner copy and structured data. It does not imply available rental inventory in every area. Remotehostly coverage and fees are unchanged.
+- The portfolio also contained unsupported metrics. Its statistics row is replaced by service areas. No new location pages or Google Business Profile edits.
+
 ## Next review
 
-Check GBP publication status and confirm the official Facebook Page before connecting it. Prepare localized evidence-backed replacements for unsupported counters and review the contact page map and LocalBusiness coordinates for consistency with the hidden location. Recheck GSC canonical selection and first genuine events as data becomes available. Repeat the fixed queries around 2027-01-24, separately recording actual AI answer citations.
+After release run `node scripts/check-trust-pages.mjs` for 35 production pages and recheck independent property URLs. Verify the profile services and logo before any resubmission. Verify testimonial provenance separately before using quotes as evidence of results. Recheck GSC canonical selection and first genuine events as data becomes available. Repeat the fixed queries around 2027-01-24, separately recording actual AI answer citations.

@@ -1,18 +1,12 @@
 'use client';
 
-import { useRef, useEffect, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import ServiceHighlights from './ServiceHighlights';
 import Image from 'next/image';
 import { Locale } from '@/i18n-config';
 
 const getLocalized = (obj: Record<string, string>, lang: string) => obj[lang] || obj['en'] || '';
-
-const statsContent = [
-    { value: 50, suffix: '+', label: { de: "Betreut seit 2023", el: 'Ακίνητα από το 2023', en: 'Managed since 2023', ru: 'Объектов с 2023', tr: '2023’ten beri mülk', bg: 'Имоти от 2023', he: 'נכסים מאז 2023' } },
-    { value: 4.8, suffix: '★', label: { de: "G\u00E4stebewertung", el: 'Βαθμολογία', en: 'Guest Rating', ru: 'Рейтинг', tr: 'Misafir Puanı', bg: 'Рейтинг', he: 'דירוג אורחים' }, isDecimal: true, highlight: true },
-    { value: 3000, suffix: '+', label: { de: "G\u00E4steank\u00FCnfte", el: 'Check-ins', en: 'Guest Check-ins', ru: 'Заездов', tr: 'Check-in', bg: 'Настанявания', he: 'צ\'ק-אין' }, highlight: true },
-    { value: 95, suffix: '%', label: { de: "Auslastung", el: 'Πληρότητα', en: 'Occupancy Rate', ru: 'Заполняемость', tr: 'Doluluk Oranı', bg: 'Заетост', he: 'שיעור תפוסה' } },
-];
 
 const sectionLabels = {
     poweredBy: { de: "Technologie von", el: 'Τεχνολογία', en: 'Powered by', ru: 'Технологии', tr: 'Destekleyen', bg: 'Технология', he: 'מופעל על ידי' },
@@ -59,47 +53,6 @@ const listedOn = [
     { name: 'Marriott Homes & Villas', Logo: () => <LogoImage src="/logo_mariott.svg" alt="Marriott Homes & Villas" maxW="max-w-[110px]" maxH="max-h-[28px]" /> },
 ];
 
-function AnimatedCounter({ value, suffix, isDecimal = false, highlight = false, inView }: {
-    value: number;
-    suffix: string;
-    isDecimal?: boolean;
-    highlight?: boolean;
-    inView: boolean;
-}) {
-    const [count, setCount] = useState(0);
-
-    useEffect(() => {
-        if (!inView) return;
-        const duration = 1800;
-        const start = performance.now();
-
-        const animate = (now: number) => {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 4);
-
-            if (isDecimal) {
-                setCount(Math.round(eased * value * 10) / 10);
-            } else {
-                setCount(Math.round(eased * value));
-            }
-
-            if (progress < 1) {
-                requestAnimationFrame(animate);
-            }
-        };
-
-        requestAnimationFrame(animate);
-    }, [inView, value, isDecimal]);
-
-    return (
-        <span className={highlight ? 'text-[var(--color-warm)]' : ''}>
-            {isDecimal ? count.toFixed(1) : count}
-            <span className={`text-lg md:text-xl ml-0.5 ${highlight ? 'text-[var(--color-warm)]' : 'text-[var(--color-accent-muted)]'}`}>{suffix}</span>
-        </span>
-    );
-}
-
 export default function TrustBar({ lang = 'en' }: { lang?: Locale }) {
     const ref = useRef<HTMLDivElement>(null);
     const isInView = useInView(ref, { once: true, margin: '-100px' });
@@ -107,30 +60,8 @@ export default function TrustBar({ lang = 'en' }: { lang?: Locale }) {
     return (
         <section ref={ref} className="relative -mt-20 z-20 mx-4 md:mx-8 lg:mx-auto lg:max-w-6xl">
             <div className="bg-white/90 backdrop-blur-md rounded-2xl shadow-[0_8px_60px_rgba(0,0,0,0.08)] border border-white/50 py-10 md:py-14 px-6 md:px-12">
-                {/* Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-14">
-                    {statsContent.map((stat, idx) => (
-                        <motion.div
-                            key={getLocalized(stat.label, 'en')}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={isInView ? { opacity: 1, y: 0 } : {}}
-                            transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                            className="text-center"
-                        >
-                            <div className="text-4xl md:text-5xl font-serif font-light tracking-[-0.02em] text-[var(--color-text)] mb-2">
-                                <AnimatedCounter
-                                    value={stat.value}
-                                    suffix={stat.suffix}
-                                    isDecimal={stat.isDecimal}
-                                    highlight={stat.highlight}
-                                    inView={isInView}
-                                />
-                            </div>
-                            <span className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-[var(--color-neutral-500)] font-medium">
-                                {getLocalized(stat.label, lang)}
-                            </span>
-                        </motion.div>
-                    ))}
+                <div className="mb-14">
+                    <ServiceHighlights lang={lang} />
                 </div>
 
                 {/* Logo Rows */}
